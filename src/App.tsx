@@ -5,6 +5,7 @@ import './styles/retro.css'
 import { useGameState } from './hooks/useGameState'
 import { StartScreen } from './components/StartScreen'
 import { OpeningMovie } from './components/OpeningMovie'
+import { NoiseCanvas } from './components/NoiseCanvas'
 import { FictionDisclaimer } from './components/FictionDisclaimer'
 import { Cabinet } from './components/Cabinet'
 import { InvestigationNote } from './components/InvestigationNote'
@@ -32,9 +33,11 @@ import { playPaper, preloadPaperSounds } from './utils/paperSounds'
 import { soundOnCamera, voiceToHold } from './utils/nonImageEffects'
 import { runningMonitorEffects } from './utils/monitorEffects'
 
-const MOVIE_WAIT_DELAY_MS = 250
-// React 18 knows no `inert` prop; the empty string sets the attribute.
-const INERT = { inert: '' } as Record<string, string>
+/**
+ * Where the first-time opening is: `notice` = the fiction notice (START shows it at once; the download goes on),
+ * `wait` = the notice is over and the movie is not ready (plain noise, no words, no button), `play` = the movie.
+ */
+type OpeningStage = 'off' | 'notice' | 'wait' | 'play'
 // A save from before the opening movie existed has progress and no `opening_movie_introduced`: its player does not
 // get the movie. This is read, not written, so that starting the app saves nothing (#540); START records it.
 const openingSeenIn = ({ flags, loops, foundTotal, lastShift }: SaveData) =>
@@ -95,14 +98,12 @@ function useScreen(): [string, ReactNode] {
   const [loading, setLoading] = useState(false)
   // The title's start key opens the investigation note; its key starts the shift (#297).
   const [memo, setMemo] = useState(false)
-  const [movie, setMovie] = useState<string | null>(null)
-  const [disclaimerMovie, setDisclaimerMovie] = useState<string | null>(null)
+  const [openingStage, setOpeningStage] = useState<OpeningStage>('off')
+  // The movie's blob URL once the download has settled: `undefined` = still going, `null` = failed.
+  const [movieSrc, setMovieSrc] = useState<string | null | undefined>(undefined)
   const movieEpoch = useRef(0)
   const [movieError, setMovieError] = useState(false)
-  const [movieProgress, setMovieProgress] = useState<number | null>(null)
   const [movieAttempt, setMovieAttempt] = useState(0)
-  const [showMovieWait, setShowMovieWait] = useState(false)
-  const movieWaitTimer = useRef<number | undefined>(undefined)
   const movieFetch = useRef<Promise<string | null> | string | null>(null)
   const movieAbort = useRef<AbortController | null>(null)
   const starting = useRef(false)
@@ -117,11 +118,25 @@ function useScreen(): [string, ReactNode] {
     if (endingReached) setMemo(false)
   }, [endingReached])
   useEffect(() => {
-    if (movie && (movieSeen || epoch !== movieEpoch.current)) {
-      setMovie(null)
+    if (
+      (openingStage === 'wait' || openingStage === 'play') &&
+      (movieSeen || epoch !== movieEpoch.current)
+    ) {
+      setOpeningStage('off')
+      setMovieSrc(undefined)
       if (movieSeen) setMemo(true)
     }
-  }, [movie, movieSeen, epoch])
+  }, [openingStage, movieSeen, epoch])
+  // The notice is over and the download has settled: play, or give up (the two-choice screen).
+  useEffect(() => {
+    if (openingStage !== 'wait' || movieSrc === undefined) return
+    if (movieSrc) setOpeningStage('play')
+    else {
+      setOpeningStage('off')
+      setMovieSrc(undefined)
+      setMovieError(true)
+    }
+  }, [openingStage, movieSrc])
   // Bumped to re-read the save: after "start over", and when another tab changes it.
   const [, refresh] = useReducer((n: number) => n + 1, 0)
   useEffect(() => {
@@ -162,8 +177,7 @@ function useScreen(): [string, ReactNode] {
       const own = new AbortController()
       controller = own
       movieAbort.current = own
-      setMovieProgress(null)
-      movieFetch.current = downloadMovie(url, own.signal, setMovieProgress)
+      movieFetch.current = downloadMovie(url, own.signal)
         .then(blob => {
           if (!blob || own.signal.aborted) return null
           objectUrl = URL.createObjectURL(blob)
@@ -223,8 +237,7 @@ function useScreen(): [string, ReactNode] {
     gameState === 'idle' &&
     !memo &&
     !loading &&
-    !disclaimerMovie &&
-    !movie &&
+    openingStage === 'off' &&
     !movieError
   useEffect(() => {
     setUpdateSafe(onTitleItself)
@@ -236,7 +249,6 @@ function useScreen(): [string, ReactNode] {
   useEffect(
     () => () => {
       ++startId.current
-      window.clearTimeout(movieWaitTimer.current)
     },
     []
   )
@@ -258,11 +270,6 @@ function useScreen(): [string, ReactNode] {
     startGame()
   }
 
-  const clearMovieWait = () => {
-    window.clearTimeout(movieWaitTimer.current)
-    setShowMovieWait(false)
-  }
-
   const startFromTitle = async () => {
     if (starting.current) return
     if (stage.title.openingMovie) introduceOpening()
@@ -273,27 +280,18 @@ function useScreen(): [string, ReactNode] {
     starting.current = true
     const id = ++startId.current
     const startEpoch = load().epoch
-    // The download may have failed while the title was showing: try again now and wait for it (#537).
+    // The download may have failed while the title was showing: try again now (#537).
     refetchFailedMovie.current()
-    const preload = movieFetch.current
-    if (preload instanceof Promise) {
-      setLoading(true)
-      movieWaitTimer.current = window.setTimeout(
-        () => setShowMovieWait(true),
-        MOVIE_WAIT_DELAY_MS
-      )
-    }
-    const source = await preload
+    // The notice comes at once; the download (begun on the title) goes on under it and nothing shows its progress.
+    movieEpoch.current = startEpoch
+    setMovieSrc(undefined)
+    setOpeningStage('notice')
+    const source = await movieFetch.current
     if (id !== startId.current) return
-    clearMovieWait()
-    setLoading(false)
     starting.current = false
     if (load().epoch !== startEpoch || load().endingReached) return
-    if (hasSeenOpening()) setMemo(true)
-    else if (source) {
-      movieEpoch.current = startEpoch
-      setDisclaimerMovie(source)
-    } else setMovieError(true)
+    if (hasSeenOpening()) return
+    setMovieSrc(source)
   }
 
   if (gameState === 'idle' && movieError) {
@@ -330,31 +328,47 @@ function useScreen(): [string, ReactNode] {
   }
 
   // The fiction notice and the movie are two screens (the dip between them stays), but the movie's element is
-  // the same one in both: it is mounted under the notice to load before it plays (#537).
-  const movieSource = movie ?? disclaimerMovie
-  if (gameState === 'idle' && movieSource) {
+  // the same one in both: it is mounted under the notice as soon as the download is done, to get ready (#537).
+  // If the notice ends first, plain noise (no words, no progress, no button) stands in until the movie plays.
+  if (gameState === 'idle' && openingStage !== 'off') {
     return [
-      movie ? 'movie' : 'fiction-disclaimer',
+      openingStage === 'notice' ? 'fiction-disclaimer' : 'movie',
       <>
-        <OpeningMovie
-          src={movieSource}
-          language={language}
-          preparing={!movie}
-          onFinish={() => {
-            update(cur =>
-              cur.epoch === movieEpoch.current
-                ? { ...cur, flags: { ...cur.flags, opening_movie_seen: true } }
-                : cur
-            )
-            setMovie(null)
-            setMemo(true)
-          }}
-          onError={() => {
-            setMovie(null)
-            setMovieError(true)
-          }}
-        />
-        {!movie && (
+        {movieSrc && (
+          <OpeningMovie
+            src={movieSrc}
+            language={language}
+            preparing={openingStage !== 'play'}
+            onFinish={() => {
+              update(cur =>
+                cur.epoch === movieEpoch.current
+                  ? {
+                      ...cur,
+                      flags: { ...cur.flags, opening_movie_seen: true },
+                    }
+                  : cur
+              )
+              setOpeningStage('off')
+              setMovieSrc(undefined)
+              setMemo(true)
+            }}
+            onError={() => {
+              setOpeningStage('off')
+              setMovieSrc(undefined)
+              setMovieError(true)
+            }}
+          />
+        )}
+        {openingStage === 'wait' && !movieSrc && (
+          <main className="opening-movie">
+            <div className="opening-movie-picture">
+              <div className="opening-movie-noise">
+                <NoiseCanvas />
+              </div>
+            </div>
+          </main>
+        )}
+        {openingStage === 'notice' && (
           <FictionDisclaimer
             language={language}
             onFinish={() => {
@@ -363,11 +377,11 @@ function useScreen(): [string, ReactNode] {
                 load().endingReached ||
                 hasSeenOpening()
               ) {
-                setDisclaimerMovie(null)
+                setOpeningStage('off')
+                setMovieSrc(undefined)
                 return
               }
-              setMovie(disclaimerMovie)
-              setDisclaimerMovie(null)
+              setOpeningStage(movieSrc ? 'play' : 'wait')
             }}
           />
         )}
@@ -393,58 +407,18 @@ function useScreen(): [string, ReactNode] {
     return [
       'title',
       <>
-        {/* Out of reach (keys and assistive technology) while the wait panel lies over it (#540). */}
-        <div style={{ display: 'contents' }} {...(showMovieWait ? INERT : {})}>
-          <StartScreen
-            onStart={() => void startFromTitle()}
-            loading={loading}
-            language={language}
-            endingReached={load().endingReached}
-            onStartOver={() => {
-              resetProgress()
-              refresh()
-            }}
-          />
-          <SaveNotice />
-          <InstallBanner language={language} />
-        </div>
-        {showMovieWait && (
-          <div
-            className="opening-movie-wait"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="opening-movie-wait-text"
-            lang={language}
-          >
-            <p id="opening-movie-wait-text" role="status">
-              {language === 'ja' ? '動画を読み込み中' : 'Loading movie'}
-              {movieProgress === null ? '…' : ` ${movieProgress}%`}
-            </p>
-            <button
-              className="opening-movie-button"
-              type="button"
-              autoFocus
-              // A START key still held down must not skip by repeating.
-              onKeyDown={e => {
-                if (e.repeat) e.preventDefault()
-              }}
-              onClick={() => {
-                ++startId.current
-                starting.current = false
-                clearMovieWait()
-                movieAbort.current?.abort()
-                update(cur => ({
-                  ...cur,
-                  flags: { ...cur.flags, opening_movie_seen: true },
-                }))
-                setLoading(false)
-                setMemo(true)
-              }}
-            >
-              {language === 'ja' ? 'スキップ' : 'Skip'}
-            </button>
-          </div>
-        )}
+        <StartScreen
+          onStart={() => void startFromTitle()}
+          loading={loading}
+          language={language}
+          endingReached={load().endingReached}
+          onStartOver={() => {
+            resetProgress()
+            refresh()
+          }}
+        />
+        <SaveNotice />
+        <InstallBanner language={language} />
       </>,
     ]
   }

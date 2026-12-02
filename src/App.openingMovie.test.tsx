@@ -155,7 +155,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it('preloads on the title, waits for the complete download, then skips once and remembers it', async () => {
+it('shows the warning at once on START, keeps downloading under it, waits on plain noise, then skips once and remembers it', async () => {
   vi.useFakeTimers()
   const { fetchMovie, finishDownload } = stubPendingMovieFetch()
   const { unmount } = render(<App />)
@@ -163,18 +163,30 @@ it('preloads on the title, waits for the complete download, then skips once and 
     fetchMovie.mock.calls.filter(([url]) => url.includes('/video/opening.mp4'))
   ).toHaveLength(1)
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
-  expect(document.querySelector('video')).toBeNull()
-  expect(document.querySelector('.opening-movie-wait')).toBeNull()
-  act(() => vi.advanceTimersByTime(300))
-  expect(screen.getByText('Loading movie…')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Skip' })).toBeInTheDocument()
-  await act(async () => {
-    finishDownload()
-  })
+  await act(async () => {})
+  // No progress and no button, however long the download takes.
   expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
+  expect(document.body.textContent).not.toMatch(/%|Loading|Skip/)
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(document.querySelector('video')).toBeNull()
   await act(async () => {
     await vi.advanceTimersByTimeAsync(10000)
   })
+  // The notice is over and the movie is not here: plain noise, nothing to read or press.
+  expect(screen.queryByText(NOTICE_EN)).toBeNull()
+  expect(document.querySelector('.opening-movie-noise')).not.toBeNull()
+  expect(document.querySelector('video')).toBeNull()
+  expect(document.body.textContent).toBe('')
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(
+    fetchMovie.mock.calls.filter(([url]) => url.includes('/video/opening.mp4'))
+  ).toHaveLength(1)
+  await act(async () => {
+    finishDownload()
+  })
+  expect(document.querySelector('video')).not.toBeNull()
+  expect(document.querySelector('.opening-movie-noise')).toBeNull()
+  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce()
   expect(screen.getByRole('button', { name: 'Skip' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
   expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
@@ -198,70 +210,42 @@ it('goes from START to the warning without showing a wait panel once the movie i
   expect(container.querySelector('.opening-movie-wait')).toBeNull()
 })
 
-it('goes from START to the warning without showing a wait panel if a pending download finishes quickly', async () => {
+it('shows the warning at once while a pending download goes on', async () => {
   vi.useFakeTimers()
   const { finishDownload } = stubPendingMovieFetch()
-  const { container } = render(<App />)
+  render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
-  expect(container.querySelector('.opening-movie-wait')).toBeNull()
-  act(() => vi.advanceTimersByTime(100))
-  expect(container.querySelector('.opening-movie-wait')).toBeNull()
-
+  await act(async () => {})
+  expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
+  act(() => vi.advanceTimersByTime(300))
+  expect(document.body.textContent).not.toMatch(/%|Loading|Skip/)
   await act(async () => {
     finishDownload()
   })
   expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
-  act(() => vi.advanceTimersByTime(300))
-  expect(container.querySelector('.opening-movie-wait')).toBeNull()
-})
-
-it('marks the movie as seen when it ends in the foreground', async () => {
-  await renderWithPreloadedMovie()
-  const video = await startOpeningMovie()
-  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
-  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
-  fireEvent.ended(video)
-  expect(saveData.load().flags.opening_movie_seen).toBe(true)
-  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
-})
-
-it('ignores the end of the movie after pagehide, even if the document still reports visible', async () => {
-  await renderWithPreloadedMovie()
-  const video = await startOpeningMovie()
-  expect(document.visibilityState).toBe('visible')
-  fireEvent(window, new Event('pagehide'))
-  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
-  fireEvent.ended(video)
-  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
-  expect(screen.queryByText('CASE MEMO')).not.toBeInTheDocument()
-})
-
-it('replays the opening after closing the app before the movie ends', async () => {
-  const { unmount } = await renderWithPreloadedMovie()
-  const video = await startOpeningMovie()
-  video.currentTime = 10
-  unmount()
-  resetStore()
-
-  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
-  await renderWithPreloadedMovie()
-  const replay = await startOpeningMovie()
-  expect(replay.currentTime).toBe(0)
-  expect(screen.queryByText('CASE MEMO')).not.toBeInTheDocument()
+  expect(document.querySelector('video')).not.toBeNull()
+  expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
 })
 
 it('offers continuation after a failed download without marking the movie seen', async () => {
+  vi.useFakeTimers()
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
-  // The download is retried by itself first.
-  expect(
-    await screen.findByRole('alert', {}, { timeout: 5000 })
-  ).toHaveTextContent('The movie could not be played.')
+  // The download is retried by itself first, under the warning, which is not cut short by the failure.
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(5000)
+  })
+  expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
+  expect(errorScreen()).toBeNull()
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(5000)
+  })
+  expect(errorScreen()).not.toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
-  expect(await screen.findByText('CASE MEMO')).toBeInTheDocument()
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
   expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
-}, 10000)
+})
 
 it.each([
   ['shifts played', { loops: 2 }],
@@ -328,14 +312,16 @@ it('saves nothing and asks for no persistent storage just by starting the app', 
 })
 
 it('retries on the next visit after a download error and later game progress', async () => {
+  vi.useFakeTimers()
   const fetchMovie = vi.fn().mockRejectedValue(new Error('offline'))
   vi.stubGlobal('fetch', fetchMovie)
   const { unmount } = render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Continue' }, { timeout: 5000 })
-  )
-  expect(await screen.findByText('CASE MEMO')).toBeInTheDocument()
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(10000)
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
   saveData.update(cur => ({ ...cur, loops: 1 }))
   unmount()
   fetchMovie.mockClear()
@@ -346,7 +332,7 @@ it('retries on the next visit after a download error and later game progress', a
       String(url).includes('/video/opening.mp4')
     )
   ).toHaveLength(1)
-}, 10000)
+})
 
 // Retries, the way back to the title, the shared video element and recovery as the player meets them (#537).
 describe('download and playback failures (#537)', () => {
@@ -397,7 +383,7 @@ describe('download and playback failures (#537)', () => {
     expect(net.movieCalls).toBe(1)
     await advance(1)
     expect(net.movieCalls).toBe(2)
-    expect(screen.getByText('Loading movie…')).toBeInTheDocument()
+    expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
     net.online = true
     await advance(2000)
     expect(net.movieCalls).toBe(3)
@@ -405,15 +391,14 @@ describe('download and playback failures (#537)', () => {
     expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
   })
 
-  it('stops the retries when the wait is skipped', async () => {
+  it('has nothing to skip with while the download is retried', async () => {
     const net = stubConnection()
     render(<App />)
     await click('START SHIFT')
     await advance(500)
-    await click('Skip')
-    await advance(60000)
-    expect(net.movieCalls).toBe(1)
-    expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+    expect(screen.queryByRole('button')).toBeNull()
+    await advance(2500)
+    expect(net.movieCalls).toBe(3)
   })
 
   const failThenContinue = async () => {
@@ -421,8 +406,8 @@ describe('download and playback failures (#537)', () => {
     const net = stubConnection()
     render(<App />)
     await click('START SHIFT')
-    await advance(3000)
-    expect(screen.getByRole('alert')).toBeInTheDocument()
+    await advance(10000)
+    expect(errorScreen()).not.toBeNull()
     expect(net.movieCalls).toBe(3)
     await click('Continue')
     expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
@@ -533,7 +518,7 @@ describe('download and playback failures (#537)', () => {
     return { net, view }
   }
 
-  it('reads again at START after a failure on the title, behind the wait screen', async () => {
+  it('reads again at START after a failure on the title, under the warning', async () => {
     const { net } = await failOnTitle()
     let finish!: (response: Response) => void
     const fetchMovie = vi.fn(
@@ -545,7 +530,7 @@ describe('download and playback failures (#537)', () => {
     expect(net.movieCalls).toBe(3)
     expect(fetchMovie).toHaveBeenCalledOnce()
     expect(errorScreen()).toBeNull()
-    expect(screen.getByText('Loading movie…')).toBeInTheDocument()
+    expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
     await act(async () => finish(movieResponse()))
     await advance(0)
     expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
@@ -557,25 +542,14 @@ describe('download and playback failures (#537)', () => {
   it('asks only after the reads started by START have failed too', async () => {
     const { net } = await failOnTitle()
     await click('START SHIFT')
-    await advance(2999)
-    expect(net.movieCalls).toBe(5)
+    await advance(3000)
+    expect(net.movieCalls).toBe(6)
+    // The warning is shown to the end first.
     expect(errorScreen()).toBeNull()
-    await advance(1)
-    expect(net.movieCalls).toBe(6)
-    expect(screen.getByRole('alert')).toBeInTheDocument()
+    await advance(7000)
+    expect(errorScreen()).not.toBeNull()
     await advance(60000)
     expect(net.movieCalls).toBe(6)
-  })
-
-  it('stops the reads started by START when the wait is skipped', async () => {
-    const { net } = await failOnTitle()
-    await click('START SHIFT')
-    await advance(300)
-    await click('Skip')
-    await advance(60000)
-    expect(net.movieCalls).toBe(4)
-    expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
-    expect(seen()).toBe(true)
   })
 
   it('aborts the read started by START when the app is closed', async () => {
@@ -597,7 +571,7 @@ describe('download and playback failures (#537)', () => {
     const net = stubConnection()
     render(<App />)
     await click('START SHIFT')
-    await advance(3000)
+    await advance(10000)
     net.online = true
     await click('Retry')
     await advance(5000)
@@ -622,7 +596,7 @@ describe('download and playback failures (#537)', () => {
     await advance(0)
     expect(signals.filter(s => !s.aborted)).toHaveLength(1)
     await click('START SHIFT')
-    await advance(3000)
+    await advance(10000)
     const before = signals.length
     await click('Retry')
     expect(signals.length - before).toBe(1)
@@ -810,50 +784,34 @@ describe('the opening and the rest of the app', () => {
     await advance(0)
   }
 
-  it('puts the wait panel in front: Skip has the focus and the title behind is inert', async () => {
-    await waiting()
-    const dialog = screen.getByRole('dialog', { name: 'Loading movie…' })
-    const skip = screen.getByRole('button', { name: 'Skip' })
-    expect(document.activeElement).toBe(skip)
-    expect(dialog).toContainElement(skip)
-    expect(dialog).toHaveAttribute('aria-modal', 'true')
-    expect(dialog.closest('[inert]')).toBeNull()
-    expect(
-      document.querySelector('.start-screen')!.closest('[inert]')
-    ).not.toBe(null)
-    // A START key held down does not skip.
-    expect(fireEvent.keyDown(skip, { key: 'Enter', repeat: true })).toBe(false)
-    expect(fireEvent.keyDown(skip, { key: 'Enter' })).toBe(true)
+  it('gives no way to skip under the warning or on the waiting noise', async () => {
+    const { finishDownload } = await waiting()
+    expect(screen.getByText(NOTICE_EN)).toBeInTheDocument()
+    const press = () => {
+      fireEvent.click(document.body)
+      fireEvent.pointerDown(document.body)
+      for (const key of ['Escape', 'Enter', ' '])
+        fireEvent.keyDown(document, { key })
+    }
+    press()
+    await advance(0)
+    expect(seen()).toBe(false)
+    await advance(10000)
+    expect(document.querySelector('.opening-movie-noise')).not.toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
+    press()
+    await advance(0)
+    expect(seen()).toBe(false)
+    expect(onMemo()).toBe(false)
+    await finishLate(finishDownload)
+    expect(video()).not.toBeNull()
+    expect(seen()).toBe(false)
   })
 
-  it('leaves the title reachable without the wait panel', () => {
+  it('leaves the title reachable when nothing has been started', () => {
     stubPendingMovieFetch()
     render(<App />)
     expect(document.querySelector('[inert]')).toBeNull()
-  })
-
-  it('on Skip aborts the read going on, saves it as seen and drops what arrives later', async () => {
-    const { fetchMovie, finishDownload } = await waiting()
-    const signal = (
-      fetchMovie.mock.calls.find(([url]) =>
-        url.includes('/video/opening.mp4')
-      ) as unknown as [string, RequestInit]
-    )[1].signal!
-    expect(signal.aborted).toBe(false)
-    expect(seen()).toBe(false)
-    await click('Skip')
-    expect(signal.aborted).toBe(true)
-    expect(seen()).toBe(true)
-    expect(onMemo()).toBe(true)
-    // The shift starts before the old read ends: its end must not bring the note back.
-    fireEvent.click(document.querySelector('button.note-btn')!)
-    await advance(6000)
-    await finishLate(finishDownload)
-    await act(async () => game.set('idle'))
-    await advance(0)
-    expect(onTitle()).toBe(true)
-    expect(onMemo()).toBe(false)
-    expect(URL.createObjectURL).not.toHaveBeenCalled()
   })
 
   it.each([
@@ -863,14 +821,16 @@ describe('the opening and the rest of the app', () => {
     const { finishDownload } = await waiting()
     await otherTab(change)
     await finishLate(finishDownload)
+    await advance(10000)
     expect(onTitle()).toBe(true)
     expect(video()).toBeNull()
     expect(errorScreen()).toBeNull()
     expect(screen.queryByText(NOTICE_EN)).toBeNull()
   })
 
-  it('goes to the note when another tab saw the movie during the wait', async () => {
+  it('goes to the note when another tab saw the movie while the noise waits', async () => {
     const { finishDownload } = await waiting()
+    await advance(10000)
     await otherTab(markSeen)
     await finishLate(finishDownload)
     expect(onMemo()).toBe(true)
@@ -904,6 +864,23 @@ describe('the opening and the rest of the app', () => {
     await renderWithPreloadedMovie()
     await startOpeningMovie()
   }
+
+  it('skips only with the button at the bottom right of the playing movie', async () => {
+    await watching()
+    const picture = document.querySelector('.opening-movie-picture')!
+    fireEvent.click(picture)
+    fireEvent.click(video()!)
+    fireEvent.pointerDown(picture)
+    for (const key of ['Escape', 'Enter', ' ', 'ArrowRight'])
+      fireEvent.keyDown(document, { key })
+    await advance(0)
+    expect(video()).not.toBeNull()
+    expect(seen()).toBe(false)
+    expect(screen.getAllByRole('button')).toHaveLength(1)
+    await click('Skip')
+    expect(seen()).toBe(true)
+    expect(onMemo()).toBe(true)
+  })
 
   it('leaves for the note when another tab has seen the movie', async () => {
     await watching()
@@ -973,7 +950,7 @@ describe('the opening and the rest of the app', () => {
     vi.stubGlobal('fetch', fetchMovie)
     render(<App />)
     await click('START SHIFT')
-    await advance(3000)
+    await advance(10000)
     expect(mayReload()).toBe(false)
     // The words are the alert; the keys are not part of it.
     expect(screen.getByRole('alert').textContent).toBe(

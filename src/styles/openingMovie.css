@@ -45,7 +45,7 @@
   mix-blend-mode: normal;
 }
 
-/* Every button of the opening: skip, play (after a refusal), the error screen and the wait panel. */
+/* Every button of the opening: skip, play (after a refusal), and the error screen. */
 .opening-movie-skip,
 .opening-movie-button {
   min-width: 5rem;
@@ -95,19 +95,5 @@
   padding: 2rem;
   color: white;
   background: #000;
-  text-align: center;
-}
-
-.opening-movie-wait {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  padding: 2rem;
-  color: white;
-  background: rgb(0 0 0 / 85%);
   text-align: center;
 }
