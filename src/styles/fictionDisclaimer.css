@@ -1,0 +1,70 @@
+.fiction-disclaimer {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: max(2rem, env(safe-area-inset-top))
+    max(2rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
+    max(2rem, env(safe-area-inset-left));
+  color: #fff;
+  background: #000;
+}
+
+.fiction-disclaimer-picture {
+  /* The 9:16 width. --vh: 100dvh, or 100vh where dvh is unknown (src/index.css). */
+  width: min(100%, calc(var(--vh) * 0.5625));
+  container-type: inline-size;
+  opacity: 0;
+  transition: opacity var(--disclaimer-fade-in-ms) ease-in-out;
+}
+
+.fiction-disclaimer.is-visible .fiction-disclaimer-picture {
+  opacity: 1;
+}
+
+.fiction-disclaimer.is-fading-out .fiction-disclaimer-picture {
+  opacity: 0;
+  transition-duration: var(--disclaimer-fade-out-ms);
+}
+
+.fiction-disclaimer p {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1.8;
+  font-size: var(--notice-font-size, 4.9cqw);
+  font-style: normal;
+  transform: skewX(-9deg);
+  transform-origin: 50% 50%;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000,
+    0 0 4px #000,
+    0 2px 6px #000;
+}
+
+.fiction-disclaimer .notice-line {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* A phone held sideways (#540): the 9:16 width leaves 6-8px letters, so the notice leaves it. At up to 36rem
+   the long English lines stay above 13px too (the component still shrinks the letters to fit). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .fiction-disclaimer-picture {
+    width: min(100%, 36rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiction-disclaimer-picture {
+    transition: none;
+  }
+}

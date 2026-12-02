@@ -1,0 +1,12 @@
+# Idle talk (starter placeholder). Every line is tone: light.
+dialogues:
+  - id: chatter-01
+    tone: light
+    lines:
+      - { who: A, text: '今夜は静かだね', en: "It's quiet tonight." }
+      - { who: B, text: 'そうですね　静かです', en: "It is." }
+  - id: chatter-02
+    tone: light
+    lines:
+      - { who: A, text: '温かい飲み物でもどう？', en: "How about something warm to drink?" }
+      - { who: B, text: 'いいですね　いただきます', en: "Sounds good. Thank you." }

@@ -1,0 +1,495 @@
+/* Title screen (#296): a full-bleed photo that slowly pans and flickers with monitor noise, the rules on
+   three sticky-note pictures, and a strip of the cabinet's face (surface.webp) holding the START key.
+   All classes are start-* so they never collide with the result-* or retro cabinet classes. The key itself is the
+   cabinet's own part (.key / .key-report from retro.css, the same images). */
+
+.start-screen {
+  --start-hi: #ece3c9;
+  /* The pan: the picture is drawn at --start-zoom and may travel 90% of the margin that zoom leaves. */
+  --start-zoom: 1.12;
+  --start-margin: 5.4%; /* (zoom - 1) / 2 * 0.9 of the picture's own size, in % */
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #d8d2c0;
+  font-family:
+    'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Helvetica Neue', Helvetica,
+    Arial, sans-serif;
+}
+.start-screen *,
+.start-screen *::before,
+.start-screen *::after {
+  box-sizing: border-box;
+}
+body.start-open {
+  min-height: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+body.start-open #root {
+  min-height: 0;
+}
+
+.start-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ----- the photo ----- */
+.start-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+.start-pan-x {
+  position: absolute;
+  inset: 0;
+  /* x: 35 s each way = a 70 s loop; the ends ease like a sine, so the motion never has a corner */
+  animation: start-pan-x 35s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  animation-delay: var(--start-pan-x-delay, 0s);
+}
+.start-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the signboard (the title) stays in view whatever the screen's shape */
+  object-position: 85% 20%;
+  transform: scale(var(--start-zoom));
+  will-change: transform;
+  /* y: a different period (53 s loop), so the path wanders instead of repeating a figure */
+  animation: start-pan-y 26.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  animation-delay: var(--start-pan-y-delay, 0s);
+  pointer-events: none;
+}
+/* Slow drift in every direction: each axis only travels +-margin (90% of what the zoom leaves), so the edge never shows. */
+@keyframes start-pan-x {
+  from {
+    transform: translateX(calc(var(--start-margin) * -1));
+  }
+  to {
+    transform: translateX(var(--start-margin));
+  }
+}
+@keyframes start-pan-y {
+  from {
+    transform: translateY(calc(var(--start-margin) * -1))
+      scale(var(--start-zoom));
+  }
+  to {
+    transform: translateY(var(--start-margin)) scale(var(--start-zoom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-pan-x,
+  .start-photo img {
+    animation: none;
+  }
+}
+/* ----- the drifting blur (#331): a big soft round patch of the photo goes out of focus, wanders slowly and breathes ----- */
+/* Over the photo, under the noise, the notes and the key. x, y and the strength each have their own period (61 s, 47 s, 37 s),
+   all coprime with each other and with the photo's drift (70 s, 53 s), so the same figure never comes round again.
+   The patch is --blur-w x --blur-h of the photo (radius = half of that), fading out to nothing at its edge by a mask, so no outline shows. */
+.start-screen {
+  --blur-w: 90%;
+  --blur-h: 90%;
+  --blur-travel: 35%; /* of the patch's own size, each way */
+  --blur-px: 8px; /* the radius never changes (animating it repaints every frame); the strength breathes by opacity */
+  --blur-fade-min: 0.2; /* the patch's opacity at its faintest (1 at its strongest) */
+}
+.start-blur-x {
+  position: absolute;
+  left: calc((100% - var(--blur-w)) / 2);
+  top: calc((100% - var(--blur-h)) / 2);
+  width: var(--blur-w);
+  height: var(--blur-h);
+  pointer-events: none;
+  animation: start-blur-x 30.5s cubic-bezier(0.37, 0, 0.63, 1) infinite
+    alternate;
+  animation-delay: var(--start-blur-x-delay, 0s);
+}
+.start-blur-y {
+  position: absolute;
+  inset: 0;
+  animation: start-blur-y 23.5s cubic-bezier(0.37, 0, 0.63, 1) infinite
+    alternate;
+  animation-delay: var(--start-blur-y-delay, 0s);
+}
+.start-blur {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--blur-px));
+  backdrop-filter: blur(var(--blur-px));
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgba(0, 0, 0, 0.7) 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgba(0, 0, 0, 0.7) 40%,
+    transparent 100%
+  );
+  animation: start-blur-power 18.5s cubic-bezier(0.37, 0, 0.63, 1) infinite
+    alternate;
+  animation-delay: var(--start-blur-power-delay, 0s);
+}
+@keyframes start-blur-x {
+  from {
+    transform: translateX(calc(var(--blur-travel) * -1));
+  }
+  to {
+    transform: translateX(var(--blur-travel));
+  }
+}
+@keyframes start-blur-y {
+  from {
+    transform: translateY(calc(var(--blur-travel) * -1));
+  }
+  to {
+    transform: translateY(var(--blur-travel));
+  }
+}
+@keyframes start-blur-power {
+  from {
+    opacity: var(--blur-fade-min);
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* no backdrop-filter (old engines): no patch at all */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .start-blur-x {
+    display: none;
+  }
+}
+/* a slow device (utils/titlePerf.ts): first the patch stops moving (still and faint, like reduced motion) and the photo's drift stops
+   too (a drifting photo under the patch is blurred again every frame), then the patch is gone */
+.start-perf-lite .start-pan-x,
+.start-perf-lite .start-photo img,
+.start-perf-lite .start-blur-x,
+.start-perf-lite .start-blur-y,
+.start-perf-lite .start-blur {
+  animation: none;
+}
+.start-perf-lite .start-blur {
+  opacity: var(--blur-fade-min);
+}
+.start-perf-off .start-blur-x {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-blur-x,
+  .start-blur-y,
+  .start-blur {
+    animation: none;
+  }
+  .start-blur {
+    opacity: var(--blur-fade-min);
+  }
+}
+/* a burst of the monitor's noise (canvas + scanlines from retro.css) and white tear bands */
+.start-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.start-burst .noise {
+  opacity: 0.35;
+}
+.start-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.32);
+  mix-blend-mode: overlay;
+}
+
+/* ----- the foot: the sticky note (one at a time, stuck at the bottom left edge), and under it the pager and the START key ----- */
+.start-foot {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  width: 100%;
+  padding: 0 max(12px, env(safe-area-inset-right))
+    max(14px, 2.5dvh, env(safe-area-inset-bottom))
+    max(4px, env(safe-area-inset-left));
+  display: grid;
+  /* the pager, then the key column (the rest, at most 240px wide, at the right end): the START key and the confirmation share it exactly */
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'note note'
+    'pager key';
+  align-items: center;
+  row-gap: 4px;
+  column-gap: 10px;
+  pointer-events: none;
+}
+.start-foot > * {
+  pointer-events: auto;
+}
+.start-notes {
+  grid-area: note;
+  justify-self: start;
+}
+.start-notes img {
+  display: block;
+  -webkit-user-drag: none;
+}
+.start-page {
+  display: block;
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.start-page:focus-visible {
+  outline: 2px solid #ffd27a;
+  outline-offset: 2px;
+}
+/* every page sits in the same cell, so the block keeps the height of the tallest page and nothing moves when it turns (no animation) */
+.start-stack {
+  display: grid;
+}
+.start-stack > img {
+  grid-area: 1 / 1;
+  /* about 70% of a phone's width (the body stays at 13px or more), at most 340px, and low enough to leave the signboard alone */
+  width: min(70vw, 340px, calc(60dvh * var(--ar, 1.333)));
+  height: auto;
+  /* paper and tape cast a light shadow along their own outline (light from the upper left); the same on every page */
+  filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.4));
+}
+@media (orientation: portrait) {
+  .start-stack > img {
+    width: min(70vw, 340px, calc(34dvh * var(--ar, 1.333)));
+  }
+}
+.start-stack > .start-off {
+  visibility: hidden;
+}
+.start-pager {
+  grid-area: pager;
+  margin: 0 0 0 14px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    700 12px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.1em;
+  color: var(--start-hi);
+  text-shadow:
+    0 1px 2px #000,
+    0 0 4px #000,
+    0 0 8px #000;
+  pointer-events: none;
+}
+.start-pager-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.start-meta {
+  position: absolute;
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font:
+    700 10px/12px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.05em;
+  color: var(--start-hi);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
+}
+.start-meta a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+}
+.start-meta a:focus-visible {
+  outline: 3px solid #ffd27a;
+}
+.start-meta svg {
+  fill: currentColor;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.start-pager-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.start-pager-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--start-hi);
+  box-shadow:
+    0 0 3px #000,
+    0 1px 3px #000;
+}
+.start-pager-dots i.on {
+  background: var(--start-hi);
+}
+
+/* ----- the START key lies directly on the photo: no plate, band or dark surface under it ----- */
+.start-deck {
+  grid-area: key;
+  justify-self: end;
+  width: min(100%, 240px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+/* the confirmation takes the START key's place (same right edge, same bottom): the note is gone so the signboard stays clear,
+   the pager is only hidden so the key column keeps its width and position */
+.start-foot--confirm .start-notes {
+  /* no height, but it keeps its width, so the key column does not move or change width */
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.start-foot--confirm .start-pager {
+  visibility: hidden;
+}
+.start-keyrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.start-key {
+  flex: 1;
+  min-height: 56px;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  padding-left: calc(10px + 0.2em);
+}
+.start-confirm-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.start-confirm-keys .start-key {
+  flex: none;
+  width: 100%;
+}
+/* a landscape phone has no room for two tall keys: the keys shrink to the 44px minimum (the note is already hidden) */
+@media (max-height: 460px) {
+  .start-confirm-keys {
+    gap: 10px;
+  }
+  .start-confirm-keys .start-key {
+    min-height: 44px;
+  }
+}
+/* the cabinet's key part (retro.css gives it its images and tint); only its shadow is added here, lit from the upper left like the notes */
+.start-deck .key.start-key {
+  filter: saturate(0.55) brightness(1.1) contrast(0.95)
+    drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.5));
+}
+.start-deck .key.key-report.start-key {
+  filter: saturate(0.62) brightness(0.84) hue-rotate(-3deg)
+    drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.5));
+}
+.start-deck .key.start-key:disabled {
+  cursor: progress;
+  filter: saturate(0.3) brightness(0.8)
+    drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.5));
+}
+.start-key:disabled:active {
+  transform: none;
+}
+.start-lamp {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.start-key:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 3px;
+}
+/* After the true ending (#294): only "start over", with a confirmation step. */
+.start-over {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.start-over-note,
+.start-over-warn {
+  /* the words never widen the foot (it is as wide as the note): they fill the key column and wrap */
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--start-hi);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.start-over-warn {
+  color: #ffd27a;
+}
+.start-over-confirm {
+  display: contents;
+}
+
+/* ----- wide or landscape: the foot shrinks to the note's width at the bottom left, so the key never stands on the signboard (right of centre) ----- */
+@media (min-aspect-ratio: 1/1) {
+  .start-foot {
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+@media (min-width: 900px) {
+  .start-photo img {
+    /* the signboard sits right of centre: keep it in view when the wide crop cuts the top and bottom */
+    object-position: 85% 25%;
+  }
+  .start-foot {
+    padding: 0 12px max(20px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+}

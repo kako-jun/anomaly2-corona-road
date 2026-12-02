@@ -1,0 +1,38 @@
+# Midpoint comments by how many were found (few / mid / many) (starter placeholder).
+dialogues:
+  - id: midpoint-few-01
+    tone: light
+    when: { stage: few }
+    lines:
+      - { who: A, text: 'まだ少ないね', en: "Only a few so far." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }
+  - id: midpoint-few-02
+    tone: light
+    when: { stage: few }
+    lines:
+      - { who: A, text: 'まだ少ないね', en: "Only a few so far." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }
+  - id: midpoint-mid-01
+    tone: light
+    when: { stage: mid }
+    lines:
+      - { who: A, text: 'ちょうど半分だね', en: "Halfway there." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }
+  - id: midpoint-mid-02
+    tone: light
+    when: { stage: mid }
+    lines:
+      - { who: A, text: 'ちょうど半分だね', en: "Halfway there." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }
+  - id: midpoint-many-01
+    tone: light
+    when: { stage: many }
+    lines:
+      - { who: A, text: 'たくさん見つけたね', en: "We found plenty." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }
+  - id: midpoint-many-02
+    tone: light
+    when: { stage: many }
+    lines:
+      - { who: A, text: 'たくさん見つけたね', en: "We found plenty." }
+      - { who: B, text: 'はい　引き続きお願いします', en: "Yes. Please keep going." }

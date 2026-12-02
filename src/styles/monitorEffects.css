@@ -1,0 +1,484 @@
+/* Monitor-scope anomaly effects (ui_corruption / rule_break, #404). One block per ledger id, keyed on the `data-fx`
+   attribute that Cabinet writes on .retro (see src/utils/monitorEffects.ts). An effect that animates (RT-UI-09 / 12)
+   carries its own prefers-reduced-motion block next to it, and blinks 3 times a second at most (docs/engine/anomaly-ledger.md,
+   the flashing safety limit). */
+
+/* RT-UI-11 cabinet tilted: the whole cabinet (frame, buttons, picture) leans a few degrees; operation is unchanged.
+   scale(0.9) only keeps the leaning corners inside the screen (the cabinet is full-bleed on a phone).
+   `transform` (not the `rotate` property) so the loupe / edge-tap geometry can read the angle from the computed matrix
+   (src/utils/tiltGeometry.ts). */
+.retro[data-fx~='RT-UI-11'] .cabinet {
+  transform: rotate(3deg) scale(0.9);
+}
+
+/* RT-UI-03 camera keys stuck down: keys 2, 5 and 8 look pushed in (the pressed picture and the 3px sink of
+   `.key.pressed`), and stay so. Looks only: aria-pressed, the selected lamp and the click are untouched. */
+.retro[data-fx~='RT-UI-03'] .cam-cell:nth-child(3n + 2) .key {
+  border-image: url('/ui/cam-key-pressed.webp') 34 fill / 12px stretch;
+  transform: translateY(3px);
+}
+
+/* RT-UI-09 lamp lies: the REPORT lamp blinks with an irregular rhythm (each lit or dark stretch 0.17 to 0.8 s, so a
+   full blink is never shorter than 0.34 s: 3 a second at most), even with nothing unreported. The normal alert (#344)
+   is a steady 1 s beat; this one is not. While the picker is open the lamp is lit as always (`.lit` is excluded).
+   Reduced motion: it stays lit, like the normal alert. */
+.retro[data-fx~='RT-UI-09'] .lamp-big:not(.lit) {
+  animation: lamp-lie 5.22s steps(1, end) infinite;
+}
+@keyframes lamp-lie {
+  0% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  9.58% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  12.84% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  16.09% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  31.42% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  36.21% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  41% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  55.36% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  58.62% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  61.88% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  70.5% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  81.99% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+  93.49% {
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+  96.74% {
+    background-image: url('/ui/lamp-red-off.webp');
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-09'] .lamp-big:not(.lit) {
+    animation: none;
+    background-image: url('/ui/lamp-red-on.webp');
+    box-shadow: 0 0 12px 3px #ff3a2d99;
+  }
+}
+
+/* RT-UI-12 REC lamp rhythm: the red dot beside REC blinks fast and unevenly (never goes out: the dark stretch is the
+   normal blink's 0.15 opacity; each stretch 0.17 s or more, 3 blinks a second at most). Reduced motion: no blinking,
+   a dark red dot that stays still. */
+.retro[data-fx~='RT-UI-12'] .rec-dot {
+  animation: rec-erratic 4.93s steps(1, end) infinite;
+}
+@keyframes rec-erratic {
+  0% {
+    opacity: 1;
+  }
+  3.45% {
+    opacity: 0.15;
+  }
+  6.9% {
+    opacity: 1;
+  }
+  19.07% {
+    opacity: 0.15;
+  }
+  22.52% {
+    opacity: 1;
+  }
+  25.96% {
+    opacity: 0.15;
+  }
+  44.22% {
+    opacity: 1;
+  }
+  47.67% {
+    opacity: 0.15;
+  }
+  51.12% {
+    opacity: 1;
+  }
+  58.22% {
+    opacity: 0.15;
+  }
+  67.34% {
+    opacity: 1;
+  }
+  70.79% {
+    opacity: 0.15;
+  }
+  74.24% {
+    opacity: 1;
+  }
+  96.55% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-12'] .rec-dot {
+    animation: none;
+    background: #7a1d18;
+    box-shadow: none;
+  }
+}
+
+/* RT-UI-19 camera lamps all lit: every camera key's lamp is lit green, selected or not. */
+.retro[data-fx~='RT-UI-19'] .cam-cell .lamp.green {
+  background-image: url('/ui/lamp-green-on.webp');
+  background-size: 100% 100%;
+  box-shadow:
+    0 0 5px 1px #46ff74,
+    0 0 11px 3px #2fe05f88;
+}
+
+/* RT-UI-24 camera lamp wrong colour: the selected camera's lamp is lit blue instead of green (position right, only
+   the colour differs; hue-rotate turns the green picture and its glow together). */
+.retro[data-fx~='RT-UI-24'] .cam-cell .lamp.on.green {
+  filter: hue-rotate(100deg);
+}
+
+/* RT-UI-25 camera lamp white: the selected camera's lamp is lit white instead of green (position right, only the colour
+   differs; the same part as RT-UI-24, a different colour, so the two share `camera-lamp`). */
+.retro[data-fx~='RT-UI-25'] .cam-cell .lamp.on.green {
+  filter: grayscale(1) brightness(2);
+}
+
+/* RT-UI-08 digit glow colour: the TIME / REPORTS windows glow orange-red instead of green (the lamps are other parts).
+   Same custom-property-free override of the .vfd colour and glow in retro.css. */
+.retro[data-fx~='RT-UI-08'] .vfd {
+  color: #ffb27a;
+  text-shadow:
+    0 0 8px #ff5a1f,
+    0 0 2px #ffe3cf;
+}
+
+/* RT-UI-17 digit glow drop-out: GameHUD wraps every digit in .dg and marks every second one .dg--cut. A horizontal
+   band across the glyph is cut away (the value is unchanged, only the shape breaks). The mask also removes the glow
+   of the cut part, so the band reads as dark. */
+.retro[data-fx~='RT-UI-17'] .dg {
+  display: inline-block;
+}
+.retro[data-fx~='RT-UI-17'] .dg--cut {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0 30%,
+    transparent 30% 58%,
+    #000 58% 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0 30%,
+    transparent 30% 58%,
+    #000 58% 100%
+  );
+}
+
+/* RT-UI-18 digit ghost smear: a faint other digit (the aria-hidden .dg__g that GameHUD adds, so it is never read out)
+   sits over each digit and the glow is pulled a little into a vertical smear. .vfd clips it to the window frame. */
+.retro[data-fx~='RT-UI-18'] .vfd {
+  overflow: clip;
+}
+.retro[data-fx~='RT-UI-18'] .dg {
+  position: relative;
+  display: inline-block;
+  text-shadow:
+    0 -3px 3px rgba(121, 255, 208, 0.5),
+    0 3px 3px rgba(121, 255, 208, 0.5),
+    0 0 8px #2fe3a8;
+}
+.retro[data-fx~='RT-UI-18'] .dg__g {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.4;
+  filter: blur(0.6px);
+  text-shadow: none;
+  transform: translateY(3px) scaleY(1.25);
+  pointer-events: none;
+}
+
+/* RT-UI-23 colon blink tempo: the TIME colon blinks fast (--fast, period 0.34 s = at most 3 blinks a second) or stays lit (--steady); Cabinet picks one at random when the effect starts. Under
+   prefers-reduced-motion the colon is normally still, so it vanishes instead (readable without motion). */
+.retro[data-fx~='RT-UI-23'] .clock-colon--fast {
+  animation-duration: 0.34s;
+}
+.retro[data-fx~='RT-UI-23'] .clock-colon--steady {
+  animation: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-23'] .clock-colon--fast,
+  .retro[data-fx~='RT-UI-23'] .clock-colon--steady {
+    opacity: 0;
+  }
+}
+
+/* RT-UI-16 monitor mirrored: the whole cabinet (picture, TIME, text, buttons) is flipped left-right. Operation is
+   unchanged: the buttons are pressed where they are drawn. A `transform` for the same reason as RT-UI-11 (the loupe, the
+   edge tap and the knob drag read the matrix, src/utils/tiltGeometry.ts); exclusive with RT-UI-11 (cabinet-transform). */
+.retro[data-fx~='RT-UI-16'] .cabinet {
+  transform: scaleX(-1);
+}
+
+/* ORDER: feedGlitch.css (imported through CameraView, after this file in Cabinet.tsx) must come later than this file, so RT-FEED-22 / 11 on a camera win over RT-UI-22; Cabinet.test.tsx checks the import order. */
+/* RT-UI-22 noise gone for good: the grain and the scanlines stay off on every camera and in the loupe, whatever is done to
+   the monitor (a knock or a shake changes nothing: it is off already). Same two layers as the 10 s knock (#342). */
+.retro[data-fx~='RT-UI-22'] .noise,
+.retro[data-fx~='RT-UI-22'] .scan {
+  opacity: 0;
+}
+
+/* RT-UI-29 body tint: the cabinet face (the ground around the bezel, buttons and knobs) goes blue-green. The picture is
+   not touched (a filter on .cabinet would tint it, RT-FEED-21 / 26 do that). The face texture is multiplied by a colour. */
+.retro[data-fx~='RT-UI-29'] .cabinet {
+  background-color: #6fa9b0;
+  background-blend-mode: multiply;
+}
+/* the bezel is one picture (bezel_mon.webp, transparent opening): the same colour is multiplied in through that picture's own
+   alpha, so only the frame is tinted, never the opening (the picture). */
+.retro[data-fx~='RT-UI-29'] .bezel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #6fa9b0;
+  -webkit-mask: url('/ui/bezel_mon.webp') 0 0 / 100% 100% no-repeat;
+  mask: url('/ui/bezel_mon.webp') 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* RT-UI-15 speaker grille pulse: the grille glows and swells although nothing is playing (motion + light; the holes and
+   their layout do not change). Reduced motion keeps the glow and drops the movement. */
+.retro[data-fx~='RT-UI-15'] .cabinet-foot > .speaker {
+  animation: speaker-pulse 1.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes speaker-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--amber)) brightness(2.4);
+    transform: scaleY(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-15'] .cabinet-foot > .speaker {
+    animation: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--amber)) brightness(2.4);
+  }
+}
+
+/* RT-UI-27 speaker holes checkered: every other hole of the 2-row grille is plugged, a plain checkerboard (still, no
+   glow). --speaker-cols (how many holes fit in a row) is written on .speaker by useSpeakerGrille, so the mask lines up with the
+   hole tile exactly; the tile and the mask are both 1/cols of the width. The mask does not take pointer events away. */
+.retro[data-fx~='RT-UI-27'] .cabinet-foot > .speaker {
+  --speaker-cols: 24;
+  background-size: calc(100% / var(--speaker-cols)) 100%;
+  background-repeat: repeat-x;
+  -webkit-mask-image: conic-gradient(
+    #000 0 25%,
+    transparent 0 50%,
+    #000 0 75%,
+    transparent 0
+  );
+  mask-image: conic-gradient(
+    #000 0 25%,
+    transparent 0 50%,
+    #000 0 75%,
+    transparent 0
+  );
+  -webkit-mask-size: calc(200% / var(--speaker-cols)) 100%;
+  mask-size: calc(200% / var(--speaker-cols)) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* RT-UI-10 cursor glitch: with a mouse (a hover-capable fine pointer; touch has no cursor, so the draw leaves the effect
+   out there, see `needsFinePointer` of the effect registry and `monitorEffectPlayable` in monitorEffects.ts), the cursor over the whole monitor keeps changing to a shape that does not match
+   what is under it (waiting, forbidden, busy, help), whatever is under it. Looks only: every click does what it did.
+   The animation sits on .retro and everything inside inherits it (!important beats the knob / key rules). A cursor
+   is not a flash or a movement of the picture, so reduced motion keeps it. */
+@media (hover: hover) and (pointer: fine) {
+  .retro[data-fx~='RT-UI-10'] {
+    animation: cursor-glitch 3.6s steps(1, end) infinite;
+  }
+  .retro[data-fx~='RT-UI-10'] * {
+    cursor: inherit !important;
+  }
+}
+@keyframes cursor-glitch {
+  0% {
+    cursor: wait;
+  }
+  20% {
+    cursor: not-allowed;
+  }
+  40% {
+    cursor: progress;
+  }
+  55% {
+    cursor: help;
+  }
+  75% {
+    cursor: no-drop;
+  }
+}
+
+/* RT-UI-30 whole screen flash: the moment it appears, a white veil over the whole browser viewport (cabinet, knobs,
+   buttons and all) pulses 3 times (0.5 s each, 2 a second, under the 3 a second limit) and the animation then ENDS
+   (iteration count 1): a full-screen flash must end after a few times (docs/engine/anomaly-ledger.md, the flashing safety limit).
+   What stays until the report is a still white veil. THE STRENGTH IS TWO NUMBERS HERE AND NOWHERE ELSE (the ledger and
+   the README only point at them; monitorEffects.test.ts checks), `--veil-rest` (the still veil, 20%, CONFIRMED
+   2026-11-18: 5% was not noticed at all, #453) and `--veil-pulse` (how far the pulse peaks above it:
+   12 points, so the peak is about a third of full white at most (test: <= 0.4), never a full white flash). Safety
+   margin: 2 pulses a second and only 3 in all (limit 3 a second, WCAG 2.3.1), and a step of at most 12 points of white
+   (less over a bright picture). The report dialog (z-index 100) is under the veil on purpose: a full-screen effect
+   covers everything and stays readable. The still
+   veil is also the reduced-motion look: no pulses at all, #381. The veil takes no pointer events. */
+.retro[data-fx~='RT-UI-30']::after {
+  --veil-rest: 0.2;
+  --veil-pulse: 0.12;
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* above the cabinet and the report dialog (100), below the screen fade (999 / 1000, screenFade.css) */
+  background: #fff;
+  opacity: var(--veil-rest);
+  pointer-events: none;
+  animation: screen-flash 1.5s linear 1;
+}
+@keyframes screen-flash {
+  0%,
+  33.333%,
+  66.667%,
+  100% {
+    opacity: var(--veil-rest);
+  }
+  16.667%,
+  50%,
+  83.333% {
+    opacity: calc(var(--veil-rest) + var(--veil-pulse));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-30']::after {
+    animation: none;
+  }
+}
+
+/* RT-UI-01 report button drift: the REPORT key slowly wanders a few pixels off its place and back (never off the panel,
+   never gone, always pressable). `translate` (not transform) so the key's own pressed sink (transform) still works.
+   Slow movement, no blinking. Reduced motion: it stays a little off place, still. */
+.retro[data-fx~='RT-UI-01'] .key-report {
+  animation: report-drift 9s ease-in-out infinite;
+}
+@keyframes report-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 7px -3px;
+  }
+  50% {
+    translate: -2px 4px;
+  }
+  75% {
+    translate: -8px -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-fx~='RT-UI-01'] .key-report {
+    animation: none;
+    translate: 6px -3px;
+  }
+}
+
+/* RT-UI-20 camera key missing: one key (Cabinet picks which, CameraStrip marks it `.key--gone`) loses its face, its
+   number and its pressed picture, and only an empty dark recess is left where it was. It cannot be pressed (disabled,
+   aria-hidden); the camera is still reached by the number key, the arrows and the edge tap. */
+.cam-cell .key.key--gone {
+  border-image: none;
+  background: #0006;
+  border-radius: 4px;
+  color: transparent;
+  text-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+
+/* RT-UI-14 / RT-UI-28 model plate: the plate picture has a transparent ground, so the printed "42" is cut away by
+   clipping the picture to "Video Monitor CR-" (the "42" starts at 74% of the width) and the replacement digits are
+   drawn over the freed corner (.plate-num, written by CabinetFoot only while one of them runs) in an outline like the
+   printed one. Three digits are squeezed sideways to fit the same corner (never past the plate's right edge). */
+.retro[data-fx~='RT-UI-14'] .cabinet-foot > .model-plate,
+.retro[data-fx~='RT-UI-28'] .cabinet-foot > .model-plate {
+  clip-path: inset(0 26.5% 0 0);
+}
+.cabinet-foot > .plate-num {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* the corner the "42" occupied: 26.5% of the plate's width (155:40 at the strip's height) */
+  width: calc(var(--plate-h) * 155 / 40 * 0.265);
+  height: var(--plate-h);
+  overflow: visible;
+}
+/* the text is stretched to a fixed width inside the 82 x 80 box (`textLength`), so the fallback font does not matter
+   and three digits are squeezed sideways instead of passing the plate's right edge */
+.cabinet-foot > .plate-num text {
+  font:
+    900 100px 'Arial Black',
+    Impact,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  fill: none;
+  stroke: #433a2f;
+  stroke-width: 4.2px;
+  stroke-linejoin: round;
+}
+
+/* RT-RULE-02 REPORT button double press: while it runs, the REPORT key sits a little way down, as if half pressed (the
+   hint, there before the first press). Looks only. Not while the picker is open or the key is really pressed (those
+   keep their own deeper look). The first press's flash is the lamp's own `.lit` (Cabinet), nothing to draw here. */
+.retro[data-fx~='RT-RULE-02'] .key-report:not(.pressed):not(:active) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #6a130d,
+    0 4px 4px #0006,
+    inset 0 2px 3px #0004;
+}

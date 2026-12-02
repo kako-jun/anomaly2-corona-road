@@ -1,0 +1,10 @@
+/* App-level page background for wider viewports. All visual tokens come from index.css :root. */
+@media (min-width: 481px) {
+  body {
+    background: linear-gradient(
+      135deg,
+      var(--surface-0) 0%,
+      var(--surface-2) 100%
+    );
+  }
+}

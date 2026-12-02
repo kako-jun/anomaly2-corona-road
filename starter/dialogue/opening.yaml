@@ -1,0 +1,12 @@
+# Opening exchange of a shift (starter placeholder: replace with the stage's own lines).
+dialogues:
+  - id: opening-01
+    tone: light
+    lines:
+      - { who: A, text: 'じゃあ　今夜もよろしく', en: "Well then, let's get through tonight." }
+      - { who: B, text: 'はい　モニターを見ておきます', en: "Yes. I'll keep an eye on the monitors." }
+  - id: opening-02
+    tone: light
+    lines:
+      - { who: A, text: '準備はいい？', en: "Ready?" }
+      - { who: B, text: 'はい　いつでも大丈夫です', en: "Yes. Whenever you are." }

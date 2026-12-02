@@ -1,0 +1,62 @@
+# Conversations about one anomaly, said after a wrong report (starter placeholder; optional per anomaly).
+dialogues:
+  - id: an-ST-01-person-first-01
+    tone: serious
+    when: { anomaly: ST-01-person-first }
+    lines:
+      - { who: A, text: '焦らず　床の中央をゆっくり見よう', en: "No rush. Let's take a slow look at the middle of the floor." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-02-person-second-01
+    tone: serious
+    when: { anomaly: ST-02-person-second }
+    lines:
+      - { who: A, text: '焦らず　画面の中央をゆっくり見よう', en: "No rush. Let's take a slow look at the middle of the frame." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-03-person-last-01
+    tone: serious
+    when: { anomaly: ST-03-person-last }
+    lines:
+      - { who: A, text: '焦らず　中央の左をゆっくり見よう', en: "No rush. Let's take a slow look at left of the middle." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-04-sample-cat-01
+    tone: serious
+    when: { anomaly: ST-04-sample-cat }
+    lines:
+      - { who: A, text: '焦らず　床の中央をゆっくり見よう', en: "No rush. Let's take a slow look at the middle of the floor." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-05-sample-bag-01
+    tone: serious
+    when: { anomaly: ST-05-sample-bag }
+    lines:
+      - { who: A, text: '焦らず　中央あたりをゆっくり見よう', en: "No rush. Let's take a slow look at around the middle." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-06-sample-shadow-01
+    tone: serious
+    when: { anomaly: ST-06-sample-shadow }
+    lines:
+      - { who: A, text: '焦らず　中央の下をゆっくり見よう', en: "No rush. Let's take a slow look at below the middle." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-07-sample-lamp-01
+    tone: serious
+    when: { anomaly: ST-07-sample-lamp }
+    lines:
+      - { who: A, text: '焦らず　中央あたりをゆっくり見よう', en: "No rush. Let's take a slow look at around the middle." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-08-sample-cup-01
+    tone: serious
+    when: { anomaly: ST-08-sample-cup }
+    lines:
+      - { who: A, text: '焦らず　中央の下をゆっくり見よう', en: "No rush. Let's take a slow look at below the middle." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-09-late-box-01
+    tone: serious
+    when: { anomaly: ST-09-late-box }
+    lines:
+      - { who: A, text: '焦らず　左をゆっくり見よう', en: "No rush. Let's take a slow look at the left." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }
+  - id: an-ST-10-late-lamp-01
+    tone: serious
+    when: { anomaly: ST-10-late-lamp }
+    lines:
+      - { who: A, text: '焦らず　右をゆっくり見よう', en: "No rush. Let's take a slow look at the right." }
+      - { who: B, text: 'はい　もう一度見てみます', en: "Yes. I'll look once more." }

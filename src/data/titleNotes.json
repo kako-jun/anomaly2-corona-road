@@ -1,0 +1,77 @@
+{
+  "notes": [
+    {
+      "id": "camera",
+      "ja": {
+        "file": "ja-1.webp",
+        "heading": "① カメラ切替",
+        "lines": ["番号ボタンをタップ。", "または、左右の枠をタップ。"],
+        "alt": "カメラ切替。番号ボタンをタップ。または、左右の枠をタップ。",
+        "width": 600,
+        "height": 450
+      },
+      "en": {
+        "file": "en-1.webp",
+        "heading": "1. SWITCH CAMERA",
+        "lines": ["Tap a number button,", "or tap the left or right frame."],
+        "alt": "Switch camera. Tap a number button, or tap the left or right frame.",
+        "width": 600,
+        "height": 450
+      }
+    },
+    {
+      "id": "knobs",
+      "ja": {
+        "file": "ja-2.webp",
+        "heading": "② つまみ",
+        "lines": [
+          "明るさ・コントラスト・音量は、",
+          "つまみを左右にドラッグ。",
+          "タップすると初期位置に戻る。"
+        ],
+        "alt": "つまみ。明るさ・コントラスト・音量は、つまみを左右にドラッグ。タップすると初期位置に戻る。",
+        "width": 600,
+        "height": 450
+      },
+      "en": {
+        "file": "en-2.webp",
+        "heading": "2. KNOBS",
+        "lines": [
+          "Drag a knob left or right",
+          "for brightness, contrast, volume.",
+          "Tap it to reset."
+        ],
+        "alt": "Knobs. Drag a knob left or right for brightness, contrast, volume. Tap it to reset.",
+        "width": 600,
+        "height": 450
+      }
+    },
+    {
+      "id": "report",
+      "ja": {
+        "file": "ja-3.webp",
+        "heading": "③ 報告",
+        "lines": [
+          "おかしなところを見つけたら、",
+          "REPORT を押してカテゴリを選ぶ。",
+          "まちがいは３回まで。"
+        ],
+        "alt": "報告。おかしなところを見つけたら、REPORT を押してカテゴリを選ぶ。まちがいは３回まで。",
+        "width": 600,
+        "height": 450
+      },
+      "en": {
+        "file": "en-3.webp",
+        "heading": "3. REPORT",
+        "lines": [
+          "When you see something strange,",
+          "press REPORT and pick a category.",
+          "You can be wrong up to 3 times."
+        ],
+        "alt": "Report. When you see something strange, press REPORT and pick a category. You can be wrong up to 3 times.",
+        "width": 600,
+        "height": 450
+      }
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+/* Investigation note (#297). The paper is drawn at a fixed 340x620 and scaled by InvestigationNote.tsx.
+   Body text: Zen Kurenaido (Japanese) / Caveat (English); scribbles and numbers: Yomogi / Caveat. Both
+   Japanese fonts are the stage's subsets in stage/public/fonts/, served at /fonts/ (SIL OFL 1.1, texts in
+   public/fonts/OFL-*.txt, see README; characters: stage/fonts/note-chars.txt, docs/stage-pack/stage-config.md). */
+@font-face {
+  font-family: 'NoteZen';
+  src: url('/fonts/note-zen-kurenaido.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NoteYomogi';
+  src: url('/fonts/note-yomogi.woff2') format('woff2');
+  font-display: swap;
+}
+
+.note-screen {
+  --ink: #3a2f22;
+  --paper: #f0e7cd;
+  --paper-edge: #d9cba4;
+  --tape: rgba(217, 206, 176, 0.78);
+  --blue: #27427a;
+  --red: #a93326;
+  --stamp: #8c2b20;
+  --rule: rgba(110, 92, 60, 0.28);
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  /* #467: real full screen reaches under the status bar / home bar; the note stays inside (border-box keeps the height) */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: var(--ink);
+}
+.note-screen *,
+.note-screen *::before,
+.note-screen *::after {
+  box-sizing: border-box;
+}
+.note-fit {
+  position: relative;
+  flex: none;
+}
+.note-paper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 620px;
+  transform-origin: 0 0;
+  background: var(--paper);
+  box-shadow:
+    0 1px 3px #000a,
+    inset 0 0 0 1px var(--paper-edge);
+  padding: 18px 16px 8px; /* the circled action at the bottom is taller than the old key: the room comes from here, not from a smaller loop */
+  display: flex;
+  flex-direction: column;
+}
+.note-paper::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 74px;
+  height: 15px;
+  margin-left: -37px;
+  background: var(--tape);
+  box-shadow: 0 1px 1px #0003;
+  transform: rotate(var(--tilt-tape));
+}
+.note-ja {
+  font-family:
+    'NoteZen', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+}
+.note-en {
+  font-family: 'Caveat', cursive;
+}
+.note-ja .note-hw {
+  font-family: 'NoteYomogi', 'NoteZen', sans-serif;
+}
+.note-en .note-hw {
+  font-family: 'Caveat', cursive;
+}
+
+.note-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.note-hdr h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+.note-en .note-hdr h1 {
+  font-size: 32px;
+  letter-spacing: 0.04em;
+}
+.note-night {
+  transform: rotate(var(--tilt-night));
+  transform-origin: 100% 100%;
+  font-size: 15px;
+  line-height: 20px;
+}
+.note-en .note-night {
+  font-size: 21px;
+}
+
+.note-stamps {
+  margin: 6px 0 4px;
+  padding-top: 4px; /* the tilted big stamp rises into the title otherwise */
+  min-height: 28px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.note-stamp {
+  position: relative;
+  display: inline-block;
+  color: var(--stamp);
+  padding: 3px 10px; /* the red frame is four hand-ruled strokes (HandFrame), 2px thick: it replaces the old border */
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  /* a stamp pressed by hand: slightly off the line, not a perfect rectangle (uneven border and corners) */
+  transform: translate(0.6px, -0.5px) rotate(var(--tilt-stamp));
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+}
+.note-en .note-stamp {
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+.note-stamp.note-big {
+  font-size: 26px;
+  line-height: 30px;
+  padding: 5px 15px;
+  transform: translate(-0.9px, 1.1px) rotate(var(--tilt-stamp-big));
+}
+.note-en .note-stamp.note-big {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.note-board {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+.note-slot {
+  position: relative;
+  width: 68px;
+  text-align: center;
+}
+.note-slot img {
+  display: block;
+  width: 68px;
+  height: 68px;
+}
+.note-slot-l {
+  display: block;
+  transform-origin: 50% 50%;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 14px;
+}
+.note-en .note-slot-l {
+  font-size: 16px;
+}
+.note-slot-new {
+  position: absolute;
+  right: 0;
+  top: -15px;
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--red);
+  background: var(--paper);
+  padding: 0 2px;
+  transform: rotate(var(--tilt-tag));
+}
+.note-en .note-slot-new {
+  font-size: 16px;
+}
+
+.note-notes {
+  /* The synopsis and the scribbles share one ruled sheet: every line, printed or scribbled, sits on the rules. */
+  --note-rule: 22px; /* the one line pitch: rules, line height and the scribble gap; check:note-wrap reads it from here */
+  position: relative;
+  display: flex; /* a column, so the tail below takes the rest of the sheet and the drawing can be fitted to it (#497) */
+  flex-direction: column;
+  margin-top: 6px;
+  min-height: 196px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--note-rule) - 1px),
+    var(--rule) calc(var(--note-rule) - 1px),
+    var(--rule) var(--note-rule)
+  );
+  background-position: 0 1px;
+}
+.note-before .note-stamps {
+  padding-top: 0; /* only the small stamp: it does not need the room the big one does */
+}
+.note-tagged .note-board {
+  /* room above the frames for the red "found" tag: 3px or more from the frame below and the stamp above */
+  margin-top: 16px;
+}
+.note-after .note-notes {
+  /* The after-night stamp row is taller (the big stamp); the synopsis there is 6 lines at most. */
+  min-height: 194px;
+}
+.note-syn p,
+.note-scrib p {
+  margin: 0;
+  white-space: nowrap; /* every data line is one handwritten line: the browser never wraps it */
+  line-height: var(--note-rule);
+  font-size: 15px;
+}
+.note-en .note-syn p {
+  font-size: 20px;
+}
+.note-scrib {
+  /* Continues right under the last synopsis line, tilted like a note jotted in the margin. */
+  width: fit-content;
+  /* A gap after the synopsis: the scribble reads as a separate jotting, not a continuation . It is one rule
+     pitch, not a free number: with this handwriting font that puts the middle of each scribble line about 5px above
+     its rule, like the synopsis, so the turned line (its ends move up to +-8px: the longest line, 232px wide at -3.81 degrees, about 15.4px end to end) crosses
+     a rule only slightly. The old 17px put the middle of the line 10px up, so the rules ran through the letters
+     (check:note-wrap, RULEFIT). */
+  margin: var(--note-rule) 0 0 4px;
+  color: var(--blue);
+}
+.note-scrib p {
+  /* Every line is turned as one piece (the glyphs lean with it, no per-letter offsets), each by its own angle
+     (noteTilt.ts), about its own middle: the left end dips and the right end lifts by the same few px. */
+  transform-origin: 50% 50%;
+}
+.note-en .note-scrib p {
+  font-size: 20px;
+}
+
+.note-tail {
+  /* The scribbles and, when the one-liner has a drawing (#325), the bay beside them: the drawing takes whatever width
+     the longest scribble line leaves (a row, so the scribbles keep their place and size). */
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto; /* down to the bottom of the ruled sheet: the bay is that tall, whatever the scribbles are */
+}
+.note-tail > .note-scrib {
+  flex: none;
+}
+.note-bay {
+  /* the room right of the scribbles: 6px of air from the longest line (its turned end reaches about 0.5px past its box); the drawing hangs in it, out of the flow */
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: 6px;
+}
+.note-sketch {
+  /* The drawing that goes with an anomaly's one-liner (#325): under the last synopsis line (the bay starts where the
+     synopsis ends), at the right edge, over the rules like a doodle in the margin; out of the flow, so it moves nothing.
+     Height: 50px at most, 6px under the line (the English hand's text box is about 3px taller than its line), fitted to the
+     sheet's rest when that is less (see max-height). Width: at most 96px, and never more
+     than the bay: about 55px beside the longest scribble (elder3 dawn in Japanese), more where the scribble is shorter or
+     absent. check:note-wrap measures every drawing at that worst sheet. */
+  position: absolute;
+  right: 3px;
+  top: 6px;
+  max-width: min(96px, calc(100% - 3px));
+  /* #497: the paper is a fixed 340x620 and the numbers box keeps 8px to the buttons, so the sheet cannot grow for the drawing.
+     Instead the drawing is fitted to what the sheet has left under the last synopsis line: 50px at most, else the bay (=
+     rest of the sheet) minus 6px (top) and 3px (the tilt of a 96px wide drawing lifts each corner 96 * sin 3.3 deg / 2 = 2.8px
+     past its box). With 6 synopsis lines or fewer the bay is 62px or more, so it is 50px as before; only a 7-line sheet
+     (new kinds + quota met + kept tail + hypothesis + one-liner) draws it smaller: 31px (it has no scribble: a night with a
+     scribble is kept to 6 lines, #520), so a tall drawing gets thin (wind chime). Accepted (docs/engine/cabinet-design.md). */
+  max-height: min(50px, calc(100% - 9px));
+  transform: rotate(var(--tilt-sketch));
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.note-form {
+  position: relative;
+  margin-top: 6px;
+  padding: 7.5px 11.5px; /* 6/10 + the 1.5px hand-ruled frame (HandFrame) that replaces the old border */
+  background: rgba(255, 255, 255, 0.18);
+}
+.note-fcols {
+  display: flex;
+  gap: 14px;
+}
+.note-fshift {
+  margin-top: 3px;
+  border-top: 1.5px dashed #8a7d5e;
+}
+.note-fshift .note-fr b {
+  font-size: 19px;
+}
+.note-fcol {
+  flex: 1.1;
+}
+.note-fcol + .note-fcol {
+  flex: 1;
+  border-left: 1.5px dashed #8a7d5e;
+  padding-left: 12px;
+}
+.note-fh {
+  font-size: 13px;
+  line-height: 16px;
+  border-bottom: 1.5px solid #6b5f45;
+  margin-bottom: 3px;
+  letter-spacing: 0.1em;
+}
+.note-en .note-fh {
+  font-size: 18px;
+  line-height: 18px;
+}
+.note-fr {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  height: 24px; /* a big number never pushes the next row down */
+  line-height: 24px;
+  font-size: 13px;
+}
+.note-en .note-fr {
+  font-size: 18px;
+}
+.note-fl {
+  flex: 1;
+  white-space: nowrap;
+}
+/* A count never wraps and keeps the width its digits need (#429): the column grows to its widest row (a flex item cannot
+   shrink below its content), and the Japanese type tightens by the widest count (data-digits 1-3, at most 3 digits: 999). */
+.note-fr b {
+  flex: none;
+  white-space: nowrap;
+}
+.note-fr small {
+  flex: none;
+}
+.note-fr b {
+  font-weight: 400;
+  font-size: 21px;
+  color: var(--blue);
+  min-width: 30px;
+  text-align: right;
+  line-height: 1;
+}
+.note-en .note-fr b {
+  font-size: 26px;
+}
+.note-fcol + .note-fcol .note-fr b {
+  font-size: 19px;
+}
+.note-fr small {
+  font-size: 12px;
+  width: 14px;
+}
+.note-ja .note-form[data-digits='2'] .note-fcol .note-fr b {
+  font-size: 16px;
+}
+.note-ja .note-form[data-digits='3'] .note-fcol .note-fr b {
+  font-size: 15px;
+}
+.note-ja .note-form[data-digits='3'] .note-fcol .note-fl {
+  font-size: 12px;
+}
+.note-ja .note-form[data-digits='3'] .note-fcol .note-fr small {
+  font-size: 12px;
+  width: 12px;
+}
+.note-ja .note-form[data-digits='3'] .note-fcols {
+  gap: 8px;
+}
+.note-ja .note-form[data-digits='3'] .note-fcol + .note-fcol {
+  padding-left: 8px;
+}
+.note-blank {
+  display: inline-block;
+  width: 26px;
+  height: 16px;
+  border-bottom: 1.5px solid #8a7d5e;
+}
+
+/* The action at the bottom right (#297): the detective's handwriting on the paper, not a key. It is still a
+   <button>, 44px or more tall (the transparent box is the tap area); the look is blue ballpoint words circled by
+   hand + an arrow. No fill, border or shadow. */
+.note-btn {
+  position: relative;
+  align-self: flex-end;
+  margin-top: auto;
+  min-width: 96px;
+  min-height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  background: none;
+  --pen: #1f3f8a; /* blue ballpoint, a little darker than the scribbles (contrast on the paper is over 7) */
+  --pen-hover: #12296b;
+  color: var(--pen);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  transform: rotate(var(--tilt-action));
+  transform-origin: 100% 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.note-en .note-btn {
+  font-size: 29px;
+  letter-spacing: 0.02em;
+}
+.note-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.note-act-text {
+  position: relative;
+  display: inline-block;
+  padding: 9px 26px 11px 22px; /* room between the words and the loop: it must not look cramped */
+}
+.note-en .note-act-text {
+  padding: 5px 26px 7px 22px;
+}
+.note-act-ring,
+.note-act-focus {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.note-act-ring {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.note-act-loop {
+  stroke-width: 1.7px;
+  transition: stroke-width 0.12s;
+}
+.note-act-heavy {
+  stroke-width: 2.6px;
+  opacity: 0.8;
+}
+.note-act-arrow {
+  flex: none;
+  display: block;
+  margin-top: 3px;
+  pointer-events: none;
+}
+.note-act-focus {
+  inset: -2px -2px -2px -4px; /* the second loop stays inside the paper and clear of the arrow (check:note-wrap) */
+  width: calc(100% + 6px);
+  height: calc(100% + 4px);
+  opacity: 0;
+  color: var(--ink);
+}
+.note-btn:focus-visible {
+  outline: none;
+}
+.note-btn:focus-visible .note-act-focus {
+  opacity: 1;
+}
+.note-btn:active:not(:disabled) {
+  transform: translateY(2px) rotate(var(--tilt-action));
+}
+@media (hover: hover) {
+  .note-btn:hover:not(:disabled) {
+    color: var(--pen-hover);
+  }
+  .note-btn:hover:not(:disabled) .note-act-loop {
+    stroke-width: 2.4px;
+  }
+  .note-btn:hover:not(:disabled) .note-act-heavy {
+    stroke-width: 3.2px;
+  }
+}
+
+/* A hand-ruled outline (HandFrame): drawn over the box it sits in, never closed into a tidy rectangle. */
+.note-hand-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.note-form > .note-hand-frame {
+  color: #6b5f45;
+}
+
+/* Share (#455, #472). A key fixed in the bottom-left corner of the screen (the paper's own size is never touched: on a
+   narrow screen it sits over the paper's empty bottom-left corner, left of the circled action; on a wide or low screen it
+   is beside the paper) and a sheet it opens over a dim backdrop. Both are made like the rest of the note: a scrap of
+   paper with a piece of tape, a hand-ruled dashed edge, the note fonts, the red stamp ink. Everything is static: no
+   transitions or animation, so reduced motion changes nothing. */
+.share-open {
+  position: fixed;
+  z-index: 5;
+  left: calc(env(safe-area-inset-left, 0px) + 8px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 6px; /* the six Japanese letters must stay left of the circled action at 360px */
+  /* a darker scrap than the paper, so it shows on the paper and on the dark screen alike */
+  border: 1.5px dashed #8a7d5e;
+  border-radius: 1px;
+  background: #e4d6ae;
+  box-shadow: 0 1px 3px #000a;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transform: rotate(
+    -2.4deg
+  ); /* its own angles: not the paper's tape or a label's, which sit next to it */
+  transform-origin: 0 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-open::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 30px;
+  height: 11px;
+  margin-left: -15px;
+  background: rgba(
+    168,
+    150,
+    104,
+    0.8
+  ); /* darker than the paper's tape: it must show on the tan scrap */
+  box-shadow: 0 1px 1px #0004;
+  transform: rotate(3.6deg);
+  pointer-events: none;
+}
+.note-en .share-open {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+.share-back {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px)
+    calc(env(safe-area-inset-right, 0px) + 12px)
+    calc(env(safe-area-inset-bottom, 0px) + 12px)
+    calc(env(safe-area-inset-left, 0px) + 12px);
+  background: rgba(0, 0, 0, 0.72);
+}
+.share-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  padding: 16px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 3px #000a,
+    inset 0 0 0 1px var(--paper-edge);
+  color: var(--ink);
+}
+/* the tape that holds the sheet up (as on the paper) */
+.share-sheet::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 74px;
+  height: 15px;
+  margin-left: -37px;
+  background: var(--tape);
+  box-shadow: 0 1px 1px #0003;
+  transform: rotate(4.4deg);
+  pointer-events: none;
+}
+/* a dashed ruled edge drawn inside the sheet */
+.share-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed #8a7d5e;
+  pointer-events: none;
+}
+.share-head {
+  margin: 0;
+  padding-bottom: 2px;
+  font-size: 17px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  border-bottom: 1.5px solid #6b5f45;
+}
+.note-en .share-head {
+  font-size: 24px;
+}
+.share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px; /* room for the focus ring of a thumbnail, which sits outside its chosen frame */
+  min-height: 0;
+  /* two rows of thumbnails (64px + 8px gap + the padding): a longer list scrolls itself, so the preview keeps its size (#498) */
+  max-height: 152px;
+  overflow-y: auto;
+}
+.share-thumb {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-pic {
+  position: relative;
+  display: block;
+  width: 48px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 1px 2px #0006;
+  outline: 2px solid #b7a981;
+  outline-offset: 1px;
+}
+.share-thumb[aria-checked='true'] .share-pic {
+  outline-color: var(--stamp);
+  outline-width: 3px;
+}
+.share-thumb:focus-visible .share-pic {
+  /* the chosen frame (outline) stays; the ring is two shadows outside it: paper, then blue */
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 7px #1d4fb0;
+}
+.share-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.share-pic img.share-pic-ov {
+  inset: auto;
+  object-fit: fill;
+}
+.share-preview {
+  /* the picture that will be shared, as large as the sheet allows (#498); keeps its ratio (the frame's) while it is made */
+  flex: 0 1 auto;
+  align-self: center;
+  min-height: 0;
+  height: min(46vh, 460px);
+  height: min(46dvh, 460px);
+  aspect-ratio: 1246 / 1679;
+  max-width: 100%;
+  background: #111;
+  box-shadow: 0 1px 2px #0006;
+}
+.share-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* a low landscape screen: the preview takes the whole height on the left, the rest stacks on the right (#498) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .share-sheet {
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    column-gap: 14px;
+  }
+  .share-head {
+    grid-column: 1 / -1;
+  }
+  .share-preview {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    /* a fixed height that does not depend on the picture, so the preview and the sheet never change size when it arrives (#498) */
+    height: min(calc(100vh - 110px), 460px);
+    height: min(calc(100dvh - 110px), 460px);
+    max-height: none;
+    min-height: 0;
+  }
+  .share-list {
+    max-height: none;
+    grid-column: 2;
+    grid-row: 2;
+    align-content: flex-start;
+  }
+  .share-acts {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .share-status {
+    grid-column: 2;
+    grid-row: 4;
+  }
+}
+.share-acts {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+/* A button is a hand-ruled box on the paper (HandFrame inside it); "share" is the red stamp, "back" plain ink. */
+.share-btn {
+  position: relative;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--stamp);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-btn.share-close {
+  color: var(--ink);
+}
+.note-en .share-btn {
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+.share-open:focus-visible,
+.share-btn:focus-visible {
+  outline: 3px solid #1d4fb0;
+  outline-offset: 2px;
+}
+/* the key also stands on the black screen: a paper-coloured band under the blue ring keeps 3:1 on both */
+.share-open:focus-visible {
+  box-shadow: 0 0 0 8px var(--paper);
+}
+.share-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.share-status {
+  margin: 0;
+  min-height: 16px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--stamp);
+}
+.note-en .share-status {
+  font-size: 19px;
+  line-height: 18px;
+}

@@ -1,0 +1,5 @@
+# The story flags (the only place their conditions are written). The starter has no story (`story: null` in
+# stage.config.ts), so one plain flag is enough; it is not used by any conversation.
+flags:
+  veteran:
+    foundTotal: 1

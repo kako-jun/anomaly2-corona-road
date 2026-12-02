@@ -1,0 +1,44 @@
+# Said when a shift ends (starter placeholder). dawn / withdraw, each with quota met / unmet. A stage with a story adds `final: true` ones and the ending.
+dialogues:
+  - id: closing-dawn-met-01
+    tone: light
+    when: { result: dawn, quota: met }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-met-02
+    tone: light
+    when: { result: dawn, quota: met }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-unmet-01
+    tone: light
+    when: { result: dawn, quota: unmet }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-unmet-02
+    tone: light
+    when: { result: dawn, quota: unmet }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-met-01
+    tone: light
+    when: { result: withdraw, quota: met }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-met-02
+    tone: light
+    when: { result: withdraw, quota: met }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-unmet-01
+    tone: light
+    when: { result: withdraw, quota: unmet }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }

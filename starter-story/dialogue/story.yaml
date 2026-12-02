@@ -1,0 +1,30 @@
+# Conversations said once when a story flag is raised (starter-story placeholder; one per flag in flags.yaml).
+dialogues:
+  - id: story-first
+    tone: serious
+    when: { flag: first }
+    lines:
+      - { who: A, text: '１人目が見つかったね', en: "The first one is found." }
+      - { who: B, text: 'はい　次も探しましょう', en: "Yes. Let's look for the next." }
+  - id: story-second
+    tone: serious
+    when: { flag: second }
+    lines:
+      - { who: A, text: '２人目も見つかったね', en: "The second one too." }
+      - { who: B, text: 'はい　あと１人ですね', en: "Yes. One more to go." }
+  - id: story-last
+    tone: serious
+    when: { flag: last }
+    lines:
+      - { who: A, text: '最後の１人だね', en: "The last one." }
+      - { who: B, text: 'はい　これで全員です', en: "Yes. That is everyone." }
+  - id: story-latePrelude
+    tone: serious
+    when: { flag: latePrelude }
+    lines:
+      - { who: A, text: '何かが　変わり始めたね', en: "Something has started to change." }
+  - id: story-lastPrelude
+    tone: serious
+    when: { flag: lastPrelude }
+    lines:
+      - { who: B, text: '誰かが　来る気がします', en: "I feel someone is coming." }

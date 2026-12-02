@@ -1,0 +1,12 @@
+# Said once when the quota is reached (starter placeholder).
+dialogues:
+  - id: quota-reached-01
+    tone: light
+    lines:
+      - { who: A, text: 'よし　ノルマは達成だね', en: "Good, the quota is met." }
+      - { who: B, text: 'はい　この調子で行きましょう', en: "Yes. Let's keep it up." }
+  - id: quota-reached-02
+    tone: light
+    lines:
+      - { who: A, text: '今夜は調子がいい', en: "I'm on a roll tonight." }
+      - { who: B, text: 'はい　見えていますね', en: "Yes, you're spotting them." }

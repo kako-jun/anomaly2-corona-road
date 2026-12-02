@@ -1,0 +1,54 @@
+/* Screen transitions (#336). Durations come from transitionTiming() through --screen-fade-out-ms / -in-ms / -ms. */
+.screen-fade-root {
+  display: contents;
+}
+.screen-fade-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  /* Rising from black (back to 0) takes the in time. */
+  transition: opacity var(--screen-fade-in-ms) linear;
+}
+.screen-fade-veil[data-dark='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  /* Going dark takes the out time. */
+  transition-duration: var(--screen-fade-out-ms);
+}
+/* cross: the old screen lies over the new one and fades away. */
+.screen-fade-ghost {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  pointer-events: none;
+  animation: screen-fade-ghost var(--screen-fade-ms) linear forwards;
+}
+@keyframes screen-fade-ghost {
+  to {
+    opacity: 0;
+  }
+}
+/* The slow change into the ending's CAM 09 (#495): `story.final.endingFade` in stage/stage.config.ts. */
+.ending-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ending-veil-ms) linear;
+}
+.ending-veil[data-dark='true'] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending-veil,
+  .screen-fade-veil,
+  .screen-fade-ghost {
+    display: none;
+  }
+}

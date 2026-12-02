@@ -1,0 +1,21 @@
+# The story flags (the only place their conditions are written; format: docs/engine/dialogue-ledger.md). The conversations
+# (story.yaml) name only the flag. All conditions are AND; a number means "this many or more".
+#
+# A person's flag (`story` of stage.config.ts says which are the people and which is the final one): the condition is when
+# the person may appear on a camera; the flag itself is raised the moment the player reports that person (the ledger
+# entry with the same `story_flag`). `requires` fixes the order: nobody appears before the one before is found.
+flags:
+  first:
+    foundUnique: 2 # different anomalies found so far
+  second:
+    foundUnique: 4
+    requires: [first]
+  last:
+    foundUnique: 6
+    gatedFound: 1 # one entry of the gated group (`group: late` in the ledger) found
+    requires: [second]
+  # Foreshadowing lines: raised by an event of the game, once (`trigger`), with no picture of their own.
+  latePrelude:
+    trigger: gatedAppeared # the first time an entry of the gated group appears
+  lastPrelude:
+    trigger: finalDue # the final person's condition is met (the person appears right after)

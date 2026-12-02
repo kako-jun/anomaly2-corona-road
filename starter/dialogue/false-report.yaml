@@ -1,0 +1,24 @@
+# Common reply to a wrong report (starter placeholder). The `quota: met` ones are said after the quota is reached.
+dialogues:
+  - id: false-report-01
+    tone: light
+    lines:
+      - { who: A, text: 'あれ　違ったかな', en: "Huh, was that wrong?" }
+      - { who: B, text: 'はい　今のは違いました', en: "Yes, that one wasn't it." }
+  - id: false-report-02
+    tone: light
+    lines:
+      - { who: A, text: '見間違いか', en: "I must have misread it." }
+      - { who: B, text: 'もう一度よく見ましょう', en: "Let's look again." }
+  - id: false-report-03
+    tone: light
+    when: { quota: met }
+    lines:
+      - { who: A, text: 'もう十分なのに　つい', en: "We already have enough, but still." }
+      - { who: B, text: 'はい　念のため見ていきましょう', en: "Yes, let's keep watching just in case." }
+  - id: false-report-04
+    tone: light
+    when: { quota: met }
+    lines:
+      - { who: A, text: 'ごめん　また違った', en: "Sorry, wrong again." }
+      - { who: B, text: '気にしないでください', en: "Don't worry about it." }

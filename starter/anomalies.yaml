@@ -1,0 +1,118 @@
+# Starter stage: the smallest anomaly ledger (one placeholder image anomaly per camera). Replace the entries with your own:
+# the overlay files are in starter/overlays/ (placeholders), the photos in starter/public/images/. Format: docs/engine/anomaly-ledger.md.
+# The engine's own anomalies (RT-*) come from src/engine/anomalies.yaml and are merged in at build time; the ones that
+# need a picture or a sound of the stage are left out of the draw until the stage brings it (docs/stage-pack/stage-pack.md).
+
+anomalies:
+  - id: 'ST-01-sample-box'
+    camera_id: 'CAM01'
+    base_photo: 'stage/public/images/cam1.webp'
+    category: ['object']
+    anomaly_type: 'add_object'
+    location: 'the placeholder square at (300,420) px'
+    detail: '床の中央に箱が現れる'
+    memo:
+      ja: '床に箱'
+      en: 'A box on the floor.'
+    overlay: 'stage/overlays/cam01/sample-box.webp'
+    overlay_origin: '(300,420)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-02-sample-figure'
+    camera_id: 'CAM02'
+    base_photo: 'stage/public/images/cam2.webp'
+    category: ['person']
+    anomaly_type: 'add_person'
+    location: 'the placeholder square at (340,400) px'
+    detail: '中央に人影が現れる'
+    memo:
+      ja: '人影が立っている'
+      en: 'A figure standing there.'
+    overlay: 'stage/overlays/cam02/sample-figure.webp'
+    overlay_origin: '(340,400)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-03-sample-sign'
+    camera_id: 'CAM03'
+    base_photo: 'stage/public/images/cam3.webp'
+    category: ['environment']
+    anomaly_type: 'state_change'
+    location: 'the placeholder square at (280,440) px'
+    detail: '中央左の看板が変わる'
+    memo:
+      ja: '看板が違う'
+      en: 'The sign looks different.'
+    overlay: 'stage/overlays/cam03/sample-sign.webp'
+    overlay_origin: '(280,440)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-04-sample-cat'
+    camera_id: 'CAM04'
+    base_photo: 'stage/public/images/cam4.webp'
+    category: ['surreal']
+    anomaly_type: 'add_creature'
+    location: 'the placeholder square at (330,430) px'
+    detail: '床の中央に猫が現れる'
+    memo:
+      ja: '床に猫'
+      en: 'A cat on the floor.'
+    overlay: 'stage/overlays/cam04/sample-cat.webp'
+    overlay_origin: '(330,430)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-05-sample-bag'
+    camera_id: 'CAM05'
+    base_photo: 'stage/public/images/cam5.webp'
+    category: ['object']
+    anomaly_type: 'add_object'
+    location: 'the placeholder square at (310,410) px'
+    detail: '中央に鞄が現れる'
+    memo:
+      ja: '鞄が置いてある'
+      en: 'A bag left behind.'
+    overlay: 'stage/overlays/cam05/sample-bag.webp'
+    overlay_origin: '(310,410)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-06-sample-shadow'
+    camera_id: 'CAM06'
+    base_photo: 'stage/public/images/cam6.webp'
+    category: ['person']
+    anomaly_type: 'add_person'
+    location: 'the placeholder square at (290,450) px'
+    detail: '中央下に影が現れる'
+    memo:
+      ja: '影が差している'
+      en: 'A shadow falls there.'
+    overlay: 'stage/overlays/cam06/sample-shadow.webp'
+    overlay_origin: '(290,450)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-07-sample-lamp'
+    camera_id: 'CAM07'
+    base_photo: 'stage/public/images/cam7.webp'
+    category: ['environment']
+    anomaly_type: 'color_shift'
+    location: 'the placeholder square at (320,420) px'
+    detail: '中央の照明の色が変わる'
+    memo:
+      ja: '照明の色が違う'
+      en: 'The lamp has another colour.'
+    overlay: 'stage/overlays/cam07/sample-lamp.webp'
+    overlay_origin: '(320,420)'
+    dimensions: '64x64'
+    review_status: 'composited'
+  - id: 'ST-08-sample-cup'
+    camera_id: 'CAM08'
+    base_photo: 'stage/public/images/cam8.webp'
+    category: ['object']
+    anomaly_type: 'add_object'
+    location: 'the placeholder square at (300,440) px'
+    detail: '中央下にカップが現れる'
+    memo:
+      ja: 'カップが一つ'
+      en: 'A cup is there.'
+    overlay: 'stage/overlays/cam08/sample-cup.webp'
+    overlay_origin: '(300,440)'
+    dimensions: '64x64'
+    review_status: 'composited'

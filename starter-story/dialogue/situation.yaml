@@ -1,0 +1,50 @@
+# Reactions to the state of the shift: hot / cold / brink / tenth (starter placeholder).
+dialogues:
+  - id: situation-hot-01
+    tone: light
+    when: { situation: hot }
+    lines:
+      - { who: A, text: '今夜は冴えてる', en: "I'm sharp tonight." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-hot-02
+    tone: light
+    when: { situation: hot }
+    lines:
+      - { who: A, text: '次々見えるね', en: "I keep spotting them." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-cold-01
+    tone: light
+    when: { situation: cold }
+    lines:
+      - { who: A, text: 'なかなか見つからない', en: "I can't find anything." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-cold-02
+    tone: light
+    when: { situation: cold }
+    lines:
+      - { who: A, text: '今夜は難しいね', en: "Tonight is hard." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-brink-01
+    tone: light
+    when: { situation: brink }
+    lines:
+      - { who: A, text: 'もう後がないね', en: "We can't afford another miss." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-brink-02
+    tone: light
+    when: { situation: brink }
+    lines:
+      - { who: A, text: '慎重に行こう', en: "Let's be careful." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-tenth-01
+    tone: light
+    when: { situation: tenth }
+    lines:
+      - { who: A, text: 'もう１０件目だね', en: "That's the tenth already." }
+      - { who: B, text: 'はい', en: "Yes." }
+  - id: situation-tenth-02
+    tone: light
+    when: { situation: tenth }
+    lines:
+      - { who: A, text: 'よく見つけたね', en: "Nice catch." }
+      - { who: B, text: 'はい', en: "Yes." }

@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`does everything in the same order as before 1`] = `
+{
+  "head": [
+    "read corona-road:save",
+    "audio unlock",
+    "audio unlock",
+    "read corona-road:save",
+    "set timeout#1 4000ms",
+    "voice probe",
+    "synth play hum",
+    "random 0.343662",
+    "screen {"fx":null,"inert":false,"status":"TIME22:00REPORTS0/4STRIKES","colon":"clock-colon","knobs":["50","50","100"],"keys":["key pressed","key","key","key","k",
+    "fire timeout#1 4000ms",
+    "read corona-road:save",
+    "random 0.600000",
+    "clear timeout#1 4000ms",
+    "set timeout#2 600ms",
+    "fire timeout#2 600ms",
+    "read corona-road:save",
+    "write corona-road:save {"v":1,"foundTotal":0,"foundIds":[],"retiredIds":[],"loops":0,"flags":{},"usedLines":{},"usedChatter":["opening-2"],"pendingStories":[],"",
+    "set timeout#3 0ms",
+    "clear timeout#2 600ms",
+    "set timeout#4 3400ms",
+    "fire timeout#3 0ms",
+    "screen {"fx":null,"inert":false,"status":"TIME22:00REPORTS0/4STRIKES","colon":"clock-colon","knobs":["50","50","100"],"keys":["key pressed","key","key","key","k",
+    "fire timeout#4 3400ms",
+    "clear timeout#4 3400ms",
+    "set timeout#5 600ms",
+    "fire timeout#5 600ms",
+    "clear timeout#5 600ms",
+    "set timeout#6 3520ms",
+    "screen {"fx":null,"inert":false,"status":"TIME22:00REPORTS0/4STRIKES","colon":"clock-colon","knobs":["50","50","100"],"keys":["key pressed","key","key","key","k",
+    "do correct",
+  ],
+  "lines": 1270,
+  "sha256": "2dc0bfb600ac53c5",
+}
+`;

@@ -1,0 +1,80 @@
+# Said when a shift ends (starter placeholder). dawn / withdraw, each with quota met / unmet. A stage with a story adds `final: true` ones and the ending.
+dialogues:
+  - id: closing-dawn-met-01
+    tone: light
+    when: { result: dawn, quota: met }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-met-02
+    tone: light
+    when: { result: dawn, quota: met }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-unmet-01
+    tone: light
+    when: { result: dawn, quota: unmet }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-dawn-unmet-02
+    tone: light
+    when: { result: dawn, quota: unmet }
+    lines:
+      - { who: A, text: '朝になったね　お疲れさま', en: "Morning already. Good work." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-met-01
+    tone: light
+    when: { result: withdraw, quota: met }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-met-02
+    tone: light
+    when: { result: withdraw, quota: met }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-withdraw-unmet-01
+    tone: light
+    when: { result: withdraw, quota: unmet }
+    lines:
+      - { who: A, text: '今夜はここまでにしよう', en: "Let's call it a night." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  # Said after the final person is found (`final: true`; their own bag, not the ordinary closings): dawn / withdraw x quota met / unmet.
+  - id: closing-final-dawn-met-01
+    tone: serious
+    final: true
+    when: { result: dawn, quota: met }
+    lines:
+      - { who: A, text: '全員そろったね　朝になったよ', en: "Everyone is found. It is morning." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-final-dawn-unmet-01
+    tone: serious
+    final: true
+    when: { result: dawn, quota: unmet }
+    lines:
+      - { who: A, text: '全員そろったね　朝になったよ', en: "Everyone is found. It is morning." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-final-withdraw-met-01
+    tone: serious
+    final: true
+    when: { result: withdraw, quota: met }
+    lines:
+      - { who: A, text: '全員そろったね　今夜はここまで', en: "Everyone is found. That is all for tonight." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  - id: closing-final-withdraw-unmet-01
+    tone: serious
+    final: true
+    when: { result: withdraw, quota: unmet }
+    lines:
+      - { who: A, text: '全員そろったね　今夜はここまで', en: "Everyone is found. That is all for tonight." }
+      - { who: B, text: 'はい　お疲れさまでした', en: "Yes. Good work tonight." }
+  # The true ending (`result: ending`): said on the ending's picture (`story.final.endingCamera`).
+  - id: closing-ending-01
+    tone: serious
+    when: { result: ending }
+    lines:
+      - { who: A, text: 'これで　終わったんだね', en: "So it is over." }
+      - { who: B, text: 'はい　夜が明けました', en: "Yes. The night is over." }

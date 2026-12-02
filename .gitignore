@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.serena/
+.mcp.json
+
+# experiments/ is a local scratch area: never commit it, and do not let work files pile up
+# (delete each item folder after its overlay is committed). See the workflow in docs/engine/anomaly-ledger.md.
+experiments/
+__pycache__/
+
+# TypeScript build info
+*.tsbuildinfo
+tsconfig.stage-check.json

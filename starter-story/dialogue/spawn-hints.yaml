@@ -1,0 +1,112 @@
+# Hints that come when an anomaly stays unfound: where to look, never what it is (starter placeholder; one entry per produced image anomaly).
+dialogues:
+  - id: spawn-hint-ST-01-person-first-01
+    tone: serious
+    when: { anomaly: ST-01-person-first }
+    lines:
+      - { who: A, text: '床の中央が　気になるな', en: "Something about the middle of the floor bothers me." }
+      - { who: B, text: '床の中央を見てみます', en: "I'll look at the middle of the floor." }
+  - id: spawn-hint-ST-01-person-first-02
+    tone: serious
+    when: { anomaly: ST-01-person-first }
+    lines:
+      - { who: B, text: '床の中央を確認してもらえますか', en: "Could you check the middle of the floor?" }
+  - id: spawn-hint-ST-02-person-second-01
+    tone: serious
+    when: { anomaly: ST-02-person-second }
+    lines:
+      - { who: A, text: '画面の中央が　気になるな', en: "Something about the middle of the frame bothers me." }
+      - { who: B, text: '画面の中央を見てみます', en: "I'll look at the middle of the frame." }
+  - id: spawn-hint-ST-02-person-second-02
+    tone: serious
+    when: { anomaly: ST-02-person-second }
+    lines:
+      - { who: B, text: '画面の中央を　確認してもらえますか', en: "Could you check the middle of the frame?" }
+  - id: spawn-hint-ST-03-person-last-01
+    tone: serious
+    when: { anomaly: ST-03-person-last }
+    lines:
+      - { who: A, text: '中央の左が　気になるな', en: "Something about left of the middle bothers me." }
+      - { who: B, text: '中央の左を見てみます', en: "I'll look at left of the middle." }
+  - id: spawn-hint-ST-03-person-last-02
+    tone: serious
+    when: { anomaly: ST-03-person-last }
+    lines:
+      - { who: B, text: '中央の左を確認してもらえますか', en: "Could you check left of the middle?" }
+  - id: spawn-hint-ST-04-sample-cat-01
+    tone: serious
+    when: { anomaly: ST-04-sample-cat }
+    lines:
+      - { who: A, text: '床の中央が　気になるな', en: "Something about the middle of the floor bothers me." }
+      - { who: B, text: '床の中央を見てみます', en: "I'll look at the middle of the floor." }
+  - id: spawn-hint-ST-04-sample-cat-02
+    tone: serious
+    when: { anomaly: ST-04-sample-cat }
+    lines:
+      - { who: B, text: '床の中央を確認してもらえますか', en: "Could you check the middle of the floor?" }
+  - id: spawn-hint-ST-05-sample-bag-01
+    tone: serious
+    when: { anomaly: ST-05-sample-bag }
+    lines:
+      - { who: A, text: '中央あたりが　気になるな', en: "Something about around the middle bothers me." }
+      - { who: B, text: '中央あたりを見てみます', en: "I'll look at around the middle." }
+  - id: spawn-hint-ST-05-sample-bag-02
+    tone: serious
+    when: { anomaly: ST-05-sample-bag }
+    lines:
+      - { who: B, text: '中央あたりを　確認してもらえますか', en: "Could you check around the middle?" }
+  - id: spawn-hint-ST-06-sample-shadow-01
+    tone: serious
+    when: { anomaly: ST-06-sample-shadow }
+    lines:
+      - { who: A, text: '中央の下が　気になるな', en: "Something about below the middle bothers me." }
+      - { who: B, text: '中央の下を見てみます', en: "I'll look at below the middle." }
+  - id: spawn-hint-ST-06-sample-shadow-02
+    tone: serious
+    when: { anomaly: ST-06-sample-shadow }
+    lines:
+      - { who: B, text: '中央の下を確認してもらえますか', en: "Could you check below the middle?" }
+  - id: spawn-hint-ST-07-sample-lamp-01
+    tone: serious
+    when: { anomaly: ST-07-sample-lamp }
+    lines:
+      - { who: A, text: '中央あたりが　気になるな', en: "Something about around the middle bothers me." }
+      - { who: B, text: '中央あたりを見てみます', en: "I'll look at around the middle." }
+  - id: spawn-hint-ST-07-sample-lamp-02
+    tone: serious
+    when: { anomaly: ST-07-sample-lamp }
+    lines:
+      - { who: B, text: '中央あたりを　確認してもらえますか', en: "Could you check around the middle?" }
+  - id: spawn-hint-ST-08-sample-cup-01
+    tone: serious
+    when: { anomaly: ST-08-sample-cup }
+    lines:
+      - { who: A, text: '中央の下が　気になるな', en: "Something about below the middle bothers me." }
+      - { who: B, text: '中央の下を見てみます', en: "I'll look at below the middle." }
+  - id: spawn-hint-ST-08-sample-cup-02
+    tone: serious
+    when: { anomaly: ST-08-sample-cup }
+    lines:
+      - { who: B, text: '中央の下を確認してもらえますか', en: "Could you check below the middle?" }
+  - id: spawn-hint-ST-09-late-box-01
+    tone: serious
+    when: { anomaly: ST-09-late-box }
+    lines:
+      - { who: A, text: '左のほうが　気になるな', en: "Something on the left bothers me." }
+      - { who: B, text: '左を見てみます', en: "I'll look at the left." }
+  - id: spawn-hint-ST-09-late-box-02
+    tone: serious
+    when: { anomaly: ST-09-late-box }
+    lines:
+      - { who: B, text: '左を確認してもらえますか', en: "Could you check the left?" }
+  - id: spawn-hint-ST-10-late-lamp-01
+    tone: serious
+    when: { anomaly: ST-10-late-lamp }
+    lines:
+      - { who: A, text: '右のほうが　気になるな', en: "Something on the right bothers me." }
+      - { who: B, text: '右を見てみます', en: "I'll look at the right." }
+  - id: spawn-hint-ST-10-late-lamp-02
+    tone: serious
+    when: { anomaly: ST-10-late-lamp }
+    lines:
+      - { who: B, text: '右を確認してもらえますか', en: "Could you check the right?" }
