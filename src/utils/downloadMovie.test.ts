@@ -15,10 +15,9 @@ const log = () =>
 let warn: ReturnType<typeof vi.spyOn>
 const fetchMock =
   vi.fn<(url: string, init?: RequestInit) => Promise<Response>>()
-const progress = vi.fn()
 let controller: AbortController
 
-const start = () => downloadMovie('/m.mp4', controller.signal, progress)
+const start = () => downloadMovie('/m.mp4', controller.signal)
 const advance = (ms: number) => vi.advanceTimersByTimeAsync(ms)
 
 beforeEach(() => {
@@ -26,7 +25,6 @@ beforeEach(() => {
   localStorage.clear()
   warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   fetchMock.mockReset()
-  progress.mockReset()
   controller = new AbortController()
   vi.stubGlobal('fetch', fetchMock)
 })
@@ -49,7 +47,6 @@ describe('downloadMovie', () => {
     expect(blob?.type).toBe('video/mp4')
     expect(fetchMock).toHaveBeenCalledOnce()
     expect(fetchMock.mock.calls[0][1]?.signal).toBe(controller.signal)
-    expect(progress.mock.calls.at(-1)).toEqual([100])
     expect(log()).toEqual([])
     expect(vi.getTimerCount()).toBe(0)
   })
@@ -86,10 +83,9 @@ describe('downloadMovie', () => {
     parts.forEach((part, i) => expect(part).toBe(read[i]))
   })
 
-  it('accepts a response without content-length, with no percentage', async () => {
+  it('accepts a response without content-length', async () => {
     fetchMock.mockResolvedValue(ok({}))
     expect((await start())?.size).toBe(3)
-    expect(progress).not.toHaveBeenCalled()
   })
 
   it('waits exactly 1 s before the second read and 2 s before the third, then succeeds', async () => {
@@ -134,7 +130,7 @@ describe('downloadMovie', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
-  it('drops the percentage while it waits to read again', async () => {
+  it('reads again after a short body', async () => {
     fetchMock
       .mockResolvedValueOnce(
         new Response(new Uint8Array([1]), {
@@ -144,7 +140,6 @@ describe('downloadMovie', () => {
       .mockResolvedValueOnce(ok())
     const result = start()
     await advance(0)
-    expect(progress.mock.calls).toEqual([[25], [null]])
     await advance(1000)
     expect((await result)?.size).toBe(3)
   })
@@ -257,6 +252,5 @@ describe('downloadMovie', () => {
     controller.abort()
     finish(ok())
     expect(await result).toBeNull()
-    expect(progress).not.toHaveBeenCalled()
   })
 })
