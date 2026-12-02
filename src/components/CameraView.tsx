@@ -1,4 +1,4 @@
-import { CSSProperties, useCallback, useRef, useState } from 'react'
+import { CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import '../styles/loupe.css'
 import { useLoupeGesture } from '../hooks/useLoupeGesture'
 import { useNoiseOff } from '../hooks/useNoiseOff'
@@ -57,6 +57,12 @@ const PHRASE_SEPARATOR = '\u3000'
 function phraseSpans(text: string) {
   return partSpans(text.split(PHRASE_SEPARATOR), PHRASE_SEPARATOR, 'seg')
 }
+
+/** Every camera switch hides the picture at least this long (ms), anomaly or not, so the hiding says nothing. */
+export const REVEAL_MIN_MS = 120
+
+/** The longest the picture is held back waiting for its photo and overlay (ms). */
+export const REVEAL_TIMEOUT_MS = 1500
 
 interface CameraViewProps {
   camera: Camera
@@ -147,13 +153,66 @@ export const CameraView = ({
     },
     [camera.image]
   )
+  const baseImgRef = useRef<HTMLImageElement | null>(null)
+  const overlayImgRef = useRef<HTMLImageElement | null>(null)
   // Stable, so React does not detach / re-attach the ref on every render.
   const baseRef = useCallback(
     (img: HTMLImageElement | null) => {
+      baseImgRef.current = img
       if (img) readSize(img)
     },
     [readSize]
   )
+
+  // #1: on EVERY camera switch the picture is hidden (the noise stays over it) for a short fixed time, and a camera that
+  // holds an image anomaly is also kept hidden until the photo AND the overlay can be drawn, then shown in one change, so
+  // the photo is never on the screen without the overlay that belongs on it (the overlay is placed only after the photo's
+  // size is known, so it mounts after the photo). The minimum time is the same with or without an anomaly: a picture that
+  // was hidden only on the camera holding an anomaly would point at it. Only a slow decode (a slow line) can stretch the
+  // hold past the minimum, and only on an anomaly camera; that exception is accepted. At most REVEAL_TIMEOUT_MS.
+  const expectOverlay = !!overlay
+  const [seenImage, setSeenImage] = useState(camera.image)
+  const [minDone, setMinDone] = useState(false)
+  const [decodedDone, setDecodedDone] = useState(false)
+  const [shown, setShown] = useState(false)
+  if (seenImage !== camera.image) {
+    // a switch (also back to the camera just left): start the hold again, before anything is drawn
+    setSeenImage(camera.image)
+    setMinDone(false)
+    setDecodedDone(false)
+    setShown(false)
+  }
+  const held = !shown
+  const ready = held && expectOverlay && !!placement
+  useEffect(() => {
+    const min = window.setTimeout(() => setMinDone(true), REVEAL_MIN_MS)
+    // never hold the picture for good (a picture that fails to load, a decode that never answers)
+    const max = window.setTimeout(() => setShown(true), REVEAL_TIMEOUT_MS)
+    return () => {
+      window.clearTimeout(min)
+      window.clearTimeout(max)
+    }
+  }, [camera.image])
+  useEffect(() => {
+    if (!ready) return
+    let cancelled = false
+    // A rejected decode (a broken picture) counts as done: it must not hold the camera. Only the base photo and the
+    // overlay are waited for; the glow copy of the photo is the same resource, so it is decoded by then.
+    const decoded = (img: HTMLImageElement | null) =>
+      Promise.resolve(img?.decode?.()).catch(() => {})
+    void Promise.all([
+      decoded(baseImgRef.current),
+      decoded(overlayImgRef.current),
+    ]).then(() => {
+      if (!cancelled) setDecodedDone(true)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [ready, camera.image, anomalyHere?.id])
+  useEffect(() => {
+    if (minDone && (!expectOverlay || decodedDone)) setShown(true)
+  }, [minDone, decodedDone, expectOverlay])
 
   const style = {
     '--bri': brightness,
@@ -175,7 +234,7 @@ export const CameraView = ({
         >
           <div className="pic">
             <div
-              className="pic__frame"
+              className={cx('pic__frame', held && 'pic__frame--held')}
               ref={frameRef}
               style={
                 baseSize
@@ -208,6 +267,7 @@ export const CameraView = ({
               {anomalyHere && overlay && placement && (
                 <img
                   key={anomalyHere.id}
+                  ref={overlayImgRef}
                   className="overlay"
                   src={overlay.url}
                   alt=""
