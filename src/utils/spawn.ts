@@ -177,8 +177,6 @@ export const drawAnomaly = ({
       (avoid.size > 0 ? draw(new Set([...blocked, ...avoid])) : null) ??
       draw(blocked)
     if (!spawn) break
-    // This group has now been drawn from: the avoided id is free again.
-    avoidNext.delete(groupKeyOfSpawn(spawn))
     used.add(spawn.entry.id)
     blocked.add(spawn.entry.id)
     if (spawn.kind === 'image') {
@@ -196,8 +194,11 @@ export const drawAnomaly = ({
         used.delete(spawn.entry.id)
         continue
       }
+      avoidNext.delete(groupKeyOfSpawn(spawn))
       return { entry: spawn.entry, anomaly: createAnomaly(spawn.entry, url) }
     }
+    // This group has now been drawn from: the avoided id is free again (not when the pick was left for its picture).
+    avoidNext.delete(groupKeyOfSpawn(spawn))
     return {
       entry: spawn.entry,
       anomaly: createNonImageAnomaly(

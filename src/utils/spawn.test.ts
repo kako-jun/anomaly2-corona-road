@@ -66,6 +66,33 @@ describe('drawAnomaly', () => {
     expect([...used]).toEqual(['one'])
   })
 
+  it('when no picture is ready (all failed) the draw is no-free-camera, and the entry is drawn again once they are back', () => {
+    const ready = new Set<string>()
+    const request = vi.fn()
+    const overlay = { ready: (u: string) => ready.has(u), request }
+    const used = new Set<string>()
+    for (let i = 0; i < 3; i++)
+      expect(draw(CAMERAS[1].id, used, overlay)).toBe('no-free-camera')
+    expect(request).toHaveBeenCalledTimes(3) // one per draw, never more
+    expect(used.size).toBe(0)
+    ready.add('/overlay/one.webp')
+    expect(typeof draw(CAMERAS[1].id, used, overlay)).not.toBe('string')
+  })
+
+  it('leaves the avoided id of a group alone while its pick waits for a picture', () => {
+    const avoidNext = new Map([['g', 'x']])
+    const r = drawAnomaly({
+      running: [],
+      watchedId: CAMERAS[1].id,
+      used: new Set(),
+      avoidNext,
+      forced: null,
+      overlay: { ready: () => false, request: () => {} },
+    })
+    expect(r).toBe('no-free-camera')
+    expect([...avoidNext]).toEqual([['g', 'x']])
+  })
+
   it('tells a busy camera from a used-up ledger', () => {
     expect(draw(1)).toBe('no-free-camera')
     expect(draw(2, new Set(['one']))).toBe('exhausted')

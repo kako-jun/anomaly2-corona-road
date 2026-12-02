@@ -4,7 +4,6 @@ import {
   createOverlayPreloader,
   IDLE_TIMEOUT_MS,
   idleSchedule,
-  isOverlayFailed,
   isOverlayReady,
   resetOverlayCache,
   warmOverlay,
@@ -147,13 +146,45 @@ describe('warmOverlay (#1)', () => {
     expect(isOverlayReady('/a.webp')).toBe(true)
   })
 
-  it('marks a picture that fails to load or decode, and never ready', async () => {
+  it('a picture that fails to decode is not ready, and is asked for again next time (a dropped connection is not permanent)', async () => {
     const job = warmOverlay('/bad.webp', {
       createImage: fake(() => Promise.reject(new Error('x'))),
     })
     await expect(job).resolves.toBe(false)
-    expect(isOverlayFailed('/bad.webp')).toBe(true)
     expect(isOverlayReady('/bad.webp')).toBe(false)
+    let calls = 0
+    const retry = warmOverlay('/bad.webp', {
+      createImage: () => {
+        calls++
+        return { src: '', decode: () => Promise.resolve() }
+      },
+    })
+    expect(calls).toBe(1)
+    await expect(retry).resolves.toBe(true)
+    expect(isOverlayReady('/bad.webp')).toBe(true)
+  })
+
+  it('a failure of the first image does not forget a newer request for the same url', async () => {
+    let fail!: () => void
+    const first = warmOverlay('/c.webp', {
+      createImage: () => ({
+        src: '',
+        decode: () =>
+          new Promise<void>((_, rej) => (fail = () => rej(new Error('x')))),
+      }),
+      priority: 'low',
+    })
+    let made = 0
+    void warmOverlay('/c.webp', {
+      createImage: () => {
+        made++
+        return { src: '', decode: () => new Promise<void>(() => {}) }
+      },
+    })
+    fail()
+    await first
+    void warmOverlay('/c.webp', { createImage: () => ({ src: '' }) })
+    expect(made).toBe(1)
   })
 
   it('requests a url once, and asks again at high priority when one waiting at low priority is wanted', () => {

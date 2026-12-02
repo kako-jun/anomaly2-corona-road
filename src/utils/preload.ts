@@ -1,9 +1,9 @@
 /**
- * Warm the browser cache with the overlay images while the player is busy, so an anomaly does not
- * pop in late when its image is first requested. Each one is also decoded and held (`warmOverlay`, below). Idempotent per preloader (a re-mount or a new shift
- * does not load twice). Images are requested in small batches on idle time with low priority, so
- * the first frames of a shift are not slowed down. ~110 overlays are ~1.3 MB; ~300 is ~3.6 MB, so
- * preloading all of them is fine (re-measure with `du -sh stage/overlays` if that grows a lot).
+ * Warm the browser cache with the overlay images while the player is busy, so an anomaly does not pop in late
+ * when its image is first requested. Idempotent per preloader (a re-mount or a new shift does not load twice).
+ * Images are requested in small batches on idle time with low priority, so the first frames of a shift are not
+ * slowed down; each is also decoded and held (`warmOverlay`, below). ~110 overlays are ~1.3 MB; ~300 is ~3.6 MB,
+ * so preloading all of them is fine (re-measure with `du -sh stage/overlays` if that grows a lot).
  */
 export interface PreloadDeps {
   createImage: () => {
@@ -108,11 +108,10 @@ export type OverlayImage = CameraImage
 /**
  * Overlay pictures that are downloaded AND decoded, held so the decoded copy is not dropped (#1). An anomaly is
  * only drawn once its picture is here, so when the player switches to its camera the picture is drawn in the same
- * frame as the photo instead of arriving after it. `failed` = the load or decode gave an error (never ready).
+ * frame as the photo instead of arriving after it.
  */
 export const overlayImageCache = new Map<string, OverlayImage>()
 const overlayReady = new Set<string>()
-const overlayFailed = new Set<string>()
 const overlayWaiting = new Map<string, Promise<boolean>>()
 const overlayLow = new Set<string>()
 
@@ -120,13 +119,11 @@ const overlayLow = new Set<string>()
 export const resetOverlayCache = () => {
   overlayImageCache.clear()
   overlayReady.clear()
-  overlayFailed.clear()
   overlayWaiting.clear()
   overlayLow.clear()
 }
 
 export const isOverlayReady = (url: string): boolean => overlayReady.has(url)
-export const isOverlayFailed = (url: string): boolean => overlayFailed.has(url)
 
 /**
  * Download and decode one overlay now. `priority` is the fetch priority of the request ('high' for a picture that
@@ -162,7 +159,13 @@ export const warmOverlay = (
       return true
     })
     .catch(() => {
-      overlayFailed.add(url)
+      // Forgotten, so the next request fetches it again: a failure (a dropped connection) is not permanent. The
+      // draw asks at most once per try, and tries again after 1 s, so this cannot loop fast.
+      if (overlayWaiting.get(url) === job) {
+        overlayWaiting.delete(url)
+        overlayImageCache.delete(url)
+        overlayLow.delete(url)
+      }
       return false
     })
   overlayWaiting.set(url, job)
