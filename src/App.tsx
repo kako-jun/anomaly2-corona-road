@@ -62,7 +62,6 @@ const introduceOpening = () => {
 function App() {
   const [screenKey, screen] = useScreen()
   const previousScreen = useRef(screenKey)
-  useEffect(() => preloadPaperSounds(), [])
   useEffect(() => {
     if (
       previousScreen.current !== screenKey &&
@@ -93,6 +92,26 @@ function App() {
 }
 
 function useScreen(): [string, ReactNode] {
+  // The title's own download of the movie comes first: the other, low-priority preloads (paper sounds, report
+  // notes, camera photos) wait for this gate, which opens once the movie has settled (done or failed), when
+  // there is no movie to fetch, or when the game goes on without waiting for it (the note before a shift or a shift).
+  const lowGate = useRef<{ promise: Promise<void>; open: () => void }>(null!)
+  if (!lowGate.current) {
+    let open = () => {}
+    const promise = new Promise<void>(resolve => {
+      open = resolve
+    })
+    lowGate.current = { promise, open }
+  }
+  useEffect(() => {
+    let live = true
+    void lowGate.current.promise.then(() => {
+      if (live) preloadPaperSounds()
+    })
+    return () => {
+      live = false
+    }
+  }, [])
   const ready = useRef<Promise<void>>(Promise.resolve())
   const heldVoice = useRef<string | undefined>(undefined)
   const [loading, setLoading] = useState(false)
@@ -165,6 +184,7 @@ function useScreen(): [string, ReactNode] {
     // The report dialog's notes (this language), then the cameras' photos, come after the UI parts and the
     // fonts, at low priority; START does not wait for them (#396).
     void ready.current
+      .then(() => lowGate.current.promise)
       .then(() => preloadReportNotes(language))
       .then(() => preloadCameraImages())
     // The language is decided once at start (#292).
@@ -181,6 +201,7 @@ function useScreen(): [string, ReactNode] {
     const url = stage.title.openingMovie
     if (hasSeenOpening() || endingReached || !url) {
       movieFetch.current = null
+      lowGate.current.open()
       return
     }
     let controller: AbortController
@@ -200,6 +221,8 @@ function useScreen(): [string, ReactNode] {
           // Keep the settled result so START can show the next screen without a loading frame.
           if (movieAbort.current === own && !own.signal.aborted)
             movieFetch.current = source
+          // Settled (done or failed): the low-priority preloads may begin.
+          if (!own.signal.aborted) lowGate.current.open()
           return source
         })
     }
@@ -254,6 +277,10 @@ function useScreen(): [string, ReactNode] {
   useEffect(() => {
     setUpdateSafe(onTitleItself)
   }, [onTitleItself])
+  // The game goes on (the note before a shift, or a shift): the low-priority preloads no longer wait for the movie.
+  useEffect(() => {
+    if (memo || gameState !== 'idle') lowGate.current.open()
+  }, [memo, gameState])
   // Back on the title after a failed download: fetch again ahead of START (#537).
   useEffect(() => {
     if (onTitleItself) refetchFailedMovie.current()
