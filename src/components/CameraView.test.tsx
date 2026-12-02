@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { ComponentProps } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { makeAnomaly, makeCameras } from '../test/factories'
-import { CameraView } from './CameraView'
+import { CameraView, REVEAL_MIN_MS, REVEAL_TIMEOUT_MS } from './CameraView'
 
 vi.mock('./NoiseCanvas', () => ({ NoiseCanvas: () => null }))
 vi.mock('./GlitchCanvas', () => ({
@@ -355,72 +355,116 @@ describe('CameraView anomaly overlay', () => {
 describe('CameraView reveals photo and overlay together (#1)', () => {
   const held = (c: HTMLElement) =>
     frameOf(c).classList.contains('pic__frame--held')
-
-  it('holds the picture until the photo and the overlay can both be drawn, then shows it in one change', async () => {
-    const { container } = render(
-      <CameraView {...props({ anomalyHere: anomaly1 })} />
-    )
-    // photo not loaded: nothing may show (the photo alone would be a photo without its overlay)
-    expect(held(container)).toBe(true)
+  const anomaly2 = makeAnomaly({ id: 'x2', cameraId: 2 })
+  const advance = async (ms: number) => {
     await act(async () => {
-      finishLoad(baseOf(cams[0]))
+      await vi.advanceTimersByTimeAsync(ms)
     })
-    // overlay is mounted, and both decodes have answered (jsdom has none): shown together
-    expect(overlayOf(container)).not.toBeNull()
-    expect(held(container)).toBe(false)
-  })
-
-  it('waits for the decode of both images', async () => {
-    const releases: (() => void)[] = []
+  }
+  const releases: (() => void)[] = []
+  const stubDecode = (impl: () => Promise<void>) =>
     Object.defineProperty(HTMLImageElement.prototype, 'decode', {
       configurable: true,
-      value: () => new Promise<void>(r => releases.push(r)),
+      value: impl,
     })
-    loaded.add('/images/cam1.webp')
-    const { container } = render(
-      <CameraView {...props({ anomalyHere: anomaly1 })} />
-    )
-    await act(async () => {})
-    expect(overlayOf(container)).not.toBeNull()
-    expect(held(container)).toBe(true)
-    await act(async () => releases.forEach(r => r()))
-    expect(held(container)).toBe(false)
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    releases.length = 0
+  })
+  afterEach(() => {
+    vi.useRealTimers()
     delete (HTMLImageElement.prototype as unknown as Record<string, unknown>)
       .decode
   })
 
-  it('does not hold a camera that has no image anomaly', async () => {
-    const { container } = render(<CameraView {...props()} />)
+  it('hides the picture for the same minimum time with or without an image anomaly', async () => {
+    loaded.add('/images/cam1.webp')
+    const withAnomaly = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_MIN_MS - 10)
+    expect(held(withAnomaly.container)).toBe(true)
+    await advance(10)
+    expect(held(withAnomaly.container)).toBe(false)
+    cleanup()
+    const without = render(<CameraView {...props()} />)
+    await advance(REVEAL_MIN_MS - 10)
+    expect(held(without.container)).toBe(true)
+    await advance(10)
+    expect(held(without.container)).toBe(false)
+  })
+
+  it('shows photo and overlay in one change once both are loaded', async () => {
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_MIN_MS + 50)
+    // photo not loaded: the overlay is not placed yet, so nothing may show
+    expect(overlayOf(container)).toBeNull()
+    expect(held(container)).toBe(true)
+    await act(async () => {
+      finishLoad(baseOf(cams[0]))
+    })
+    await advance(0)
+    expect(overlayOf(container)).not.toBeNull()
     expect(held(container)).toBe(false)
   })
 
-  it('gives up after the timeout when the photo never loads', () => {
-    vi.useFakeTimers()
-    try {
-      const { container } = render(
-        <CameraView {...props({ anomalyHere: anomaly1 })} />
-      )
-      expect(held(container)).toBe(true)
-      act(() => {
-        vi.advanceTimersByTime(1600)
-      })
-      expect(held(container)).toBe(false)
-    } finally {
-      vi.useRealTimers()
-    }
+  it('waits for the decode of both images on an anomaly camera, past the minimum', async () => {
+    stubDecode(() => new Promise<void>(r => releases.push(r)))
+    loaded.add('/images/cam1.webp')
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_MIN_MS + 50)
+    expect(overlayOf(container)).not.toBeNull()
+    expect(held(container)).toBe(true)
+    await act(async () => releases.forEach(r => r()))
+    expect(held(container)).toBe(false)
   })
 
-  it('comes up held on a switch to a camera with an anomaly after one without', async () => {
+  it('does not hold the camera for a decode that fails', async () => {
+    stubDecode(() => Promise.reject(new Error('broken')))
+    loaded.add('/images/cam1.webp')
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_MIN_MS)
+    expect(held(container)).toBe(false)
+  })
+
+  it('gives up after the timeout when the photo never loads', async () => {
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_TIMEOUT_MS - 10)
+    expect(held(container)).toBe(true)
+    await advance(20)
+    expect(held(container)).toBe(false)
+  })
+
+  it('holds again on every switch, also back to the camera just left', async () => {
     loaded.add('/images/cam1.webp')
     loaded.add('/images/cam2.webp')
-    const anomaly2 = makeAnomaly({ id: 'x2', cameraId: 2 })
-    const { container, rerender } = render(<CameraView {...props()} />)
-    await act(async () => {})
+    const { container, rerender } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await advance(REVEAL_MIN_MS + 10)
+    expect(held(container)).toBe(false)
     rerender(
       <CameraView {...props({ camera: cams[1], anomalyHere: anomaly2 })} />
     )
     expect(held(container)).toBe(true)
-    await act(async () => {})
+    await advance(30)
+    // quickly back to camera 1 while camera 2 is still held
+    rerender(
+      <CameraView {...props({ camera: cams[0], anomalyHere: anomaly1 })} />
+    )
+    expect(held(container)).toBe(true)
+    await advance(REVEAL_MIN_MS - 10)
+    expect(held(container)).toBe(true)
+    await advance(20)
     expect(held(container)).toBe(false)
   })
 })
