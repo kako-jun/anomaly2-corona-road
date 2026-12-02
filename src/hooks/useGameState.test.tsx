@@ -34,6 +34,17 @@ const personEntry = vi.hoisted(() => ({
 const ledger = vi.hoisted(() => [] as LedgerEntry[])
 // The non-image side (#77): empty unless a test pushes into it, so the image tests below are not disturbed.
 const nonImage = vi.hoisted(() => [] as NonImageEntry[])
+// Overlay pictures count as already downloaded and decoded (a spawn is not held back), unless a test clears `ready` (#1).
+const overlayPictures = vi.hoisted(() => ({ ready: true, warm: vi.fn() }))
+vi.mock('../utils/preload', async importOriginal => ({
+  ...(await importOriginal<typeof import('../utils/preload')>()),
+  isOverlayReady: () => overlayPictures.ready,
+  warmOverlay: (url: string) => {
+    overlayPictures.warm(url)
+    return Promise.resolve(true)
+  },
+}))
+
 vi.mock('virtual:non-image-anomalies', () => ({ default: nonImage }))
 // The real ledger plus one story person (#430): flag 'guest' (see the dialogue mock below).
 vi.mock('virtual:anomalies', async importOriginal => {
@@ -328,6 +339,23 @@ describe('spawning from the ledger', () => {
     expect(filter.mock.calls.length).toBeLessThanOrEqual(60) // a frame loop would be ~1800
   })
 
+  it('holds an image anomaly back until its overlay picture is ready (#1): asks for it, retries after ~1 s, then spawns', () => {
+    ledger.push(entry('a', 1))
+    overlayPictures.ready = false
+    overlayPictures.warm.mockClear()
+    try {
+      const { result } = startAway()
+      advance(FIRST + 100)
+      expect(result.current.stats.totalAnomalies).toBe(0)
+      expect(overlayPictures.warm).toHaveBeenCalledWith('/overlay/a.webp')
+      overlayPictures.ready = true
+      advance(1500) // the failed try did not use up the interval
+      expect(result.current.activeAnomalies.map(a => a.id)).toEqual(['a'])
+    } finally {
+      overlayPictures.ready = true
+    }
+  })
+
   it('skips an entry whose overlay cannot be resolved and spawns another, without stopping the loop', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     // rng = 0 picks the first entry, so the broken one is tried first (deterministic).
@@ -617,6 +645,18 @@ describe('non-image anomalies (#77)', () => {
     advance(FIRST + 100)
     return hook
   }
+  it('a non-image anomaly is not held back by the overlay pictures (#1)', () => {
+    ledger.push(entry('a', 1))
+    overlayPictures.ready = false
+    try {
+      const hook = withGlitch()
+      expect(hook.result.current.activeAnomalies.map(a => a.id)).toEqual([
+        'RT-FEED-22',
+      ])
+    } finally {
+      overlayPictures.ready = true
+    }
+  })
   const watch = (
     hook: ReturnType<typeof withGlitch>,
     cameraId: number

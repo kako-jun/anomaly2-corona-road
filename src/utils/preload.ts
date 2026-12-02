@@ -1,15 +1,16 @@
 /**
- * Warm the browser cache with the overlay images while the player is busy, so an anomaly does not
- * pop in late when its image is first requested. Idempotent per preloader (a re-mount or a new shift
- * does not load twice). Images are requested in small batches on idle time with low priority, so
- * the first frames of a shift are not slowed down. ~110 overlays are ~1.3 MB; ~300 is ~3.6 MB, so
- * preloading all of them is fine (re-measure with `du -sh stage/overlays` if that grows a lot).
+ * Warm the browser cache with the overlay images while the player is busy, so an anomaly does not pop in late
+ * when its image is first requested. Idempotent per preloader (a re-mount or a new shift does not load twice).
+ * Images are requested in small batches on idle time with low priority, so the first frames of a shift are not
+ * slowed down; each is also decoded and held (`warmOverlay`, below). ~110 overlays are ~1.3 MB; ~300 is ~3.6 MB,
+ * so preloading all of them is fine (re-measure with `du -sh stage/overlays` if that grows a lot).
  */
 export interface PreloadDeps {
   createImage: () => {
     src: string
     decoding?: string
     fetchPriority?: string
+    decode?: () => Promise<void>
   }
   /** Run `fn` when the browser is idle. */
   schedule: (fn: () => void) => void
@@ -21,8 +22,6 @@ export const createOverlayPreloader = (
   deps: PreloadDeps
 ): (() => void) => {
   let started = false
-  // Keep references so the requests are not cancelled by garbage collection.
-  const held: unknown[] = []
   return () => {
     if (started) return
     started = true
@@ -30,11 +29,11 @@ export const createOverlayPreloader = (
     const size = deps.batchSize ?? 8
     const step = () => {
       for (const url of queue.splice(0, size)) {
-        const img = deps.createImage()
-        img.decoding = 'async'
-        img.fetchPriority = 'low'
-        img.src = url
-        held.push(img)
+        // Held in `overlayImageCache` (not cancelled by garbage collection) and decoded, so it counts as ready.
+        void warmOverlay(url, {
+          createImage: deps.createImage,
+          priority: 'low',
+        })
       }
       if (queue.length > 0) deps.schedule(step)
     }
@@ -101,4 +100,74 @@ export const createCameraPreloader = (
     })
     return started
   }
+}
+
+/** The image kept for one overlay (decoded when the browser allows it). Same shape as a camera photo's. */
+export type OverlayImage = CameraImage
+
+/**
+ * Overlay pictures that are downloaded AND decoded, held so the decoded copy is not dropped (#1). An anomaly is
+ * only drawn once its picture is here, so when the player switches to its camera the picture is drawn in the same
+ * frame as the photo instead of arriving after it.
+ */
+export const overlayImageCache = new Map<string, OverlayImage>()
+const overlayReady = new Set<string>()
+const overlayWaiting = new Map<string, Promise<boolean>>()
+const overlayLow = new Set<string>()
+
+/** Forget every held overlay (tests). */
+export const resetOverlayCache = () => {
+  overlayImageCache.clear()
+  overlayReady.clear()
+  overlayWaiting.clear()
+  overlayLow.clear()
+}
+
+export const isOverlayReady = (url: string): boolean => overlayReady.has(url)
+
+/**
+ * Download and decode one overlay now. `priority` is the fetch priority of the request ('high' for a picture that
+ * is about to be drawn; the idle preload uses 'low'). A url is requested once: asking again returns the same
+ * promise. Resolves true once ready, false on an error.
+ */
+export const warmOverlay = (
+  url: string,
+  deps: {
+    createImage?: () => OverlayImage
+    priority?: 'high' | 'low'
+  } = {}
+): Promise<boolean> => {
+  const priority = deps.priority ?? 'high'
+  const waiting = overlayWaiting.get(url)
+  // A picture waiting at low priority that is now wanted at once is asked for again at high priority (the
+  // browser joins the two requests and raises the priority); either one finishing makes it ready.
+  if (
+    waiting &&
+    !(priority === 'high' && overlayLow.has(url) && !overlayReady.has(url))
+  )
+    return waiting
+  if (priority === 'low') overlayLow.add(url)
+  else overlayLow.delete(url)
+  const img = (deps.createImage ?? (() => new Image()))()
+  img.decoding = 'async'
+  img.fetchPriority = priority
+  img.src = url
+  overlayImageCache.set(url, img)
+  const job = Promise.resolve(img.decode?.())
+    .then(() => {
+      overlayReady.add(url)
+      return true
+    })
+    .catch(() => {
+      // Forgotten, so the next request fetches it again: a failure (a dropped connection) is not permanent. The
+      // draw asks at most once per try, and tries again after 1 s, so this cannot loop fast.
+      if (overlayWaiting.get(url) === job) {
+        overlayWaiting.delete(url)
+        overlayImageCache.delete(url)
+        overlayLow.delete(url)
+      }
+      return false
+    })
+  overlayWaiting.set(url, job)
+  return job
 }

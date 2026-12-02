@@ -24,8 +24,13 @@ vi.mock('../data/anomalyLedger', () => ({
   overlayUrlFor: (e: { id: string }) => `/overlay/${e.id}.webp`,
 }))
 
-const draw = (watchedId: number, used = new Set<string>()) =>
+const draw = (
+  watchedId: number,
+  used = new Set<string>(),
+  overlay?: Parameters<typeof drawAnomaly>[0]['overlay']
+) =>
   drawAnomaly({
+    overlay,
     running: [],
     watchedId,
     used,
@@ -43,6 +48,49 @@ describe('drawAnomaly', () => {
     if (typeof drawn === 'string') return
     expect(drawn.anomaly.id).toBe('one')
     expect([...used]).toEqual(['one'])
+  })
+
+  it('waits for the overlay picture (#1): asks for it once, keeps the entry unused, draws it once ready', () => {
+    const ready = new Set<string>()
+    const request = vi.fn()
+    const overlay = { ready: (u: string) => ready.has(u), request }
+    const used = new Set<string>()
+    expect(draw(CAMERAS[1].id, used, overlay)).toBe('no-free-camera')
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(request).toHaveBeenCalledWith('/overlay/one.webp')
+    expect(used.size).toBe(0)
+    ready.add('/overlay/one.webp')
+    const drawn = draw(CAMERAS[1].id, used, overlay)
+    expect(typeof drawn).not.toBe('string')
+    expect(request).toHaveBeenCalledTimes(1)
+    expect([...used]).toEqual(['one'])
+  })
+
+  it('when no picture is ready (all failed) the draw is no-free-camera, and the entry is drawn again once they are back', () => {
+    const ready = new Set<string>()
+    const request = vi.fn()
+    const overlay = { ready: (u: string) => ready.has(u), request }
+    const used = new Set<string>()
+    for (let i = 0; i < 3; i++)
+      expect(draw(CAMERAS[1].id, used, overlay)).toBe('no-free-camera')
+    expect(request).toHaveBeenCalledTimes(3) // one per draw, never more
+    expect(used.size).toBe(0)
+    ready.add('/overlay/one.webp')
+    expect(typeof draw(CAMERAS[1].id, used, overlay)).not.toBe('string')
+  })
+
+  it('leaves the avoided id of a group alone while its pick waits for a picture', () => {
+    const avoidNext = new Map([['g', 'x']])
+    const r = drawAnomaly({
+      running: [],
+      watchedId: CAMERAS[1].id,
+      used: new Set(),
+      avoidNext,
+      forced: null,
+      overlay: { ready: () => false, request: () => {} },
+    })
+    expect(r).toBe('no-free-camera')
+    expect([...avoidNext]).toEqual([['g', 'x']])
   })
 
   it('tells a busy camera from a used-up ledger', () => {

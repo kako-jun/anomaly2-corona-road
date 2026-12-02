@@ -25,6 +25,7 @@ import { drawAnomaly, placeStoryPerson } from '../utils/spawn'
 import { newFinalRun, type Ending } from '../utils/shiftRules'
 import { watchedCameraView } from '../utils/watchedCamera'
 import { preloadOverlays } from '../data/anomalyLedger'
+import { isOverlayReady, warmOverlay } from '../utils/preload'
 import { useCameraSelection } from './useCameraSelection'
 import { useFlagEvents } from './useFlagEvents'
 import { useGameLoop } from './useGameLoop'
@@ -284,6 +285,7 @@ export const useGameState = () => {
       used: usedLedgerIdsRef.current,
       avoidNext: avoidNextRef.current,
       forced: FORCED_SPAWN,
+      overlay: { ready: isOverlayReady, request: url => void warmOverlay(url) },
     })
     if (typeof drawn === 'string') return drawn
     // The first anomaly of the gated group to appear is announced once, by subtitle only (#430).

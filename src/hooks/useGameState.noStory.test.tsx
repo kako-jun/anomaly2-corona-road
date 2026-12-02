@@ -12,6 +12,12 @@ import { useGameState } from './useGameState'
 // no person, no final person and no ending. The stage settings are replaced by the real ones with `story: null`;
 // the ledgers are small made-up ones. The save deliberately carries flags named like another stage's persons
 // (`child`, `elder3`): with no story they mean nothing.
+// Overlay pictures count as already downloaded and decoded, so a spawn is not held back (#1; held back in spawn.test.ts).
+vi.mock('../utils/preload', async importOriginal => ({
+  ...(await importOriginal<typeof import('../utils/preload')>()),
+  isOverlayReady: () => true,
+}))
+
 vi.mock('@stage/stage.config', async importOriginal => {
   const actual = await importOriginal<typeof import('@stage/stage.config')>()
   return { stage: { ...actual.stage, story: null } }

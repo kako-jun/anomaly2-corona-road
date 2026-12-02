@@ -69,6 +69,16 @@ export interface DrawInput {
   avoidNext: Map<string, string>
   /** Dev only (`?force=`): the draw gives only these non-image anomalies. */
   forced: ReadonlySet<string> | null
+  /**
+   * The overlay pictures (#1). An image anomaly is drawn only when its picture is already downloaded and decoded
+   * (`ready`), so it is on screen in the same frame as the camera photo when the player switches there. A
+   * picture that is not ready is asked for (`request`, one per draw) and another entry is drawn instead; if
+   * none is ready the draw is 'no-free-camera' and the caller retries shortly. Absent = no waiting (tests, tools).
+   */
+  overlay?: {
+    ready: (url: string) => boolean
+    request: (url: string) => void
+  }
 }
 
 /**
@@ -88,7 +98,9 @@ export const drawAnomaly = ({
   used,
   avoidNext,
   forced,
+  overlay,
 }: DrawInput): Draw => {
+  let requested = false
   // Never on the camera being watched (#418): the player must not see an anomaly pop in. It appears on a camera
   // out of sight, so switching there shows it already present. No exception: when the watched camera is the only
   // free one, this returns 'no-free-camera' and the caller retries. Every camera of a multi-camera glitch
@@ -165,8 +177,6 @@ export const drawAnomaly = ({
       (avoid.size > 0 ? draw(new Set([...blocked, ...avoid])) : null) ??
       draw(blocked)
     if (!spawn) break
-    // This group has now been drawn from: the avoided id is free again.
-    avoidNext.delete(groupKeyOfSpawn(spawn))
     used.add(spawn.entry.id)
     blocked.add(spawn.entry.id)
     if (spawn.kind === 'image') {
@@ -177,8 +187,18 @@ export const drawAnomaly = ({
         console.warn(`Skipping anomaly "${spawn.entry.id}":`, e)
         continue
       }
+      if (overlay && !overlay.ready(url)) {
+        // Not shown yet: ask for this one picture (not for every candidate) and leave the entry unused.
+        if (!requested) overlay.request(url)
+        requested = true
+        used.delete(spawn.entry.id)
+        continue
+      }
+      avoidNext.delete(groupKeyOfSpawn(spawn))
       return { entry: spawn.entry, anomaly: createAnomaly(spawn.entry, url) }
     }
+    // This group has now been drawn from: the avoided id is free again (not when the pick was left for its picture).
+    avoidNext.delete(groupKeyOfSpawn(spawn))
     return {
       entry: spawn.entry,
       anomaly: createNonImageAnomaly(
