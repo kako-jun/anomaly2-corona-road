@@ -21,7 +21,7 @@ import {
   preloadReportNotes,
   preloadTitleNotes,
 } from './utils/uiPreload'
-import { downloadMovie } from './utils/downloadMovie'
+import { downloadMovie, WAIT_SKIP_MS } from './utils/downloadMovie'
 import { SAVE_KEY, load, update } from './utils/saveData'
 import type { SaveData } from './utils/saveData'
 import { stage } from '@stage/stage.config'
@@ -32,9 +32,6 @@ import { playSynth } from './utils/synthSounds'
 import { playPaper, preloadPaperSounds } from './utils/paperSounds'
 import { soundOnCamera, voiceToHold } from './utils/nonImageEffects'
 import { runningMonitorEffects } from './utils/monitorEffects'
-
-/** How long the waiting noise goes on before it gets a skip button (a download that stalls without failing). */
-const WAIT_SKIP_MS = 10000
 
 /**
  * Where the first-time opening is: `notice` = the fiction notice (START shows it at once; the download goes on),

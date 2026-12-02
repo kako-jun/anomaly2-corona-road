@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { WAIT_SKIP_MS } from './utils/downloadMovie'
 import { MOVIE_LOG_KEY } from './utils/openingMovieLog'
 
 // A fresh save store per test (the real one keeps the last save in memory); the App itself is imported once.
@@ -72,6 +73,9 @@ vi.mock('./hooks/useGameState', async () => {
 const saveData = await import('./utils/saveData')
 const resetStore = (saveData as unknown as { resetStore: () => void })
   .resetStore
+
+/** The notice (9 s) and the dip after it, with room to spare. */
+const NOTICE_AND_DIP_MS = 9500
 
 const NOTICE_EN = 'The people, groups, and events here are fictional.'
 
@@ -262,16 +266,16 @@ it('replays the opening after closing the app before the movie ends', async () =
   expect(screen.queryByText('CASE MEMO')).not.toBeInTheDocument()
 })
 
-it("gives the waiting noise a skip button only after 10 s, and it goes on like the movie's skip", async () => {
+it("gives the waiting noise a skip button only after WAIT_SKIP_MS, and it goes on like the movie's skip", async () => {
   vi.useFakeTimers()
   const { finishDownload } = stubPendingMovieFetch()
   render(<App />)
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
   await act(async () => {
-    await vi.advanceTimersByTimeAsync(9500)
+    await vi.advanceTimersByTimeAsync(NOTICE_AND_DIP_MS)
   })
   await act(async () => {
-    await vi.advanceTimersByTimeAsync(9000)
+    await vi.advanceTimersByTimeAsync(WAIT_SKIP_MS - 500)
   })
   expect(document.querySelector('.opening-movie-noise')).not.toBeNull()
   expect(screen.queryByRole('button')).toBeNull()
@@ -322,6 +326,25 @@ it('goes to the note after the warning when another tab saw the movie meanwhile'
     await vi.advanceTimersByTimeAsync(10000)
   })
   expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+  expect(document.querySelector('video')).toBeNull()
+  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
+})
+
+it('goes to the note after the warning when another tab saw the movie meanwhile, with the movie preloaded', async () => {
+  await renderWithPreloadedMovie()
+  fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+  await act(async () => {})
+  expect(document.querySelector('video')).not.toBeNull()
+  saveData.update(cur => ({
+    ...cur,
+    flags: { ...cur.flags, opening_movie_seen: true },
+  }))
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(10000)
+  })
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+  expect(document.querySelector('video')).toBeNull()
+  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
 })
 
 it('offers continuation after a failed download without marking the movie seen', async () => {
