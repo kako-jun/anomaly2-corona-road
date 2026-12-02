@@ -1,4 +1,4 @@
-import { CSSProperties, useCallback, useRef, useState } from 'react'
+import { CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import '../styles/loupe.css'
 import { useLoupeGesture } from '../hooks/useLoupeGesture'
 import { useNoiseOff } from '../hooks/useNoiseOff'
@@ -57,6 +57,9 @@ const PHRASE_SEPARATOR = '\u3000'
 function phraseSpans(text: string) {
   return partSpans(text.split(PHRASE_SEPARATOR), PHRASE_SEPARATOR, 'seg')
 }
+
+/** The longest the picture of a camera with an image anomaly is held back waiting for its photo and overlay (ms). */
+const REVEAL_TIMEOUT_MS = 1500
 
 interface CameraViewProps {
   camera: Camera
@@ -147,13 +150,54 @@ export const CameraView = ({
     },
     [camera.image]
   )
+  const baseImgRef = useRef<HTMLImageElement | null>(null)
+  const overlayImgRef = useRef<HTMLImageElement | null>(null)
   // Stable, so React does not detach / re-attach the ref on every render.
   const baseRef = useCallback(
     (img: HTMLImageElement | null) => {
+      baseImgRef.current = img
       if (img) readSize(img)
     },
     [readSize]
   )
+
+  // #1: a camera that holds an image anomaly is shown only once the photo AND the overlay can be drawn, in one change,
+  // so the photo is never on the screen without the overlay that belongs on it (the overlay is placed only after the
+  // photo's size is known, so it mounts after the photo). Until then the picture is hidden (the noise stays over it).
+  // A camera with no image anomaly is shown at once.
+  const [revealed, setRevealed] = useState<string | null>(null)
+  const expectOverlay = !!overlay
+  const held = expectOverlay && revealed !== camera.image
+  const ready = held && !!placement
+  // a camera with no image anomaly counts as shown at once, so an anomaly that comes up on the camera being watched
+  // is not hidden, and coming back to a camera later is a new switch
+  useEffect(() => {
+    if (!expectOverlay) setRevealed(camera.image)
+  }, [expectOverlay, camera.image])
+  useEffect(() => {
+    if (!held) return
+    // never hold the picture for good (a picture that fails to load, a decode that never answers)
+    const timer = window.setTimeout(
+      () => setRevealed(camera.image),
+      REVEAL_TIMEOUT_MS
+    )
+    return () => window.clearTimeout(timer)
+  }, [held, camera.image])
+  useEffect(() => {
+    if (!ready) return
+    let cancelled = false
+    const decoded = (img: HTMLImageElement | null) =>
+      Promise.resolve(img?.decode?.()).catch(() => {})
+    void Promise.all([
+      decoded(baseImgRef.current),
+      decoded(overlayImgRef.current),
+    ]).then(() => {
+      if (!cancelled) setRevealed(camera.image)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [ready, camera.image, anomalyHere?.id])
 
   const style = {
     '--bri': brightness,
@@ -175,7 +219,7 @@ export const CameraView = ({
         >
           <div className="pic">
             <div
-              className="pic__frame"
+              className={cx('pic__frame', held && 'pic__frame--held')}
               ref={frameRef}
               style={
                 baseSize
@@ -208,6 +252,7 @@ export const CameraView = ({
               {anomalyHere && overlay && placement && (
                 <img
                   key={anomalyHere.id}
+                  ref={overlayImgRef}
                   className="overlay"
                   src={overlay.url}
                   alt=""

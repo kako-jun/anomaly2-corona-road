@@ -352,6 +352,79 @@ describe('CameraView anomaly overlay', () => {
   })
 })
 
+describe('CameraView reveals photo and overlay together (#1)', () => {
+  const held = (c: HTMLElement) =>
+    frameOf(c).classList.contains('pic__frame--held')
+
+  it('holds the picture until the photo and the overlay can both be drawn, then shows it in one change', async () => {
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    // photo not loaded: nothing may show (the photo alone would be a photo without its overlay)
+    expect(held(container)).toBe(true)
+    await act(async () => {
+      finishLoad(baseOf(cams[0]))
+    })
+    // overlay is mounted, and both decodes have answered (jsdom has none): shown together
+    expect(overlayOf(container)).not.toBeNull()
+    expect(held(container)).toBe(false)
+  })
+
+  it('waits for the decode of both images', async () => {
+    const releases: (() => void)[] = []
+    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+      configurable: true,
+      value: () => new Promise<void>(r => releases.push(r)),
+    })
+    loaded.add('/images/cam1.webp')
+    const { container } = render(
+      <CameraView {...props({ anomalyHere: anomaly1 })} />
+    )
+    await act(async () => {})
+    expect(overlayOf(container)).not.toBeNull()
+    expect(held(container)).toBe(true)
+    await act(async () => releases.forEach(r => r()))
+    expect(held(container)).toBe(false)
+    delete (HTMLImageElement.prototype as unknown as Record<string, unknown>)
+      .decode
+  })
+
+  it('does not hold a camera that has no image anomaly', async () => {
+    const { container } = render(<CameraView {...props()} />)
+    expect(held(container)).toBe(false)
+  })
+
+  it('gives up after the timeout when the photo never loads', () => {
+    vi.useFakeTimers()
+    try {
+      const { container } = render(
+        <CameraView {...props({ anomalyHere: anomaly1 })} />
+      )
+      expect(held(container)).toBe(true)
+      act(() => {
+        vi.advanceTimersByTime(1600)
+      })
+      expect(held(container)).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('comes up held on a switch to a camera with an anomaly after one without', async () => {
+    loaded.add('/images/cam1.webp')
+    loaded.add('/images/cam2.webp')
+    const anomaly2 = makeAnomaly({ id: 'x2', cameraId: 2 })
+    const { container, rerender } = render(<CameraView {...props()} />)
+    await act(async () => {})
+    rerender(
+      <CameraView {...props({ camera: cams[1], anomalyHere: anomaly2 })} />
+    )
+    expect(held(container)).toBe(true)
+    await act(async () => {})
+    expect(held(container)).toBe(false)
+  })
+})
+
 describe('CameraView gives no answer away', () => {
   it('has no anomaly OSD, alert lamp or highlight class while an anomaly is active', () => {
     loaded.add('/images/cam1.webp')

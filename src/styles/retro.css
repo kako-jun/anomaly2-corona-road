@@ -36,6 +36,11 @@
   transform: translate(-50%, -50%);
 }
 
+.pic__frame--held {
+  /* #1: photo and overlay are shown together, once both can be drawn (CameraView) */
+  visibility: hidden;
+}
+
 .pic img {
   position: absolute;
   inset: 0;
