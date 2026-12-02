@@ -65,6 +65,12 @@ const H = vi.hoisted(() => {
   ]
   return { ledger, flags, nonImageIds }
 })
+// Overlay pictures count as already downloaded and decoded, so a spawn is not held back (#1; held back in spawn.test.ts).
+vi.mock('../utils/preload', async importOriginal => ({
+  ...(await importOriginal<typeof import('../utils/preload')>()),
+  isOverlayReady: () => true,
+}))
+
 vi.mock('virtual:non-image-anomalies', async importOriginal => {
   const actual = await importOriginal<{ default: { id: string }[] }>()
   return {

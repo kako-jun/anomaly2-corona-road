@@ -34,6 +34,12 @@ const personEntry = vi.hoisted(() => ({
 const ledger = vi.hoisted(() => [] as LedgerEntry[])
 // The non-image side (#77): empty unless a test pushes into it, so the image tests below are not disturbed.
 const nonImage = vi.hoisted(() => [] as NonImageEntry[])
+// Overlay pictures count as already downloaded and decoded, so a spawn is not held back (#1; held back in spawn.test.ts).
+vi.mock('../utils/preload', async importOriginal => ({
+  ...(await importOriginal<typeof import('../utils/preload')>()),
+  isOverlayReady: () => true,
+}))
+
 vi.mock('virtual:non-image-anomalies', () => ({ default: nonImage }))
 // The real ledger plus one story person (#430): flag 'guest' (see the dialogue mock below).
 vi.mock('virtual:anomalies', async importOriginal => {
