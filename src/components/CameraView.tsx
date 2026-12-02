@@ -235,7 +235,9 @@ export const CameraView = ({
           </div>
           {(feedGlitch === 'wave' ||
             feedGlitch === 'chroma' ||
-            isFigureKind(feedGlitch)) && <FeedGlitchFilters />}
+            isFigureKind(feedGlitch)) && (
+            <FeedGlitchFilters wave={feedGlitch === 'wave'} />
+          )}
           {feedGlitch === 'blocks' && <GlitchCanvas kind="blocks" />}
           {feedGlitch === 'deadpixels' && (
             <GlitchCanvas kind="deadpixels" seed={camera.id * 7919} />

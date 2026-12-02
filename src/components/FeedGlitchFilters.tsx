@@ -1,13 +1,30 @@
+import { useEffect, useRef } from 'react'
+import { waveBaseFrequency } from '../utils/waveFrequency'
+
 /**
  * SVG filters for the two feed glitches CSS filters cannot draw (#78): `wave` (the picture is pulled sideways in
  * slices) and `chroma` (red and blue slide apart). Zero-size, mounted only while one of them is shown. A filter on the
  * picture box is referenced as `url(#fg-wave)` / `url(#fg-chroma)` from src/styles/feedGlitch.css.
  */
-export const FeedGlitchFilters = () => {
-  // reduced motion: the wave stays one still state (no <animate>), like the CSS glitches
+export const FeedGlitchFilters = ({ wave = false }: { wave?: boolean }) => {
+  // reduced motion: the wave stays one still state (nothing moves it), like the CSS glitches
   const still =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const turbulence = useRef<SVGFETurbulenceElement>(null)
+  // The wave moves from a frame callback, not an SVG <animate> (#7): Chrome keeps the first period of a SMIL animation
+  // on a late-inserted SVG still, so the distortion stood for 3.5 s before it began to move.
+  useEffect(() => {
+    const el = turbulence.current
+    if (!wave || still || !el) return
+    let start: number | null = null
+    let frame = requestAnimationFrame(function tick(now) {
+      start ??= now
+      el.setAttribute('baseFrequency', waveBaseFrequency(now - start))
+      frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [wave, still])
   return (
     <svg
       width="0"
@@ -30,16 +47,8 @@ export const FeedGlitchFilters = () => {
           numOctaves="1"
           seed="3"
           result="n"
-        >
-          {!still && (
-            <animate
-              attributeName="baseFrequency"
-              dur="3.5s"
-              repeatCount="indefinite"
-              values="0.002 0.03;0.003 0.055;0.002 0.03"
-            />
-          )}
-        </feTurbulence>
+          ref={turbulence}
+        />
         <feDisplacementMap
           in="SourceGraphic"
           in2="n"
