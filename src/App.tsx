@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import './styles/retro.css'
 import { useGameState } from './hooks/useGameState'
 import { StartScreen } from './components/StartScreen'
-import { OpeningMovie } from './components/OpeningMovie'
+import { OpeningMovie, OpeningSkipButton } from './components/OpeningMovie'
 import { NoiseCanvas } from './components/NoiseCanvas'
 import { FictionDisclaimer } from './components/FictionDisclaimer'
 import { Cabinet } from './components/Cabinet'
@@ -32,6 +32,9 @@ import { playSynth } from './utils/synthSounds'
 import { playPaper, preloadPaperSounds } from './utils/paperSounds'
 import { soundOnCamera, voiceToHold } from './utils/nonImageEffects'
 import { runningMonitorEffects } from './utils/monitorEffects'
+
+/** How long the waiting noise goes on before it gets a skip button (a download that stalls without failing). */
+const WAIT_SKIP_MS = 10000
 
 /**
  * Where the first-time opening is: `notice` = the fiction notice (START shows it at once; the download goes on),
@@ -102,8 +105,11 @@ function useScreen(): [string, ReactNode] {
   // The movie's blob URL once the download has settled: `undefined` = still going, `null` = failed.
   const [movieSrc, setMovieSrc] = useState<string | null | undefined>(undefined)
   const movieEpoch = useRef(0)
+  // The movie came while the noise waited: it mounts under that noise's look until it plays (no black frame).
+  const startCovered = useRef(false)
   const [movieError, setMovieError] = useState(false)
   const [movieAttempt, setMovieAttempt] = useState(0)
+  const [waitSkip, setWaitSkip] = useState(false)
   const movieFetch = useRef<Promise<string | null> | string | null>(null)
   const movieAbort = useRef<AbortController | null>(null)
   const starting = useRef(false)
@@ -135,6 +141,15 @@ function useScreen(): [string, ReactNode] {
       setOpeningStage('off')
       setMovieSrc(undefined)
       setMovieError(true)
+    }
+  }, [openingStage, movieSrc])
+  // The noise has gone on for long: it gets the skip button, so a download that stalls does not trap the player.
+  useEffect(() => {
+    if (openingStage !== 'wait' || movieSrc !== undefined) return
+    const timer = window.setTimeout(() => setWaitSkip(true), WAIT_SKIP_MS)
+    return () => {
+      window.clearTimeout(timer)
+      setWaitSkip(false)
     }
   }, [openingStage, movieSrc])
   // Bumped to re-read the save: after "start over", and when another tab changes it.
@@ -284,13 +299,13 @@ function useScreen(): [string, ReactNode] {
     refetchFailedMovie.current()
     // The notice comes at once; the download (begun on the title) goes on under it and nothing shows its progress.
     movieEpoch.current = startEpoch
+    startCovered.current = false
     setMovieSrc(undefined)
     setOpeningStage('notice')
     const source = await movieFetch.current
     if (id !== startId.current) return
     starting.current = false
     if (load().epoch !== startEpoch || load().endingReached) return
-    if (hasSeenOpening()) return
     setMovieSrc(source)
   }
 
@@ -330,6 +345,18 @@ function useScreen(): [string, ReactNode] {
   // The fiction notice and the movie are two screens (the dip between them stays), but the movie's element is
   // the same one in both: it is mounted under the notice as soon as the download is done, to get ready (#537).
   // If the notice ends first, plain noise (no words, no progress, no button) stands in until the movie plays.
+  // Seen: played to the end, or skipped (the button of the playing movie, or the one on the long-waiting noise).
+  const finishOpening = () => {
+    update(cur =>
+      cur.epoch === movieEpoch.current
+        ? { ...cur, flags: { ...cur.flags, opening_movie_seen: true } }
+        : cur
+    )
+    setOpeningStage('off')
+    setMovieSrc(undefined)
+    setMemo(true)
+  }
+
   if (gameState === 'idle' && openingStage !== 'off') {
     return [
       openingStage === 'notice' ? 'fiction-disclaimer' : 'movie',
@@ -339,19 +366,8 @@ function useScreen(): [string, ReactNode] {
             src={movieSrc}
             language={language}
             preparing={openingStage !== 'play'}
-            onFinish={() => {
-              update(cur =>
-                cur.epoch === movieEpoch.current
-                  ? {
-                      ...cur,
-                      flags: { ...cur.flags, opening_movie_seen: true },
-                    }
-                  : cur
-              )
-              setOpeningStage('off')
-              setMovieSrc(undefined)
-              setMemo(true)
-            }}
+            startCovered={startCovered.current}
+            onFinish={finishOpening}
             onError={() => {
               setOpeningStage('off')
               setMovieSrc(undefined)
@@ -366,21 +382,36 @@ function useScreen(): [string, ReactNode] {
                 <NoiseCanvas />
               </div>
             </div>
+            {waitSkip && (
+              <OpeningSkipButton
+                language={language}
+                onClick={() => {
+                  // Stops the download that is going on; what arrives later is dropped.
+                  ++startId.current
+                  starting.current = false
+                  movieAbort.current?.abort()
+                  finishOpening()
+                }}
+              />
+            )}
           </main>
         )}
         {openingStage === 'notice' && (
           <FictionDisclaimer
             language={language}
             onFinish={() => {
-              if (
-                load().epoch !== movieEpoch.current ||
-                load().endingReached ||
-                hasSeenOpening()
-              ) {
+              if (load().epoch !== movieEpoch.current || load().endingReached) {
                 setOpeningStage('off')
                 setMovieSrc(undefined)
                 return
               }
+              if (hasSeenOpening()) {
+                setOpeningStage('off')
+                setMovieSrc(undefined)
+                setMemo(true)
+                return
+              }
+              startCovered.current = !movieSrc
               setOpeningStage(movieSrc ? 'play' : 'wait')
             }}
           />

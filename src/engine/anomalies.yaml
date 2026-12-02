@@ -123,7 +123,7 @@ anomalies:
     detail: 'camera locked: 特定のカメラ（出現ごとに無作為に1台）へ切り替えて到着した後の約3秒間（PROVISIONAL）、別のカメラへ切り替えられない（画面端のタップ・矢印キー・数字キー・カメラ選択キーのすべてが効かない。到着したそのカメラは開いており、そこで報告できる）。到着のたびに3秒数え直す。3秒過ぎれば普通に切り替わる。'
     memo:
       ja: 'カメラを切り替えられない。故障か？'
-      en: 'Can''t switch cameras. A fault?'
+      en: "Can't switch cameras. A fault?"
   - id: 'RT-FEED-15'
     status: 'produced'
     kind: 'non_image'

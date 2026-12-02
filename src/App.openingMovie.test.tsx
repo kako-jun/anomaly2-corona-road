@@ -227,6 +227,103 @@ it('shows the warning at once while a pending download goes on', async () => {
   expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
 })
 
+it('marks the movie as seen when it ends in the foreground', async () => {
+  await renderWithPreloadedMovie()
+  const video = await startOpeningMovie()
+  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
+  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
+  fireEvent.ended(video)
+  expect(saveData.load().flags.opening_movie_seen).toBe(true)
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+})
+
+it('ignores the end of the movie after pagehide, even if the document still reports visible', async () => {
+  await renderWithPreloadedMovie()
+  const video = await startOpeningMovie()
+  expect(document.visibilityState).toBe('visible')
+  fireEvent(window, new Event('pagehide'))
+  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
+  fireEvent.ended(video)
+  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
+  expect(screen.queryByText('CASE MEMO')).not.toBeInTheDocument()
+})
+
+it('replays the opening after closing the app before the movie ends', async () => {
+  const { unmount } = await renderWithPreloadedMovie()
+  const video = await startOpeningMovie()
+  video.currentTime = 10
+  unmount()
+  resetStore()
+
+  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
+  await renderWithPreloadedMovie()
+  const replay = await startOpeningMovie()
+  expect(replay.currentTime).toBe(0)
+  expect(screen.queryByText('CASE MEMO')).not.toBeInTheDocument()
+})
+
+it("gives the waiting noise a skip button only after 10 s, and it goes on like the movie's skip", async () => {
+  vi.useFakeTimers()
+  const { finishDownload } = stubPendingMovieFetch()
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(9500)
+  })
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(9000)
+  })
+  expect(document.querySelector('.opening-movie-noise')).not.toBeNull()
+  expect(screen.queryByRole('button')).toBeNull()
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1000)
+  })
+  const skip = screen.getByRole('button', { name: 'Skip' })
+  expect(skip).toHaveClass('opening-movie-skip')
+  expect(saveData.load().flags.opening_movie_seen).not.toBe(true)
+  fireEvent.click(skip)
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+  expect(saveData.load().flags.opening_movie_seen).toBe(true)
+  // What arrives later is dropped, and START goes straight to the note again.
+  await act(async () => {
+    finishDownload()
+  })
+  expect(document.querySelector('video')).toBeNull()
+})
+
+it('keeps the noise over the picture until the late movie plays', async () => {
+  vi.useFakeTimers()
+  const { finishDownload } = stubPendingMovieFetch()
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(10000)
+  })
+  await act(async () => {
+    finishDownload()
+  })
+  expect(document.querySelector('video')).not.toBeNull()
+  // play() has been accepted by the stub: the noise has gone with the first playing frame.
+  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce()
+  expect(document.querySelector('.opening-movie-noise')).toBeNull()
+})
+
+it('goes to the note after the warning when another tab saw the movie meanwhile', async () => {
+  vi.useFakeTimers()
+  stubPendingMovieFetch()
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+  await act(async () => {})
+  saveData.update(cur => ({
+    ...cur,
+    flags: { ...cur.flags, opening_movie_seen: true },
+  }))
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(10000)
+  })
+  expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
+})
+
 it('offers continuation after a failed download without marking the movie seen', async () => {
   vi.useFakeTimers()
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
@@ -846,7 +943,6 @@ describe('the opening and the rest of the app', () => {
   it.each([
     ['another tab starts over', startOverElsewhere],
     ['another tab reaches the ending', reachEnding],
-    ['another tab saw the movie', markSeen],
   ])(
     'goes back to the title, never playing, after the notice when %s',
     async (_, change) => {

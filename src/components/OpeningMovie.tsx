@@ -26,11 +26,25 @@ const BLOCKED_TEXT = {
   },
 } as const
 
+/** The skip button of the opening: the one on the playing movie, and the one the waiting noise gets after a while. */
+export const OpeningSkipButton = ({
+  language,
+  onClick,
+}: {
+  language: Language
+  onClick: () => void
+}) => (
+  <button className="opening-movie-skip" type="button" onClick={onClick}>
+    {language === 'ja' ? 'スキップ' : 'Skip'}
+  </button>
+)
+
 /** The movie has no sound; the original carries no audio track. */
 export const OpeningMovie = ({
   src,
   language,
   preparing = false,
+  startCovered = false,
   onFinish,
   onError,
 }: {
@@ -41,13 +55,15 @@ export const OpeningMovie = ({
    * decoder ready, and does not play. Nothing waits for it to say it is ready.
    */
   preparing?: boolean
+  /** Mounted at the moment the waiting noise ends: the noise stays over the picture until playback has begun. */
+  startCovered?: boolean
   onFinish: () => void
   onError: () => void
 }) => {
   const video = useRef<HTMLVideoElement>(null)
   const [time, setTime] = useState(0)
   const stopPlayback = useRef(() => {})
-  const [covered, setCovered] = useState(false)
+  const [covered, setCovered] = useState(startCovered)
   // play() was refused until the player taps (#540). The tap calls play() through this ref, inside its handler.
   const [blocked, setBlocked] = useState(false)
   const tapPlay = useRef(() => {})
@@ -121,9 +137,12 @@ export const OpeningMovie = ({
       const isCurrent = () => !over && attempt === playAttempt && isForeground()
       void element.play().then(
         () => {
-          if (!reloading || !isCurrent()) return
-          reloading = false
-          window.clearTimeout(timer)
+          if (!isCurrent()) return
+          if (reloading) {
+            reloading = false
+            window.clearTimeout(timer)
+          }
+          // Also lifts the noise that covered the picture from the start (the movie came late, #3).
           setCovered(false)
         },
         error => {
@@ -295,11 +314,7 @@ export const OpeningMovie = ({
           </button>
         </div>
       )}
-      {!preparing && (
-        <button className="opening-movie-skip" type="button" onClick={skip}>
-          {language === 'ja' ? 'スキップ' : 'Skip'}
-        </button>
-      )}
+      {!preparing && <OpeningSkipButton language={language} onClick={skip} />}
     </main>
   )
 }
