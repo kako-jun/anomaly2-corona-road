@@ -205,6 +205,48 @@ it('shows the warning at once on START, keeps downloading under it, waits on pla
   expect(screen.getByText('CASE MEMO')).toBeInTheDocument()
 })
 
+it('asks for the movie with high priority and holds the other preloads until it has arrived', async () => {
+  vi.useFakeTimers()
+  const { fetchMovie, finishDownload } = stubPendingMovieFetch()
+  render(<App />)
+  await act(async () => {})
+  const movieCall = fetchMovie.mock.calls.find(([url]) =>
+    url.includes('/video/opening.mp4')
+  )
+  expect(movieCall).toBeDefined()
+  expect((movieCall as unknown as [string, RequestInit])[1].priority).toBe(
+    'high'
+  )
+  // While the movie is coming, nothing else is fetched through `fetch` (the paper sounds are one of the held ones).
+  expect(
+    fetchMovie.mock.calls.filter(([url]) => !url.includes('/video/opening.mp4'))
+  ).toHaveLength(0)
+  await act(async () => {
+    finishDownload()
+  })
+  expect(
+    fetchMovie.mock.calls.filter(([url]) => !url.includes('/video/opening.mp4'))
+      .length
+  ).toBeGreaterThan(0)
+})
+
+it('lets the other preloads begin once the game goes on, even if the movie has not arrived', async () => {
+  vi.useFakeTimers()
+  const { fetchMovie } = stubPendingMovieFetch()
+  game.startsAs = 'playing'
+  render(<App />)
+  await act(async () => {})
+  expect(
+    fetchMovie.mock.calls.filter(([url]) => !url.includes('/video/opening.mp4'))
+  ).toHaveLength(0)
+  act(() => game.set('playing'))
+  await act(async () => {})
+  expect(
+    fetchMovie.mock.calls.filter(([url]) => !url.includes('/video/opening.mp4'))
+      .length
+  ).toBeGreaterThan(0)
+})
+
 it('goes from START to the warning without showing a wait panel once the movie is preloaded', async () => {
   const { container } = await renderWithPreloadedMovie()
   fireEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))

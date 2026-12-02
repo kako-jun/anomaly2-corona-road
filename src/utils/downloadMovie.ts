@@ -2,7 +2,7 @@ import { errorDetail, recordMovieError } from './openingMovieLog'
 
 /** Waits before the automatic retries of a failed download (#537); after the last one the download has failed. */
 /** How long the waiting noise goes on before it gets a skip button (a download that stalls without failing). */
-export const WAIT_SKIP_MS = 10000
+export const WAIT_SKIP_MS = 30000
 
 export const MOVIE_FETCH_RETRY_DELAYS_MS = [1000, 2000]
 
@@ -10,7 +10,11 @@ const downloadOnce = async (
   url: string,
   signal: AbortSignal
 ): Promise<Blob> => {
-  const response = await fetch(url, { signal })
+  const response = await fetch(url, {
+    signal,
+    // The title's one important download: it goes ahead of the other preloads.
+    priority: 'high',
+  })
   if (!response.ok || response.status !== 200)
     throw new Error(`Movie fetch failed: ${response.status}`)
   const length = Number(response.headers.get('content-length'))

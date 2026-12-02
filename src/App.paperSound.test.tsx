@@ -96,8 +96,9 @@ describe('App: which sheet sound each screen change makes (#482)', () => {
     vi.stubGlobal('navigator', { language: 'en-US', languages: ['en-US'] })
   })
 
-  it('preloads the files once at start and plays nothing on the title', () => {
+  it('preloads the files once at start and plays nothing on the title', async () => {
     render(<App />)
+    await act(async () => {})
     expect(paper.preloadPaperSounds).toHaveBeenCalledTimes(1)
     expect(paper.playPaper).not.toHaveBeenCalled()
   })
