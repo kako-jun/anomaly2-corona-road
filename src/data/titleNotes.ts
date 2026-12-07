@@ -1,5 +1,6 @@
 /**
- * The title screen's sticky notes (#296): one picture per note and language (handwritten, generated artwork,
+ * The title screen's sticky notes (#296): one picture per note and language (ja: the author's own handwriting
+ * laid on the paper, en: generated artwork;
  * words checked letter by letter against this table). `titleNotes.json` is the only table (file, size, words, alt
  * text); the app depends on nothing else but the files under `public/title-notes/`, so a picture can be swapped
  * by replacing the file (keep the name, update the size). The tilt (+2 / -3 / +1 degrees) and the tape are part of

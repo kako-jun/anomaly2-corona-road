@@ -9,8 +9,9 @@ The words live in ONE table, src/data/reportNotes.json (heading + bullet lines p
 script only draws them, so the picture can never disagree with the table (no typo from the picture maker).
 The paper, the tape and the torn edge are the title screen's notes (public/title-notes, #296) with their writing
 painted out, and a strip cut out of the middle so a note is only as tall as its lines. The red heading is Zen
-Kurenaido and the black body Yomogi for Japanese, Caveat for English: the same hands as the title notes. The
-bullets are small dots drawn here (not a font glyph).
+Kurenaido and the black body Yomogi for Japanese, Caveat for English. These are fonts, not the writing of the title
+notes (their Japanese is the author's own handwriting, their English generated artwork). The bullets are small dots
+drawn here (not a font glyph).
 
   uv run --script scripts/report-notes.py <dir with ZenKurenaido-Regular.ttf and Yomogi-Regular.ttf>
 
