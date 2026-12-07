@@ -270,18 +270,44 @@ describe('playPaper', () => {
     })
   })
 
-  it('plays at once when the context is running, however late the clock is', async () => {
-    stubFetch()
+  it('drops requests that went stale while the file was on its way, and plays the next one', async () => {
+    const arrive: (() => void)[] = []
+    stubFetch(
+      () => new Promise(resolve => arrive.push(() => resolve(okResponse())))
+    )
     const { playPaper } = await load()
     const { mock, engine } = await setup()
     let now = 1000
     vi.spyOn(performance, 'now').mockImplementation(() => now)
     playPaper(engine, 'a')
-    // The clock jumps after the request and before start() runs: a running context must not care.
-    now += 10_000
+    playPaper(engine, 'a')
+    now += 501
+    // asked just before the file arrives: still wanted
+    playPaper(engine, 'a')
+    arrive.forEach(f => f())
     await flush()
-    vi.restoreAllMocks()
     expect(sources(mock)).toHaveLength(1)
+    playPaper(engine, 'a')
+    await flush()
+    expect(sources(mock)).toHaveLength(2)
+    vi.restoreAllMocks()
+  })
+
+  it('drops a request whose decoding takes more than 500 ms', async () => {
+    stubFetch()
+    const { playPaper } = await load()
+    let now = 1000
+    const { mock, engine } = await setup({
+      decode: async () => {
+        now += 501
+        return { duration: 0.5 }
+      },
+    })
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
+    playPaper(engine, 'a')
+    await flush()
+    expect(sources(mock)).toHaveLength(0)
+    vi.restoreAllMocks()
   })
 
   it('stays silent without throwing when the resume is refused', async () => {

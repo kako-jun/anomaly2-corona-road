@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import { StrictMode, useState } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { titleNotes } from '../data/titleNotes'
+import { gameAudio } from '../utils/audioEngine'
+import { playPaper } from '../utils/paperSounds'
 import { StartScreen } from './StartScreen'
+
+vi.mock('../utils/paperSounds', () => ({ playPaper: vi.fn() }))
 
 const setup = () => {
   const onStart = vi.fn()
@@ -162,6 +166,20 @@ describe('StartScreen notes (#296)', () => {
       fireEvent.pointerUp(page, { clientX: 200 })
       expect(screen.getByRole('status')).toHaveTextContent('1/3')
     })
+    it.each(['{Enter}', ' '])(
+      'a swipe that sends no click does not swallow the next key press (%j)',
+      async key => {
+        setup()
+        const page = document.querySelector<HTMLElement>('.start-page')!
+        fireEvent.pointerDown(page, { clientX: 200 })
+        fireEvent.pointerUp(page, { clientX: 100 })
+        page.focus()
+        await userEvent.keyboard(key)
+        expect(document.querySelector('.start-pager-num')).toHaveTextContent(
+          '3/3'
+        )
+      }
+    )
     it('a swipe that sends no click does not swallow the next tap', () => {
       render(<StartScreen onStart={vi.fn()} language="ja" />)
       const page = document.querySelector('.start-page')!
@@ -380,5 +398,88 @@ describe('StartScreen language (#292)', () => {
     expect(
       screen.getByRole('button', { name: 'START SHIFT' })
     ).toBeInTheDocument()
+  })
+})
+
+describe('StartScreen note paper sound', () => {
+  const button = () => document.querySelector<HTMLButtonElement>('.start-page')!
+  const page = () => document.querySelector('.start-pager-num')!.textContent
+  const swipe = (from: number, to: number) => {
+    fireEvent(
+      button(),
+      new MouseEvent('pointerdown', { bubbles: true, clientX: from })
+    )
+    fireEvent(
+      button(),
+      new MouseEvent('pointerup', { bubbles: true, clientX: to })
+    )
+    // a mouse drag is followed by a click, which must not turn (or sound) again
+    fireEvent.click(button())
+  }
+  beforeEach(() => {
+    vi.mocked(playPaper).mockClear()
+  })
+
+  it.each(['ja', 'en'] as const)(
+    'plays sound a once per page change by tap, keys and swipes (%s)',
+    async language => {
+      render(<StartScreen onStart={vi.fn()} language={language} />)
+      const turns: [() => unknown, string][] = [
+        [() => userEvent.click(button()), '2/3'],
+        [() => userEvent.keyboard('{ArrowRight}'), '3/3'],
+        [() => userEvent.keyboard('{ArrowLeft}'), '2/3'],
+        [() => userEvent.keyboard('{Enter}'), '3/3'],
+        [() => userEvent.keyboard(' '), '1/3'],
+        [() => swipe(200, 80), '2/3'],
+        [() => swipe(80, 200), '1/3'],
+      ]
+      for (const [i, [turn, expected]] of turns.entries()) {
+        await turn()
+        expect(page()).toBe(expected)
+        expect(playPaper).toHaveBeenCalledTimes(i + 1)
+      }
+      expect(vi.mocked(playPaper).mock.calls.every(c => c[1] === 'a')).toBe(
+        true
+      )
+    }
+  )
+
+  it('plays once under StrictMode', async () => {
+    render(
+      <StrictMode>
+        <StartScreen onStart={vi.fn()} />
+      </StrictMode>
+    )
+    await userEvent.click(button())
+    expect(playPaper).toHaveBeenCalledTimes(1)
+  })
+
+  it('is silent on mount, language change, re-render, other keys and START SHIFT', async () => {
+    const { rerender } = render(<StartScreen onStart={vi.fn()} />)
+    rerender(<StartScreen onStart={vi.fn()} language="en" />)
+    rerender(<StartScreen onStart={vi.fn()} language="en" loading />)
+    rerender(<StartScreen onStart={vi.fn()} language="en" />)
+    button().focus()
+    await userEvent.keyboard('{ArrowUp}a')
+    await userEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+    expect(playPaper).not.toHaveBeenCalled()
+  })
+
+  it('unlocks audio before playing, since an arrow key can be the first gesture', () => {
+    const unlock = vi.spyOn(gameAudio, 'unlock').mockResolvedValue()
+    setup()
+    // no pointer or window gesture before this: only the key reaching the note
+    fireEvent.keyDown(button(), { key: 'ArrowRight' })
+    expect(unlock).toHaveBeenCalledTimes(1)
+    expect(playPaper).toHaveBeenCalledTimes(1)
+    expect(unlock.mock.invocationCallOrder[0]).toBeLessThan(
+      vi.mocked(playPaper).mock.invocationCallOrder[0]
+    )
+    unlock.mockRestore()
+  })
+
+  it('opts out of the app button click', () => {
+    setup()
+    expect(button()).toHaveAttribute('data-own-sound')
   })
 })

@@ -75,9 +75,10 @@ function App() {
     let last = 0
     const click = (event: MouseEvent) => {
       const target = event.target
+      // A button with `data-own-sound` makes its own sound instead of the click.
       if (
         !(target instanceof Element) ||
-        !target.closest('button:not(:disabled)')
+        !target.closest('button:not(:disabled):not([data-own-sound])')
       )
         return
       const now = performance.now()

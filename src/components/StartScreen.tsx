@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import '../styles/start.css'
 import { NEXT_HINT, NOTES_LABEL, titleNotes } from '../data/titleNotes'
+import { gameAudio } from '../utils/audioEngine'
 import type { Language } from '../utils/language'
+import { playPaper } from '../utils/paperSounds'
 import { nextPage, prevPage, swipeDirection } from '../utils/titlePager'
 import { initialPerf, stepPerf } from '../utils/titlePerf'
 import type { PerfLevel } from '../utils/titlePerf'
@@ -146,10 +148,16 @@ export const StartScreen = ({
   const swipeStart = useRef<number | null>(null)
   const swiped = useRef(false)
   const [pan] = useState(panOffsets)
-  const go = (dir: 'next' | 'prev') =>
+  // Every turn of a note sounds like a sheet of the investigation note. Called from the gesture handlers only (not an
+  // effect or the state updater), so mount, a language change and a re-render stay silent.
+  const go = (dir: 'next' | 'prev') => {
+    // An arrow key can be the page's first gesture, and it reaches this handler before the window's unlock listener.
+    void gameAudio.unlock()
+    playPaper(gameAudio, 'a')
     setPage(p =>
       dir === 'next' ? nextPage(p, notes.length) : prevPage(p, notes.length)
     )
+  }
   const current = Math.min(page, notes.length - 1)
 
   return (
@@ -196,6 +204,8 @@ export const StartScreen = ({
           <button
             type="button"
             className="start-page"
+            // the paper sound replaces the app's button click here
+            data-own-sound
             onPointerDown={e => {
               swipeStart.current = e.clientX
               swiped.current = false
@@ -217,6 +227,8 @@ export const StartScreen = ({
               else go('next')
             }}
             onKeyDown={e => {
+              // a touch swipe sends no click: its mark must not swallow the click of Enter / Space
+              swiped.current = false
               if (e.key === 'ArrowRight') go('next')
               else if (e.key === 'ArrowLeft') go('prev')
               else return

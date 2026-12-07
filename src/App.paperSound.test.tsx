@@ -23,6 +23,11 @@ const paper = vi.hoisted(() => ({
   preloadPaperSounds: vi.fn(),
 }))
 vi.mock('./utils/paperSounds', () => paper)
+const synth = vi.hoisted(() => ({ playSynth: vi.fn() }))
+vi.mock('./utils/synthSounds', async importOriginal => ({
+  ...(await importOriginal<typeof import('./utils/synthSounds')>()),
+  playSynth: synth.playSynth,
+}))
 
 // The game stand-in: the test moves its phase (idle = title, playing = shift, win = result).
 const game = vi.hoisted(() => ({
@@ -101,6 +106,17 @@ describe('App: which sheet sound each screen change makes (#482)', () => {
     await act(async () => {})
     expect(paper.preloadPaperSounds).toHaveBeenCalledTimes(1)
     expect(paper.playPaper).not.toHaveBeenCalled()
+  })
+
+  it('turns a title note with the paper sound only, not the button click', async () => {
+    render(<App />)
+    synth.playSynth.mockClear()
+    await userEvent.click(document.querySelector('.start-page')!)
+    expect(paper.playPaper).toHaveBeenCalledTimes(1)
+    expect(synth.playSynth).not.toHaveBeenCalled()
+    // an ordinary button still clicks
+    await userEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+    expect(synth.playSynth).toHaveBeenCalledTimes(1)
   })
 
   it('plays a when the note opens before a shift, and does not play again on re-renders of that screen', async () => {

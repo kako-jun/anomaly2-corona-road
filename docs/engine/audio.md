@@ -16,7 +16,7 @@
 | `installAudioUnlock`         | 操作（`pointerdown` / `keydown` / `touchend`）とページが visible に戻った時に、running でなければ `unlock()`（resume）。`statechange` で running を離れた時も再 resume。リスナーは1回だけ付け、running の間は何もしない（iOS のバックグラウンド割り込みから復帰できる）。`src/main.tsx` から `initGameAudio()` が呼ぶ                                                                                                                                   |
 | `src/utils/audioSettings.ts` | 音量の保存。セーブの `settings.volume`（0..100、既定 100）。0 がミュート（別のミュート項目は無い）。START OVER で残る（他の `settings` と同じ。`docs/engine/save-data.md`）                                                                                                                                                                                                                                                                             |
 | `src/utils/synthSounds.ts`   | WebAudio 合成（発振器・フィルタ付きノイズ・ゲイン包絡）のレシピ。常時: `hum`（50/100/300Hz の控えめな単一ハム）・`wobble`（RT-SND-10、300Hz 成分を 0.4Hz で揺らす）・`humGrow`（RT-SND-02、同じ構成が大きくなる）・`buzz`。異変・効果音: `knock` `footsteps` `chime` `shutter` `stinger` `beat`（CR-RZ-08）`dishes`（RT-SND-11）`radio`（CR-SH-05）。操作音: `button` `knob` `static`。`playSynth(engine, name)` は未 unlock なら null を返し何もしない |
-| `src/utils/paperSounds.ts`   | 紙をめくる音の素材2本（`ui-paper-a` / `ui-paper-b`）の再生（#482）。`preloadPaperSounds` が、オープニング動画の取得が済んだあと（動画を取らないときは起動時）にファイルを先に取得し、`playPaper(engine, 'a' \| 'b')` が初回だけデコードして保持、マスター経由で1回鳴らす。音量 0 では無音、未 unlock・取得／デコード失敗時は何もしない（context が suspended なら resume を待ってから鳴らす）。ファイル選択は `voiceUrl`（下の「対応形式」）                                                                        |
+| `src/utils/paperSounds.ts`   | 紙をめくる音の素材2本（`ui-paper-a` / `ui-paper-b`）の再生（#482）。`preloadPaperSounds` が、オープニング動画の取得が済んだあと（動画を取らないときは起動時）にファイルを先に取得し、`playPaper(engine, 'a' \| 'b')` が初回だけデコードして保持、マスター経由で1回鳴らす。音量 0 では無音、未 unlock・取得／デコード失敗時は何もしない（context が suspended なら resume を待ってから鳴らす）。ファイル選択は `voiceUrl`（下の「対応形式」）            |
 | `src/utils/voiceSounds.ts`   | 声素材5件（`VOICE_IDS`＝登録表の `{ voice: true }`。どれも舞台の登録。順は `stage/effects.ts` に書いた順で RT-SND-06・07・12、CR-SH-04・06）の再生。`probeVoices` が metadata だけで長さを調べ、60秒以上の声だけ抽選可能にする。デコードは必要な1本だけ（`holdVoice` / `releaseVoice`）。`playVoice` が終端1秒重ねの複製を先読みで予約し、`stop()` で未来の複製も止める。ファイルの選択は下の「対応形式」                                               |
 
 - 異変音は選ばれたカメラを見ている間だけ鳴らす。カメラ切替・報告で `SoundHandle.stop()` が出力を遮断する。
@@ -35,12 +35,12 @@
 
 ## 紙をめくる音（#482）
 
-合成の `paper`（帯域ノイズ3発）は紙に聞こえなかったため削除し、素材2本に置き換えた。再生は `App.tsx` が画面の切り替わりで呼ぶ。
+合成の `paper`（帯域ノイズ3発）は紙に聞こえなかったため削除し、素材2本に置き換えた。再生は `App.tsx` が画面の切り替わりで、`StartScreen.tsx` がタイトルの付箋の切り替えで、`ShareFound.tsx` がシェアを開くときに呼ぶ。
 
-| 素材                                | 長さ  | 鳴らす画面                                              |
-| ----------------------------------- | ----- | ------------------------------------------------------- |
-| `public/audio/ui-paper-a.{ogg,m4a}` | 0.7 s | 報告前メモ（screenKey `memo-before`）、シェアを開くとき |
-| `public/audio/ui-paper-b.{ogg,m4a}` | 0.9 s | 結果（`result`）                                        |
+| 素材                                | 長さ  | 鳴らす画面                                                                        |
+| ----------------------------------- | ----- | --------------------------------------------------------------------------------- |
+| `public/audio/ui-paper-a.{ogg,m4a}` | 0.7 s | 報告前メモ（screenKey `memo-before`）、シェアを開くとき、タイトルの付箋の切り替え |
+| `public/audio/ui-paper-b.{ogg,m4a}` | 0.9 s | 結果（`result`）                                                                  |
 
 - 出所: AudioGen（`facebook/audiogen-medium`）で生成した候補から切り出した（16kHz モノ。`ffmpeg -ac 1`、ogg は libvorbis 48k、m4a は aac 48k、いずれも 5〜8KB）。
 - ライセンス: AudioGen の重みは CC-BY-NC 4.0（コードは MIT。audiocraft の README と `LICENSE_weights`）。モデルカードは主用途を研究とし、生成した音の商用利用には触れていない。生成物にこのライセンスが及ぶかは公式文書に記載がない（ に確認）。**決定: 差し替えない**。収益化や配布の形が変わるときは、この決定を見直す。
@@ -48,7 +48,8 @@
 - 音量（`ffmpeg volumedetect` 実測、ogg）: ui-paper-a は平均 -24.3 dB・ピーク -8.8 dB、ui-paper-b は平均 -26.8 dB・ピーク -10.2 dB。声素材は平均 -22.2〜-24.6 dB・ピーク -2.3〜-4.6 dB。紙は声よりピークで約4〜8 dB 小さい（正規化していない。音量調整の材料）。
 - オフライン: 紙の素材は `vite.config.ts` の precache 対象外（`runtimeCaching` は `game-images` のみ）。オフラインの PWA では HTTP キャッシュが残っている場合のみ鳴る（声と同じ）。
 - 16kHz モノのまま置いており、`decodeAudioData` が context のレートへ変換する。
-- 初回タップ: 新規ページの最初の START SHIFT では context がまだ suspended のことがあるため、`playPaper` は suspended なら `engine.unlock()`（冪等）で resume を待ってから鳴らす。resume が拒否されたら無音。resume が保留のまま後のタップで解決した場合（割り込み後など）に遅れて鳴るのを避けるため、要求から 500ms（`performance.now()`）を過ぎていたら鳴らさず捨てる（running で即再生できる通常経路には影響しない）。
+- 初回タップ: 新規ページの最初の START SHIFT では context がまだ suspended のことがあるため、`playPaper` は suspended なら `engine.unlock()`（冪等）で resume を待ってから鳴らす。resume が拒否されたら無音。resume が保留のまま後のタップで解決した場合（割り込み後など）や、ファイルの取得・デコードが遅い場合に、遅れて・まとめて鳴るのを避けるため、鳴らす直前に要求から 500ms（`performance.now()`）を過ぎていたら捨てる（取得・デコード済みで running の通常経路には影響しない）。
+- タイトルの付箋（日英とも）: タップ・クリック・左右スワイプ（ドラッグ）・Enter／Space・左右矢印キーでページが変わるたびに素材 A を1回鳴らす（`StartScreen.tsx` の `go`）。表示時・言語の切り替え・再描画では鳴らさない。このボタンは `data-own-sound` を持ち、`App.tsx` のボタン操作音（`button`）は重ねない。矢印キーが最初の操作だと `window` の unlock リスナーより先にハンドラが走るので、`go` が `unlock()` を呼んでから `playPaper` する。オープニング動画の取得中でまだ先読みしていなければ、最初の再生時にファイル（約 7KB）を取得してから鳴る（要求から 500ms を超えたら上のとおり無音）。
 - シェア: 結果画面の「異変をシェア」キーでシートを開く瞬間に素材 A を鳴らす（`ShareFound.tsx`、開く遷移ごとに1回。結果への遷移で B を聞いた直後なので A にして連続を避ける）。閉じるとき・再描画・送信・サムネイル選択などでは鳴らさない。音量・ミュートは `playPaper` が master 経由で効く。
 
 ## 台帳 sound 18件の調達分類
