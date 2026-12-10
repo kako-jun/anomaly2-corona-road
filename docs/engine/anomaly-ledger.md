@@ -61,12 +61,12 @@ stage/
 
 ### レビュー用ギャラリー（合成後の見た目の仕分け）
 
-縁のなじませの失敗（直線状の継ぎ目・丸が欠けて「C」に見える）や縮尺の違和感（例: 床のトランクが小さすぎる）は機械判定で拾えない。全画像異変を元写真に合成した結果を並べて人間が仕分ける。
+縁のなじませの失敗や縮尺の違和感は機械判定で拾えない。全画像異変を元写真に合成した結果を並べて人間が仕分ける。
 
-- 生成: `uv run scripts/review-gallery.py [--out review-gallery-out]`（約1分・約45MB。差分画像は lossless WebP。出力先は `.gitignore` 済みでコミットしない）。`<out>/index.html` をブラウザで開く（`file://` で可）。overlay を宣言していない異変（CR-* など）は件数をログに出してスキップ。宣言したのに失敗（origin 未宣言・base_photo 未宣言またはファイル無し・overlay ファイル無し・読めない・bbox が画面外）は id ごとに原因別の文言で警告し、集計も別にする。写真は台帳の `base_photo` を使う（stage 設定の camera.image と全件一致を確認済み）。`--selftest` で合成の自己確認
-- 各カード: 元写真と合成後の拡大クロップ（合成後にホバー／長押しで元写真に切替、「edge view」で差分8倍の縁強調）と、カメラ全体に合成して overlay の bbox を赤枠で囲んだ「全体表示」（周囲の扉・タイルとの大きさ比べ用）
-- 判定: OK / NG:縁 / NG:サイズ / NG:その他（キー j / 1 / 2 / 3）。localStorage に保存。絞り込みはカメラ別・NG（理由別）・未判定のみ
-- NG の扱い: 「copy NG ids + reason」で `id<TAB>理由` を1行1件コピーし、Issue #14 に貼る。縁は再合成、サイズは overlay の作り直しの対象
+- 正本は freeza の `/anomaly-review`（`tools/anomaly-review/review-gallery.py`、`--repo` で当てる）。このリポには道具を置かない。
+- 最小コマンド（freeza 側で実行）: `uv run ~/repos/private/freeza/tools/anomaly-review/review-gallery.py --repo ~/repos/private/anomaly2-corona-road`。出力先は `--out` 省略時 `review-gallery-out/`（`.gitignore` 済み）。
+- NG の id 一覧（`id<TAB>理由`）は Issue #14 に貼る。
+- 舞台パックの切替（`STAGE_DIR=<パック>`）や `--sprite` などの詳細は freeza の `.claude/skills/anomaly-review/SKILL.md` を参照。
 
 繰り返し制作時は上のワークフローの作業順と台帳の記録フィールドに従う。`camera-element-inventory.md` が写真要素と座標の唯一の正本。最終マスクは固定IDを参照しつつ、原寸で対象輪郭に合わせて確定する。
 
