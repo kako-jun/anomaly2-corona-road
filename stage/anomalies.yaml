@@ -6479,7 +6479,7 @@ anomalies:
     camera_id: 'CAM06'
     element_id: 'CAM06-E18'
     base_photo: 'stage/public/images/cam6.webp'
-    category: 'person'
+    category: ['person', 'object', 'environment']
     anomaly_type: 'add_person'
     phase: 'mid'
     subtlety: 'medium'
@@ -6494,7 +6494,7 @@ anomalies:
     overlay_origin: '(210,850)'
     dimensions: '130x50'
     review_status: 'composited'
-    note: '足先だけ（足首から上は画面外）。CAM06-E18。alpha bbox 130x50。最近傍は AR-06-styrofoam-box まで 38.0px、次点 AR-06-wet-footprints 56.0px（最終 overlay の alpha bbox 基準の実測）。大面積 AR-06-floor-tile-rotated の bbox 内（大面積に小物は重なってよい）で、同じ前景の床なので排他（同プレイで共存させない）。生成はテイク1を採用（足先は仕様どおり黒い革靴と暗い灰色の裾のみ、構図ズレ・文字混入なし。テイク2・3は未生成）。box は合成時 (215,852,335,900)（靴が仕様 box (200,845,310,900) より右に広いため）。ゲーム画面とライブ blink での確認は未了。'
+    note: '足先だけ（足首から上は画面外）。CAM06-E18。alpha bbox 130x50。最近傍は AR-06-styrofoam-box まで 38.0px、次点 AR-06-wet-footprints 56.0px（最終 overlay の alpha bbox 基準の実測）。大面積 AR-06-floor-tile-rotated の bbox 内（大面積に小物は重なってよい）で、同じ前景の床なので排他（同プレイで共存させない）。生成はテイク1を採用（足先は仕様どおり黒い革靴と暗い灰色の裾のみ、構図ズレ・文字混入なし。テイク2・3は未生成）。box は合成時 (215,852,335,900)（靴が仕様 box (200,845,310,900) より右に広いため）。ゲーム画面とライブ blink での確認は未了。カテゴリ: 靴と裾だけで持ち主の顔や体は写らず、床の端に「現れた物」とも読めるので、台帳の規則で object と environment も正解になるため足した。主カテゴリは person のまま（人が立っていると読む人が主のため。#347 のかすり。#13）。'
   - id: 'AR-06-plant-doll-creature'
     candidate_id: 'CR-06-12'
     camera_id: 'CAM06'
