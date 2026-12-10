@@ -1015,9 +1015,7 @@ describe('the real ledger keeps category well-formed (#347)', () => {
   it('feet cut off at the screen edge are Person primary, plus Object and Environment (#13)', () => {
     const r = records.find(x => x.id === 'AR-06-feet-at-edge')
     expect(r).toBeDefined()
-    expect(r?.categories?.[0]).toBe('Person')
-    expect(r?.categories).toContain('Object')
-    expect(r?.categories).toContain('Environment')
+    expect(r?.categories).toEqual(['Person', 'Object', 'Environment'])
   })
   it('no animal is a Person, whatever surface it is on (#347)', () => {
     for (const id of [
