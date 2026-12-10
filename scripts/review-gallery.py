@@ -11,7 +11,8 @@ Usage and the surrounding workflow: docs/engine/anomaly-ledger.md ("ワークフ
     uv run scripts/review-gallery.py [--out review-gallery-out]   # then open <out>/index.html
     uv run scripts/review-gallery.py --selftest
 
-Entries without a readable overlay image (feed_glitch etc.) are skipped and counted in the log.
+Entries without an overlay (feed_glitch etc.) are skipped and counted; entries that declare an overlay but fail (missing or
+unreadable file, bbox outside the frame) are skipped with a per-id warning and counted separately.
 """
 import argparse
 import html
@@ -83,6 +84,25 @@ def scaled(img, scale):
     return img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
 
 
+def json_for_script(obj):
+    """JSON safe to embed inside <script>: no raw "<" (so "</script>" and "<!--" cannot occur) and no U+2028/U+2029."""
+    return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def classify_skip(e, base_ok=None):
+    """Why an entry has no card before any image is read: "undeclared" (no overlay declared) or "declared-failed" (declared but
+    origin / base_photo / files unusable). Returns None when the entry looks buildable."""
+    if not e.get("overlay"):
+        return "undeclared"
+    m = _ORIGIN_RE.fullmatch(str(e.get("overlay_origin") or "").strip())
+    ovp = os.path.join(ROOT, pack_path(e["overlay"]))
+    bp = e.get("base_photo")
+    bpp = os.path.join(ROOT, pack_path(bp)) if bp else None
+    if not (m and bpp and os.path.isfile(ovp) and os.path.isfile(bpp)):
+        return "declared-failed"
+    return None
+
+
 def load_entries():
     with open(os.path.join(ROOT, STAGE_DIR, "anomalies.yaml"), encoding="utf-8") as f:
         return yaml.safe_load(f)["anomalies"]
@@ -92,28 +112,38 @@ def build(out_dir):
     t0 = time.time()
     os.makedirs(os.path.join(out_dir, "img"), exist_ok=True)
     entries = load_entries()
-    bases, cards, skipped = {}, [], []
+    bases, cards = {}, []
+    undeclared, failed = [], []  # failed: (id, reason) for entries that declare an overlay but cannot be built
+
+    def fail(eid, why):
+        failed.append((eid, why))
+        print(f"WARNING: {eid}: overlay declared but skipped ({why})")
+
     for e in entries:
         eid, ov, org, bp = e.get("id"), e.get("overlay"), e.get("overlay_origin"), e.get("base_photo")
-        m = _ORIGIN_RE.fullmatch(str(org or "").strip())
-        ovp = os.path.join(ROOT, pack_path(ov)) if ov else None
-        bpp = os.path.join(ROOT, pack_path(bp)) if bp else None
-        if not (ovp and m and bpp and os.path.isfile(ovp) and os.path.isfile(bpp)):
-            skipped.append(eid)
+        why = classify_skip(e)
+        if why == "undeclared":
+            undeclared.append(eid)
             continue
+        if why:
+            fail(eid, "origin / base_photo missing or overlay/base file not found")
+            continue
+        m = _ORIGIN_RE.fullmatch(str(org).strip())
+        ovp = os.path.join(ROOT, pack_path(ov))
+        bpp = os.path.join(ROOT, pack_path(bp))
         try:
             overlay = Image.open(ovp)
             overlay.load()
             if bpp not in bases:
                 bases[bpp] = Image.open(bpp).convert("RGB")
-        except Exception:
-            skipped.append(eid)
+        except Exception as ex:
+            fail(eid, f"image unreadable: {ex}")
             continue
         base = bases[bpp]
         origin = (int(m.group(1)), int(m.group(2)))
         bbox = alpha_bbox(overlay, origin, base.size)
         if bbox is None:
-            skipped.append(eid)
+            fail(eid, "bbox outside the frame")
             continue
         comp = composite(base, overlay, origin)
         cb = crop_box(bbox, base.size)
@@ -122,7 +152,8 @@ def build(out_dir):
         files = {}
         for key, img in (("o", base), ("c", comp), ("d", diff_image(base, comp))):
             name = f"img/{n:03d}_{key}.webp"
-            scaled(img.crop(cb), scale).save(os.path.join(out_dir, name), "WEBP", quality=88)
+            lossless = key == "d"  # tiny differences must not be polluted by compression noise
+            scaled(img.crop(cb), scale).save(os.path.join(out_dir, name), "WEBP", **({"lossless": True} if lossless else {"quality": 88}))
             files[key] = name
         name = f"img/{n:03d}_f.webp"
         full_view(comp, bbox).save(os.path.join(out_dir, name), "WEBP", quality=85)
@@ -133,12 +164,16 @@ def build(out_dir):
                       "cat": ", ".join(cat) if isinstance(cat, list) else str(cat or ""),
                       "size": f"{bbox[2]-bbox[0]}x{bbox[3]-bbox[1]}", "f": files})
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(HTML.replace("__DATA__", json.dumps(cards, ensure_ascii=False)).replace("__VER__", GALLERY_VERSION)
-                .replace("__STAGE__", html.escape(STAGE_DIR)))
+        f.write(HTML.replace("__DATA__", json_for_script(cards)).replace("__VER__", GALLERY_VERSION)
+                .replace("__STAGE__", html.escape(STAGE_DIR))
+                .replace("__STAGEJS__", json_for_script(STAGE_DIR)))
     total = sum(os.path.getsize(os.path.join(dp, fn)) for dp, _, fns in os.walk(out_dir) for fn in fns)
-    print(f"cards: {len(cards)} / entries: {len(entries)}; skipped (no overlay): {len(skipped)}")
-    if skipped:
-        print("  skipped ids: " + ", ".join(skipped[:8]) + (" ..." if len(skipped) > 8 else ""))
+    print(f"cards: {len(cards)} / entries: {len(entries)}; skipped: {len(undeclared)} no overlay declared, "
+          f"{len(failed)} declared but failed")
+    if undeclared:
+        print("  no overlay declared: " + ", ".join(undeclared[:8]) + (" ..." if len(undeclared) > 8 else ""))
+    for eid, why in failed:
+        print(f"  declared but failed: {eid} ({why})")
     print(f"images: {len(cards) * 4}; size: {total / 1e6:.1f} MB; time: {time.time() - t0:.1f}s")
     print(f"open: {os.path.abspath(os.path.join(out_dir, 'index.html'))}")
 
@@ -161,6 +196,10 @@ def selftest():
     assert diff_image(base, comp).getpixel((25, 35))[0] == 255
     fv = full_view(comp, (20, 30, 28, 38), width=50)
     assert fv.size == (50, 40) and fv.getpixel((9, 14)) == (255, 40, 40) and fv.getpixel((40, 30)) == (10, 20, 30)
+    js = json_for_script([{"id": "</script><!--\u2028x"}])
+    assert "<" not in js and "\u2028" not in js and json.loads(js)[0]["id"] == "</script><!--\u2028x", js
+    assert classify_skip({"id": "x"}) == "undeclared" and classify_skip({"id": "x", "overlay": "stage/nope.webp"}) == "declared-failed"
+    assert classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"}) == "declared-failed"
     print("selftest ok")
 
 
@@ -192,20 +231,21 @@ header button,header select,.card button{background:#333;color:#eee;border:1px s
 .btns button{flex:1}
 .btns .ok.on{background:#2d6b2d}.btns .ng.on{background:#8a2020}.btns button{flex:1 1 auto}
 .card:focus{outline:2px solid #6af}
+#help{color:#888;font-size:12px}#help summary{cursor:pointer}
 </style></head><body>
 <header>
 <span id="counts"></span>
 <select id="cam"><option value="">camera: all</option></select>
 <select id="flt"><option value="">all</option><option value="ng">NG (any)</option><option value="ng:edge">NG: edge</option><option value="ng:size">NG: size</option><option value="ng:other">NG: other</option><option value="und">undecided only</option></select>
 <button id="copy">copy NG ids + reason</button><span id="msg"></span>
-<span style="color:#888;font-size:12px">card focus: j=OK 1=NG:edge 2=NG:size 3=NG:other u=clear e=edge (hover/long-press the right image = original)</span>
+<details id="help"><summary>keys</summary><span style="color:#888;font-size:12px">card focus: j=OK 1=NG:edge 2=NG:size 3=NG:other u=clear e=edge (hover/long-press the right image = original)</span></details>
 </header>
 <div id="grid"></div>
 <script>
-const DATA=__DATA__, KEY="anomaly-review-gallery-__VER__";
+const DATA=__DATA__, KEY="anomaly-review-gallery-__VER__-"+__STAGEJS__;
 let J={};try{J=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const grid=document.getElementById("grid");
-function save(){localStorage.setItem(KEY,JSON.stringify(J))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(J))}catch(e){}}
 function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fig(cap,f,withAlt){const g=mk("figure");const s=mk("div","stack");
   if(withAlt){const a=mk("img","comp");a.src=f.c;a.loading="lazy";a.alt=cap;s.append(a);
@@ -213,7 +253,7 @@ function fig(cap,f,withAlt){const g=mk("figure");const s=mk("div","stack");
     const d=mk("img","alt diff");d.src=f.d;d.loading="lazy";d.alt="diff x8";s.append(d);
     let t=null;s.addEventListener("touchstart",()=>{t=setTimeout(()=>s.classList.add("hold"),350)},{passive:true});
     const end=()=>{clearTimeout(t);s.classList.remove("hold")};
-    s.addEventListener("touchend",end);s.addEventListener("touchcancel",end);
+    s.addEventListener("touchend",end);s.addEventListener("touchcancel",end);s.addEventListener("touchmove",end,{passive:true});
     s.addEventListener("contextmenu",e=>e.preventDefault());
   }else{const a=mk("img");a.src=f.o;a.loading="lazy";a.alt=cap;s.append(a)}
   g.append(s,mk("figcaption","",cap));return g}
@@ -234,10 +274,13 @@ DATA.forEach(d=>{
   bt.append(ed);
   ed.onclick=()=>{c.dataset.edge=c.dataset.edge==="1"?"":"1"};
   c.append(m,body,bt);
-  c.addEventListener("keydown",e=>{const k={j:"ok",1:"ng:edge",2:"ng:size",3:"ng:other",u:""}[e.key];
+  c.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k={j:"ok",1:"ng:edge",2:"ng:size",3:"ng:other",u:""}[e.key];
     if(k!==undefined)set(d.id,k);else if(e.key==="e")ed.click()});
   cards[d.id]=c;grid.append(c)});
-function set(id,v){if(v)J[id]=v;else delete J[id];save();render()}
+function set(id,v){if(v)J[id]=v;else delete J[id];save();
+  const c=cards[id],vis=DATA.map(d=>cards[d.id]).filter(x=>!x.hidden),i=vis.indexOf(c);
+  render();
+  if(c.hidden){const nx=vis.slice(i+1).concat(vis.slice(0,i)).find(x=>!x.hidden);if(nx){nx.focus();nx.scrollIntoView({block:"nearest"})}}}
 const camSel=document.getElementById("cam"),flt=document.getElementById("flt");
 [...new Set(DATA.map(d=>d.cam))].sort((a,b)=>a-b).forEach(n=>{const o=mk("option","","CAM"+n);o.value=n;camSel.append(o)});
 function render(){let ok=0,ng=0;
