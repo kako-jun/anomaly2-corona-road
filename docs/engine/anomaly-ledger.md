@@ -64,6 +64,7 @@ stage/
 縁のなじませの失敗（直線状の継ぎ目・丸が欠けて「C」に見える）や縮尺の違和感（例: 床のトランクが小さすぎる）は機械判定で拾えない。全画像異変を元写真に合成した結果を並べて人間が仕分ける。
 
 - 生成: `uv run scripts/review-gallery.py [--out review-gallery-out]`（約1分・約45MB。差分画像は lossless WebP。出力先は `.gitignore` 済みでコミットしない）。`<out>/index.html` をブラウザで開く（`file://` で可）。overlay を宣言していない異変（CR-* など）は件数をログに出してスキップ。宣言したのに失敗（origin 未宣言・base_photo 未宣言またはファイル無し・overlay ファイル無し・読めない・bbox が画面外）は id ごとに原因別の文言で警告し、集計も別にする。写真は台帳の `base_photo` を使う（stage 設定の camera.image と全件一致を確認済み）。`--selftest` で合成の自己確認
+- スマホ・アーティクル用の `--sprite`: `uv run scripts/review-gallery.py --sprite --out <dir> [--quality 80]`。1異変＝1枚の WebP（元の切り出し・合成後・差分・全体図を横に並べる。差分も非可逆なので微小差の最終判断は通常モードで）で、出力は `index.html` ＋ 316枚＝317ファイル・約33MB（アーティクルの1回256ファイル上限は publish を複数回に分ける）。パネル位置は HTML 内の JSON（`p`=[x,y,w,h]、`sz`=シート寸法）に持ち、CSS の background-position で切り出す。UI は1枚ずつめくる縦長表示（タップで元写真⇄合成後、OK／NG:縁／NG:サイズ／NG:その他で自動的に次へ、NG のひとこと欄、localStorage 保存、一覧ビュー）で、最後に NG だけの「番号 id⇥理由⇥ひとこと」を報告用テキストとしてコピーできる。通常モードの挙動は変えていない
 - 各カード: 元写真と合成後の拡大クロップ（合成後にホバー／長押しで元写真に切替、「edge view」で差分8倍の縁強調）と、カメラ全体に合成して overlay の bbox を赤枠で囲んだ「全体表示」（周囲の扉・タイルとの大きさ比べ用）
 - 判定: OK / NG:縁 / NG:サイズ / NG:その他（キー j / 1 / 2 / 3）。localStorage に保存。絞り込みはカメラ別・NG（理由別）・未判定のみ
 - NG の扱い: 「copy NG ids + reason」で `id<TAB>理由` を1行1件コピーし、Issue #14 に貼る。縁は再合成、サイズは overlay の作り直しの対象

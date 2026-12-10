@@ -9,6 +9,7 @@ Machine checks cannot judge seams or clipped shapes, so a human flips through th
 Usage and the surrounding workflow: docs/engine/anomaly-ledger.md ("ワークフロー" > レビュー用ギャラリー).
 
     uv run scripts/review-gallery.py [--out review-gallery-out]   # then open <out>/index.html
+    uv run scripts/review-gallery.py --sprite [--out DIR] [--quality 80]   # 1 anomaly = 1 WebP sprite (for artifact publishing)
     uv run scripts/review-gallery.py --selftest
 
 Entries without an overlay (feed_glitch etc.) are skipped and counted; entries that declare an overlay but fail (missing or
@@ -84,6 +85,22 @@ def scaled(img, scale):
     return img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
 
 
+SPRITE_GAP = 4  # dark gap between panels so lossy compression and fractional CSS sampling do not bleed neighbours
+
+
+def pack_sprite(panels, gap=SPRITE_GAP):
+    """Lay panels (dict key -> RGB Image) side by side, top-aligned. Returns (sheet, {key: [x, y, w, h]})."""
+    W = sum(p.width for p in panels.values()) + gap * (len(panels) - 1)
+    H = max(p.height for p in panels.values())
+    sheet = Image.new("RGB", (W, H), (22, 22, 22))
+    layout, x = {}, 0
+    for k, img in panels.items():
+        sheet.paste(img.convert("RGB"), (x, 0))
+        layout[k] = [x, 0, img.width, img.height]
+        x += img.width + gap
+    return sheet, layout
+
+
 def json_for_script(obj):
     """JSON safe to embed inside <script>: no raw "<" (so "</script>" and "<!--" cannot occur) and no U+2028/U+2029."""
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -112,7 +129,7 @@ def load_entries():
         return yaml.safe_load(f)["anomalies"]
 
 
-def build(out_dir):
+def build(out_dir, sprite=False, quality=80):
     t0 = time.time()
     os.makedirs(os.path.join(out_dir, "img"), exist_ok=True)
     entries = load_entries()
@@ -154,21 +171,32 @@ def build(out_dir):
         scale = min(MAX_UPSCALE, TARGET_LONG / max(cb[2] - cb[0], cb[3] - cb[1]))
         n = len(cards) + 1
         files = {}
-        for key, img in (("o", base), ("c", comp), ("d", diff_image(base, comp))):
-            name = f"img/{n:03d}_{key}.webp"
-            lossless = key == "d"  # tiny differences must not be polluted by compression noise
-            scaled(img.crop(cb), scale).save(os.path.join(out_dir, name), "WEBP", **({"lossless": True} if lossless else {"quality": 88}))
-            files[key] = name
-        name = f"img/{n:03d}_f.webp"
-        full_view(comp, bbox).save(os.path.join(out_dir, name), "WEBP", quality=85)
-        files["f"] = name
+        panels = {"o": scaled(base.crop(cb), scale), "c": scaled(comp.crop(cb), scale),
+                  "d": scaled(diff_image(base, comp).crop(cb), scale), "f": full_view(comp, bbox)}
+        if sprite:
+            sheet, layout = pack_sprite(panels)
+            name = f"img/{n:03d}.webp"
+            path = os.path.join(out_dir, name)
+            sheet.save(path, "WEBP", quality=quality, method=4)
+            with Image.open(path) as chk:
+                assert chk.size == sheet.size, (path, chk.size, sheet.size)
+            files = {"s": name, "sz": list(sheet.size), "p": layout}
+        else:
+            for key in ("o", "c", "d"):
+                name = f"img/{n:03d}_{key}.webp"
+                lossless = key == "d"  # tiny differences must not be polluted by compression noise
+                panels[key].save(os.path.join(out_dir, name), "WEBP", **({"lossless": True} if lossless else {"quality": 88}))
+                files[key] = name
+            name = f"img/{n:03d}_f.webp"
+            panels["f"].save(os.path.join(out_dir, name), "WEBP", quality=85)
+            files["f"] = name
         cat = e.get("category")
         cam = re.search(r"\d+", str(e.get("camera_id", "")))
         cards.append({"n": n, "id": eid, "cam": int(cam.group()) if cam else 0,
                       "cat": ", ".join(cat) if isinstance(cat, list) else str(cat or ""),
-                      "size": f"{bbox[2]-bbox[0]}x{bbox[3]-bbox[1]}", "f": files})
+                      "size": f"{bbox[2]-bbox[0]}x{bbox[3]-bbox[1]}", **({"s": files["s"], "sz": files["sz"], "p": files["p"]} if sprite else {"f": files})})
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(HTML.replace("__DATA__", json_for_script(cards)).replace("__VER__", GALLERY_VERSION)
+        f.write((SPRITE_HTML if sprite else HTML).replace("__DATA__", json_for_script(cards)).replace("__VER__", GALLERY_VERSION)
                 .replace("__STAGE__", html.escape(STAGE_DIR))
                 .replace("__STAGEJS__", json_for_script(STAGE_DIR)))
     total = sum(os.path.getsize(os.path.join(dp, fn)) for dp, _, fns in os.walk(out_dir) for fn in fns)
@@ -178,7 +206,7 @@ def build(out_dir):
         print("  no overlay declared: " + ", ".join(undeclared[:8]) + (" ..." if len(undeclared) > 8 else ""))
     for eid, why in failed:
         print(f"  declared but failed: {eid} ({why})")
-    print(f"images: {len(cards) * 4}; size: {total / 1e6:.1f} MB; time: {time.time() - t0:.1f}s")
+    print(f"images: {len(cards) * (1 if sprite else 4)}; files: {sum(len(fns) for _, _, fns in os.walk(out_dir))}; size: {total / 1e6:.1f} MB; time: {time.time() - t0:.1f}s")
     print(f"open: {os.path.abspath(os.path.join(out_dir, 'index.html'))}")
 
 
@@ -207,6 +235,26 @@ def selftest():
     assert "base_photo not declared" in classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)"})
     assert "overlay file not found" in classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"})
     assert "base_photo file not found" in classify_skip({"id": "x", "overlay": os.path.relpath(__file__, ROOT), "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"})
+    import tempfile
+    pans = {"o": Image.new("RGB", (30, 20), (200, 0, 0)), "c": Image.new("RGB", (30, 20), (0, 200, 0)),
+            "d": Image.new("RGB", (30, 20), (0, 0, 200)), "f": Image.new("RGB", (48, 36), (250, 250, 0))}
+    pans["c"].putpixel((3, 4), (1, 2, 3))
+    sheet, lay = pack_sprite(pans)
+    assert sheet.size == (30 * 3 + 48 + SPRITE_GAP * 3, 36), sheet.size
+    with tempfile.TemporaryDirectory() as td:
+        fp = os.path.join(td, "s.webp")
+        sheet.save(fp, "WEBP", lossless=True)
+        back = Image.open(fp).convert("RGB")
+        assert back.size == sheet.size
+        for k, (x, y, w, h) in lay.items():
+            assert (w, h) == pans[k].size and x + w <= sheet.width and y + h <= sheet.height, (k, lay[k])
+            assert back.crop((x, y, x + w, y + h)).tobytes() == pans[k].tobytes(), k
+        assert lay["c"][0] == 30 + SPRITE_GAP and back.getpixel((lay["c"][0] + 3, 4)) == (1, 2, 3)
+        assert back.getpixel((30, 5)) == (22, 22, 22)  # gap
+    for ph in ("__DATA__", "__VER__", "__STAGE__", "__STAGEJS__"):
+        assert ph in SPRITE_HTML, ph
+    m = re.search(r'<meta name="claude:search" content="([^"]*)"', SPRITE_HTML)
+    assert m and len(m.group(1)) < 600
     print("selftest ok")
 
 
@@ -306,16 +354,160 @@ render();
 </script></body></html>
 """
 
+SPRITE_HTML = r"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>異変レビューギャラリー (__STAGE__)</title>
+<meta name="claude:search" content="ゲームの「異変」画像を元写真に合成した見た目を、スマホで1枚ずつめくって OK / NG（縁・サイズ・その他）に仕分けする確認用ページ。タップで元写真と合成後を切り替え、NG にはひとことを添えられる。最後に NG だけの報告用テキストをコピーして会話に貼れる。別名: 異変レビュー、仕分けギャラリー、anomaly review gallery。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141414;color:#e4e4e4;font:15px/1.4 system-ui,sans-serif;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:#eee}
+button{background:#333;border:1px solid #555;border-radius:8px;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#1f1f1f;padding:6px 10px;border-bottom:1px solid #444}
+.top{display:flex;align-items:center;gap:8px}
+.big{font-size:22px;font-weight:700}
+.top .sp{flex:1}
+#viewbtn{min-height:36px;padding:0 12px}
+#idl{font-size:18px;font-weight:700;color:#fff;word-break:break-all}
+#meta,#prog{font-size:13px;color:#aaa}
+#prog b{margin-right:10px;color:#ddd}
+#hint{background:#264a73;color:#fff;padding:8px 10px;margin:8px 10px 0;border-radius:8px;display:flex;gap:8px;align-items:center}
+#hint span{flex:1}
+#hint button{min-height:34px;padding:0 10px}
+#hint[hidden],#cardview[hidden],#gridview[hidden],#toast[hidden],.gcell[hidden],.cardonly[hidden]{display:none}
+.cut{background-repeat:no-repeat;background-color:#000;aspect-ratio:var(--ar);width:min(100%,calc(44vh * var(--ar)));margin:0 auto;display:block}
+#cardview{padding:8px 10px}
+#viewer{position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;border:3px solid #333;border-radius:4px}
+#viewer[data-m=o]{border-color:#c90}#viewer[data-m=d]{border-color:#69f}
+#badge{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.7);padding:2px 8px;border-radius:6px;font-size:14px;font-weight:700;pointer-events:none}
+.sub{display:flex;gap:8px;margin:6px 0;align-items:center;font-size:13px;color:#999}
+.sub button{min-height:36px;padding:0 12px}
+#fullp{border:1px solid #444}
+.sub .sp2{flex:1}
+.cap{font-size:12px;color:#888;margin:2px 0 8px}
+#note{width:100%;min-height:44px;padding:8px 10px;background:#222;border:1px solid #555;border-radius:8px;margin:6px 0}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.judge button{min-height:52px;font-size:17px;font-weight:700}
+.judge .ok{background:#245c24;border-color:#3a8f3a}.judge .ng{background:#5c2424;border-color:#a33}
+.judge button.on{outline:3px solid #fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:8px 10px;background:#1f1f1f;border-top:1px solid #444}
+nav button{flex:1;min-height:56px;font-size:18px;font-weight:700}
+#gridview{padding:8px 10px}
+#gtools{margin-bottom:8px}#gtools select{min-height:40px;background:#333;border:1px solid #555;border-radius:8px;padding:0 8px;margin-right:6px}
+#ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gcell{border:3px solid #333;border-radius:6px;background:#1c1c1c;padding:3px;cursor:pointer;color:#ddd;text-align:left}
+.gcell[data-j=ok]{border-color:#3a8f3a}.gcell[data-j^=ng]{border-color:#c33}
+.gcell .cut{width:100%}.gcell small{display:block;font-size:11px;word-break:break-all}
+#report{padding:12px 10px;border-top:2px solid #444;margin-top:12px}
+#report h2{font-size:17px;margin:0 0 6px}
+#rta{width:100%;height:160px;background:#101010;border:1px solid #555;border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,monospace;white-space:pre}
+#copy{min-height:48px;padding:0 18px;font-weight:700;background:#245c24;margin:6px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:rgba(0,0,0,.85);padding:8px 14px;border-radius:8px;z-index:9}
+</style></head><body>
+<header>
+<div class="top"><span class="big" id="pos"></span><span class="sp"></span><button id="viewbtn">一覧</button></div>
+<div id="idl" class="cardonly"></div><div id="meta" class="cardonly"></div>
+<div id="prog"></div>
+</header>
+<div id="hint" hidden><span>タップで元写真と切替／NGなら理由を選ぶ（ひとことは判定の前に入力）</span><button id="hintx">閉じる</button></div>
+<div id="cardview">
+<div id="viewer" data-m="c"><div class="cut" id="vcut"></div><span id="badge">合成後</span></div>
+<input id="note" type="text" placeholder="NGのひとこと（任意）例: 丸がCに見える" autocomplete="off">
+<div class="judge">
+<button class="ok" data-v="ok">OK</button><button class="ng" data-v="ng:edge">NG:縁</button>
+<button class="ng" data-v="ng:size">NG:サイズ</button><button class="ng" data-v="ng:other">NG:その他</button>
+</div>
+<div class="sub"><button id="diffbtn">差分 x8</button><button id="clear">未判定に戻す</button><span>タップ: 元写真 ⇄ 合成後</span></div>
+<div class="cut" id="fullp"></div><div class="cap">全体図（赤枠 = 異変の位置・縮尺確認）</div>
+</div>
+<div id="gridview" hidden>
+<div id="gtools"><select id="cam"><option value="">camera: 全部</option></select><select id="flt"><option value="">全部</option><option value="ng">NG</option><option value="und">未判定</option><option value="ok">OK</option></select></div>
+<div id="ggrid"></div>
+</div>
+<section id="report"><h2>報告用テキスト（NGだけ・<span id="rn">0</span>件）</h2>
+<textarea id="rta" readonly></textarea>
+<div><button id="copy">コピー</button> <span id="cmsg"></span></div>
+<div class="cap">書式: 番号 id [タブ] 理由 [タブ] ひとこと（1行1件）。これを会話に貼ってください。</div></section>
+<div id="toast" hidden></div>
+<nav><button id="prev">◀ 前へ</button><button id="next">次へ ▶</button></nav>
+<script>
+const DATA=__DATA__, KEY="anomaly-review-sprite-__VER__-"+__STAGEJS__;
+const R={"ng:edge":"縁","ng:size":"サイズ","ng:other":"その他"};
+let S={j:{},n:{},pos:0,seen:0};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");if(x&&typeof x==="object")S=Object.assign(S,x)}catch(e){}
+const $=id=>document.getElementById(id);
+let idx=Math.min(Math.max(+S.pos||0,0),DATA.length-1),mode="c",view="card";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function cut(el,d,k){const [x,y,w,h]=d.p[k],[W,H]=d.sz;
+  el.style.setProperty("--ar",w/h);
+  el.style.backgroundImage="url("+d.s+")";
+  el.style.backgroundSize=(W/w*100)+"% auto";
+  el.style.backgroundPosition=(W>w?x/(W-w)*100:0)+"% "+(H>h?y/(H-h)*100:0)+"%"}
+function setMode(m){mode=m;$("viewer").dataset.m=m;cut($("vcut"),DATA[idx],m);$("badge").textContent={c:"合成後",o:"元写真",d:"差分 x8"}[m]}
+function counts(){let ok=0,ng=0;DATA.forEach(d=>{const j=S.j[d.id]||"";if(j==="ok")ok++;else if(j)ng++});
+  $("prog").innerHTML="<b>OK "+ok+"</b><b>NG "+ng+"</b><b>未判定 "+(DATA.length-ok-ng)+"</b>";return ng}
+function report(){const t=DATA.filter(d=>(S.j[d.id]||"").startsWith("ng")).map(d=>d.n+" "+d.id+"\t"+(R[S.j[d.id]]||"その他")+"\t"+String(S.n[d.id]||"").replace(/[\t\r\n]+/g," ").trim());
+  $("rta").value=t.join("\n");$("rn").textContent=t.length;return t.length}
+function paint(){const d=DATA[idx],j=S.j[d.id]||"";
+  $("pos").textContent="#"+d.n+" / "+DATA.length;
+  $("idl").textContent=d.id;$("meta").textContent="CAM"+d.cam+" / "+d.cat+" / "+d.size+"px"+(j?"  ["+(j==="ok"?"OK":"NG:"+(R[j]||"その他"))+"]":"");
+  document.querySelectorAll(".judge button").forEach(b=>b.classList.toggle("on",b.dataset.v===j));
+  $("note").value=S.n[d.id]||"";
+  setMode("c");cut($("fullp"),d,"f");
+  [DATA[idx+1],DATA[idx-1]].forEach(x=>{if(x){const i=new Image();i.src=x.s}});
+  counts();report()}
+function show(i){idx=Math.min(Math.max(i,0),DATA.length-1);S.pos=idx;save();paint();window.scrollTo(0,0)}
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1400)}
+function judge(v){const d=DATA[idx];if(v)S.j[d.id]=v;else delete S.j[d.id];save();
+  toast("#"+d.n+" "+(v?(v==="ok"?"OK":"NG:"+R[v]):"未判定に戻した"));
+  if(v&&idx<DATA.length-1)show(idx+1);else{paint();if(v)$("report").scrollIntoView()}}
+document.querySelectorAll(".judge button").forEach(b=>b.onclick=()=>judge(b.dataset.v));
+$("clear").onclick=()=>judge("");
+$("note").oninput=e=>{const d=DATA[idx],v=e.target.value;if(v)S.n[d.id]=v;else delete S.n[d.id];save();report()};
+$("viewer").onclick=()=>setMode(mode==="c"?"o":"c");
+$("diffbtn").onclick=()=>setMode(mode==="d"?"c":"d");
+$("prev").onclick=()=>show(idx-1);$("next").onclick=()=>show(idx+1);
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||view!=="card")return;
+  if(e.key==="ArrowLeft")show(idx-1);else if(e.key==="ArrowRight")show(idx+1);
+  else if(e.key==="j")judge("ok");else if(e.key==="1")judge("ng:edge");else if(e.key==="2")judge("ng:size");else if(e.key==="3")judge("ng:other");
+  else if(e.key===" "){e.preventDefault();$("viewer").click()}});
+// grid view (sheets are loaded lazily when a cell scrolls into view)
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const c=en.target.firstChild;cut(c,DATA[+en.target.dataset.i],"c");io.unobserve(en.target)}}),{rootMargin:"300px"}):null;
+const cells=DATA.map((d,i)=>{const b=document.createElement("button");b.className="gcell";b.dataset.i=i;
+  const c=document.createElement("div");c.className="cut";c.style.setProperty("--ar",d.p.c[2]/d.p.c[3]);
+  const s=document.createElement("small");s.textContent="#"+d.n+" "+d.id;b.append(c,s);
+  b.onclick=()=>{setView("card");show(i)};$("ggrid").append(b);io?io.observe(b):cut(c,d,"c");return b});
+[...new Set(DATA.map(d=>d.cam))].sort((a,b)=>a-b).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent="CAM"+n;$("cam").append(o)});
+function gridRender(){const f=$("flt").value,cm=$("cam").value;
+  DATA.forEach((d,i)=>{const j=S.j[d.id]||"",c=cells[i];c.dataset.j=j;
+    c.hidden=!((!cm||cm==d.cam)&&(!f||(f==="ng"&&j.startsWith("ng"))||(f==="ok"&&j==="ok")||(f==="und"&&!j)))})}
+$("cam").onchange=$("flt").onchange=gridRender;
+function setView(v){view=v;$("cardview").hidden=v!=="card";$("gridview").hidden=v!=="grid";
+  document.querySelectorAll(".cardonly").forEach(e=>e.hidden=v!=="card");$("viewbtn").textContent=v==="card"?"一覧":"1枚ずつ";
+  $("prev").hidden=$("next").hidden=v!=="card";if(v==="grid")gridRender();window.scrollTo(0,0)}
+$("viewbtn").onclick=()=>setView(view==="card"?"grid":"card");
+$("copy").onclick=()=>{const t=$("rta").value,n=report(),m=$("cmsg"),ta=$("rta");
+  const fb=()=>{ta.focus();ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    m.textContent=ok?"コピーしました（"+n+"件）":"自動コピーできませんでした。選択済みなので長押しでコピーしてください"};
+  try{navigator.clipboard.writeText(t).then(()=>{m.textContent="コピーしました（"+n+"件）"},fb)}catch(e){fb()}};
+if(!S.seen){$("hint").hidden=false}
+$("hintx").onclick=()=>{$("hint").hidden=true;S.seen=1;save()};
+paint();
+</script></body></html>
+"""
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="review-gallery-out", help="output directory (default: review-gallery-out/, gitignored)")
+    ap.add_argument("--sprite", action="store_true", help="1 anomaly = 1 WebP sprite (original/composited/diff/whole side by side) + phone-first one-at-a-time UI")
+    ap.add_argument("--quality", type=int, default=80, help="WebP quality of the sprites (--sprite only)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         selftest()
     else:
-        build(a.out)
+        build(a.out, sprite=a.sprite, quality=a.quality)
 
 
 if __name__ == "__main__":
