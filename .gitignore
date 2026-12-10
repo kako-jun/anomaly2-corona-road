@@ -34,5 +34,5 @@ __pycache__/
 *.tsbuildinfo
 tsconfig.stage-check.json
 
-# Review gallery output (scripts/review-gallery.py, #14)
+# Review gallery output (default --out of freeza /anomaly-review, #14)
 review-gallery-out/
