@@ -33,3 +33,6 @@ __pycache__/
 # TypeScript build info
 *.tsbuildinfo
 tsconfig.stage-check.json
+
+# Review gallery output (scripts/review-gallery.py, #14)
+review-gallery-out/
