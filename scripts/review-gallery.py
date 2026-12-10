@@ -89,17 +89,21 @@ def json_for_script(obj):
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def classify_skip(e, base_ok=None):
-    """Why an entry has no card before any image is read: "undeclared" (no overlay declared) or "declared-failed" (declared but
-    origin / base_photo / files unusable). Returns None when the entry looks buildable."""
+def classify_skip(e):
+    """Why an entry has no card before any image is read. Returns None when it looks buildable, "undeclared" (no overlay
+    declared), or "declared-failed: <cause>" with the cause: origin undeclared / base_photo undeclared / overlay file missing /
+    base_photo file missing."""
     if not e.get("overlay"):
         return "undeclared"
-    m = _ORIGIN_RE.fullmatch(str(e.get("overlay_origin") or "").strip())
-    ovp = os.path.join(ROOT, pack_path(e["overlay"]))
+    if not _ORIGIN_RE.fullmatch(str(e.get("overlay_origin") or "").strip()):
+        return "declared-failed: overlay_origin missing or malformed"
     bp = e.get("base_photo")
-    bpp = os.path.join(ROOT, pack_path(bp)) if bp else None
-    if not (m and bpp and os.path.isfile(ovp) and os.path.isfile(bpp)):
-        return "declared-failed"
+    if not bp:
+        return "declared-failed: base_photo not declared"
+    if not os.path.isfile(os.path.join(ROOT, pack_path(e["overlay"]))):
+        return "declared-failed: overlay file not found"
+    if not os.path.isfile(os.path.join(ROOT, pack_path(bp))):
+        return "declared-failed: base_photo file not found"
     return None
 
 
@@ -126,7 +130,7 @@ def build(out_dir):
             undeclared.append(eid)
             continue
         if why:
-            fail(eid, "origin / base_photo missing or overlay/base file not found")
+            fail(eid, why.split(": ", 1)[1])
             continue
         m = _ORIGIN_RE.fullmatch(str(org).strip())
         ovp = os.path.join(ROOT, pack_path(ov))
@@ -198,8 +202,11 @@ def selftest():
     assert fv.size == (50, 40) and fv.getpixel((9, 14)) == (255, 40, 40) and fv.getpixel((40, 30)) == (10, 20, 30)
     js = json_for_script([{"id": "</script><!--\u2028x"}])
     assert "<" not in js and "\u2028" not in js and json.loads(js)[0]["id"] == "</script><!--\u2028x", js
-    assert classify_skip({"id": "x"}) == "undeclared" and classify_skip({"id": "x", "overlay": "stage/nope.webp"}) == "declared-failed"
-    assert classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"}) == "declared-failed"
+    assert classify_skip({"id": "x"}) == "undeclared"
+    assert "overlay_origin" in classify_skip({"id": "x", "overlay": "stage/nope.webp"})
+    assert "base_photo not declared" in classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)"})
+    assert "overlay file not found" in classify_skip({"id": "x", "overlay": "stage/nope.webp", "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"})
+    assert "base_photo file not found" in classify_skip({"id": "x", "overlay": os.path.relpath(__file__, ROOT), "overlay_origin": "(1,2)", "base_photo": "stage/nope.webp"})
     print("selftest ok")
 
 
@@ -212,7 +219,8 @@ header{position:sticky;top:0;z-index:5;background:#222;padding:8px 12px;display:
 header button,header select,.card button{background:#333;color:#eee;border:1px solid #555;border-radius:4px;padding:5px 10px;font:inherit;cursor:pointer}
 #counts b{margin-right:8px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,760px),1fr));gap:10px;padding:10px}
-.card{background:#232323;border:2px solid #333;border-radius:6px;padding:8px}
+/* header is ~93px tall at 390px width; keep focused cards clear of it */
+.card{scroll-margin-top:104px;background:#232323;border:2px solid #333;border-radius:6px;padding:8px}
 .card[data-j=ok]{border-color:#3a8f3a}.card[data-j^=ng]{border-color:#c33}
 .card[hidden]{display:none}
 .meta{font-size:12px;color:#aaa;word-break:break-all}
@@ -280,7 +288,7 @@ DATA.forEach(d=>{
 function set(id,v){if(v)J[id]=v;else delete J[id];save();
   const c=cards[id],vis=DATA.map(d=>cards[d.id]).filter(x=>!x.hidden),i=vis.indexOf(c);
   render();
-  if(c.hidden){const nx=vis.slice(i+1).concat(vis.slice(0,i)).find(x=>!x.hidden);if(nx){nx.focus();nx.scrollIntoView({block:"nearest"})}}}
+  if(c.hidden){const nx=vis.slice(i+1).concat(vis.slice(0,i)).find(x=>!x.hidden);if(nx){nx.focus();nx.scrollIntoView({block:"nearest"})}else flt.focus()}}  // no visible card left: keys are bound per card, so park focus on the filter bar
 const camSel=document.getElementById("cam"),flt=document.getElementById("flt");
 [...new Set(DATA.map(d=>d.cam))].sort((a,b)=>a-b).forEach(n=>{const o=mk("option","","CAM"+n);o.value=n;camSel.append(o)});
 function render(){let ok=0,ng=0;
