@@ -64,8 +64,9 @@ stage/
 縁のなじませの失敗や縮尺の違和感は機械判定で拾えない。全画像異変を元写真に合成した結果を並べて人間が仕分ける。
 
 - 正本は freeza の `/anomaly-review`（`tools/anomaly-review/review-gallery.py`、`--repo` で当てる）。このリポには道具を置かない。
-- 最小コマンド（freeza 側で実行）: `uv run tools/anomaly-review/review-gallery.py --repo ~/repos/private/anomaly2-corona-road`。出力先は `--out` 省略時 `review-gallery-out/`（`.gitignore` 済み）。
+- 最小コマンド（freeza 側で実行）: `uv run ~/repos/private/freeza/tools/anomaly-review/review-gallery.py --repo ~/repos/private/anomaly2-corona-road`。出力先は `--out` 省略時 `review-gallery-out/`（`.gitignore` 済み）。
 - NG の id 一覧（`id<TAB>理由`）は Issue #14 に貼る。
+- 舞台パックの切替（`STAGE_DIR=<パック>`）や `--sprite` などの詳細は freeza の `.claude/skills/anomaly-review/SKILL.md` を参照。
 
 繰り返し制作時は上のワークフローの作業順と台帳の記録フィールドに従う。`camera-element-inventory.md` が写真要素と座標の唯一の正本。最終マスクは固定IDを参照しつつ、原寸で対象輪郭に合わせて確定する。
 
