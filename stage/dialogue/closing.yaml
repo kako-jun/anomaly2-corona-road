@@ -159,7 +159,7 @@ dialogues:
     tone: serious
     when: { result: withdraw, quota: unmet }
     lines:
-      - { who: A, text: '撤収しよう　あと少しだった気がするのに', en: "Let's pack up. I felt like we were close." }
+      - { who: A, text: '撤収しよう　あと少しだった気がするのに', en: "Let's pack up. I felt like we were so close." }
   - id: closing-withdraw-07
     tone: serious
     when: { result: withdraw, quota: unmet }

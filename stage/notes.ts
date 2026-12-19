@@ -57,7 +57,7 @@ export const notes = {
         k(
           'start',
           '樫原くんは、ここの警備員で監視員。',
-          'Kashihara watches the monitors here.'
+          'Kashihara: security and monitoring here.'
         ),
       ],
       scrib: [],

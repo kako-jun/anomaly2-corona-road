@@ -1061,7 +1061,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-07-diamond-tile }
     lines:
-      - { who: A, text: 'ええと　中央下部の床の先まで　視線を動かしてみて', en: 'Well, move your gaze to the lower-center floor.' }
+      - { who: A, text: 'ええと　中央下部の床の先まで　視線を動かしてみて', en: 'Well, move your gaze past the lower-center floor.' }
       - { who: M, text: 'そうですね　まず中央下部の床を　落ち着いて見ます', en: "Well, first, let's calmly look at the lower-center floor." }
   - id: an-AR-07-diamond-tile-02
     tone: serious
@@ -1337,7 +1337,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-vent-hole-triangle }
     lines:
-      - { who: A, text: 'ええと　中央上部の天井の先まで　視線を動かしてみて', en: 'Well, move your gaze to the ceiling in the upper center.' }
+      - { who: A, text: 'ええと　中央上部の天井の先まで　視線を動かしてみて', en: 'Well, move your gaze past the ceiling in the upper center.' }
       - { who: M, text: 'そうですね　まず中央上部の天井を　落ち着いて見ます', en: "Right. I'll take a careful look at the ceiling in the upper center first." }
   - id: an-AR-01-vent-hole-triangle-02
     tone: serious
@@ -3113,7 +3113,7 @@ dialogues:
     lines:
       - who: M
         text: 今度は左の壁のほうへ　目を向けてみましょう
-        en: "Now let's turn our eyes to the left wall."
+        en: "Now let's look at the left wall."
       - who: A
         text: ちょっと頭を冷やす　左の壁をもう一回見る
         en: "Let me clear my head, then I'll check the left wall again."
