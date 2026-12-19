@@ -2461,7 +2461,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-sign-orange-blue }
     lines:
-      - { who: M, text: "画面の左上　その辺りに注目です", en: "Upper left of the screen. Focus around there." }
+      - { who: M, text: "画面の左上　その辺りに注目です", en: "Around the upper left of the screen — that's the one to watch." }
   - id: spawn-hint-AR-06-sign-orange-blue-03
     tone: serious
     when: { anomaly: AR-06-sign-orange-blue }
@@ -4387,7 +4387,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-aisle-light-streak }
     lines:
-      - { who: M, text: "床の左奥です　その周りに注目です", en: "Back left of the floor. Focus around it." }
+      - { who: M, text: "床の左奥です　その周りに注目です", en: "Around the back left of the floor — that's the one to watch." }
   - id: spawn-hint-AR-05-aisle-light-streak-03
     tone: serious
     when: { anomaly: AR-05-aisle-light-streak }
