@@ -41,6 +41,10 @@ export const stage = {
       ja: '夜勤のモニターに、おかしなものが映っていた。Anomaly²: Corona Road',
       en: 'Something was wrong on the night-shift monitors. Anomaly²: Corona Road',
     },
+    hashtags: {
+      ja: '#コロナロード #異変',
+      en: '#CoronaRoad #horrorgame',
+    },
     fileName: 'corona-road.jpg',
   },
   icons: {

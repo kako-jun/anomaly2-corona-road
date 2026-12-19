@@ -13,6 +13,7 @@ import {
   overlayRect,
   scanlines,
   SHARE_FILE_NAME,
+  shareHashtags,
   shareMessage,
   shareLayout,
   shareMethod,
@@ -157,7 +158,7 @@ describe('noise', () => {
 })
 
 describe('wording and file', () => {
-  it('is one short sentence in the chosen language, with no hashtag or device info', () => {
+  it('is one short sentence in the chosen language, with no hashtag or device info in the sentence itself', () => {
     for (const lang of ['ja', 'en'] as const) {
       const t = shareText(lang)
       expect(t.length).toBeGreaterThan(10)
@@ -168,17 +169,31 @@ describe('wording and file', () => {
     expect(shareText('ja')).not.toBe(shareText('en'))
     expect(SHARE_URL).toMatch(/^https:\/\//)
   })
+  it('has a hashtag line in the chosen language, on its own line', () => {
+    expect(shareHashtags('ja')).toBe('#コロナロード #異変')
+    expect(shareHashtags('en')).toBe('#CoronaRoad #horrorgame')
+    for (const lang of ['ja', 'en'] as const) {
+      expect(shareHashtags(lang)).not.toMatch(/\n|http/)
+    }
+  })
   it('names the file without the anomaly id (the id ends in what the anomaly is)', () => {
     expect(SHARE_FILE_NAME).toBe('corona-road.jpg')
     expect(SHARE_FILE_NAME).not.toMatch(/AR-|RT-|\d{2}/i)
   })
-  it('puts the URL in the text, once, after the sentence', () => {
+  it('puts the hashtag line between the sentence and the URL, the URL once, at the end', () => {
     for (const lang of ['ja', 'en'] as const) {
       const m = shareMessage(lang)
+      expect(m).toBe(`${shareText(lang)}\n${shareHashtags(lang)}\n${SHARE_URL}`)
       expect(m.startsWith(shareText(lang))).toBe(true)
       expect(m.endsWith(SHARE_URL)).toBe(true)
       expect(m.split(SHARE_URL)).toHaveLength(2)
     }
+    expect(shareMessage('ja')).toBe(
+      '夜勤のモニターに、おかしなものが映っていた。Anomaly²: Corona Road\n#コロナロード #異変\nhttps://anomaly2.llll-ll.com/'
+    )
+    expect(shareMessage('en')).toBe(
+      'Something was wrong on the night-shift monitors. Anomaly²: Corona Road\n#CoronaRoad #horrorgame\nhttps://anomaly2.llll-ll.com/'
+    )
   })
 })
 

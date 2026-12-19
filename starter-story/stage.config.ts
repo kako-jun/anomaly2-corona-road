@@ -32,6 +32,10 @@ export const stage: StageConfig = {
       ja: '夜勤のモニターに、おかしなものが映っていた。Starter Story',
       en: 'Something was wrong on the night-shift monitors. Starter Story',
     },
+    hashtags: {
+      ja: '#スターターストーリー',
+      en: '#StarterStory',
+    },
     fileName: 'starter-story.jpg',
   },
   icons: {

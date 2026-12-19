@@ -166,6 +166,12 @@ describe('stage settings (stage/stage.config.ts, docs/stage-pack/stage-config.md
     expect(stage.share.fileName).toMatch(/^[a-z0-9-]+\.jpg$/)
     expect(stage.share.text.ja).not.toBe(stage.share.text.en)
   })
+
+  it('the hashtag lines are space-separated hashtags and differ by language', () => {
+    for (const tags of [stage.share.hashtags.ja, stage.share.hashtags.en])
+      expect(tags).toMatch(/^#\S+( #\S+)*$/)
+    expect(stage.share.hashtags.ja).not.toBe(stage.share.hashtags.en)
+  })
 })
 
 describe('the stage name is written only in the stage settings', () => {
