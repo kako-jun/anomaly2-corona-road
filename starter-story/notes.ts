@@ -21,7 +21,7 @@ export const notes: StageNotes = {
         {
           knownFrom: 'start',
           ja: '異変が、手がかりでは。',
-          en: 'The oddities may be a lead.',
+          en: 'The anomalies may be a lead.',
         },
       ],
       scrib: [],

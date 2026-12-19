@@ -27,7 +27,7 @@ dialogues:
     when: { anomaly: AR-02-ashtray }
     lines:
       - { who: A, text: "右手前の台の辺り　見てごらん", en: "Look near the stand in the front right." }
-      - { who: M, text: "右手前の台ですか　目を向けます", en: "The front-right stand? I will look." }
+      - { who: M, text: "右手前の台ですか　目を向けます", en: "The front-right stand? I'll look." }
   - id: spawn-hint-AR-02-ashtray-02
     tone: serious
     when: { anomaly: AR-02-ashtray }
@@ -72,7 +72,7 @@ dialogues:
     when: { anomaly: AR-02-blue-pot }
     lines:
       - { who: A, text: "右手前の鉢　目を向けてみよう", en: "Let's look at the pot at the front right." }
-      - { who: M, text: "なるほど　見てみます", en: "I see. Let me look." }
+      - { who: M, text: "なるほど　見てみます", en: "I see. I'll look." }
   - id: spawn-hint-AR-02-cat-01
     tone: serious
     when: { anomaly: AR-02-cat }
@@ -112,7 +112,7 @@ dialogues:
     when: { anomaly: AR-02-coffee }
     lines:
       - { who: A, text: "右手前の台　見てみて", en: "Look at the stand at the front right." }
-      - { who: M, text: "右手前の台に　注目しますね", en: "I will focus on the front-right stand." }
+      - { who: M, text: "右手前の台に　注目しますね", en: "I'll focus on the front-right stand." }
   - id: spawn-hint-AR-02-coffee-02
     tone: serious
     when: { anomaly: AR-02-coffee }
@@ -146,7 +146,7 @@ dialogues:
     when: { anomaly: AR-02-open-sign }
     lines:
       - { who: A, text: "左のシャッターの面　見てみて", en: "Look at the surface of the left shutter." }
-      - { who: M, text: "左のシャッターですか　確認します", en: "The left shutter? I will check." }
+      - { who: M, text: "左のシャッターですか　確認します", en: "The left shutter? I'll check." }
   - id: spawn-hint-AR-02-open-sign-02
     tone: serious
     when: { anomaly: AR-02-open-sign }
@@ -169,7 +169,7 @@ dialogues:
     when: { anomaly: AR-02-pot-duplicate }
     lines:
       - { who: A, text: "右の手前　鉢のあるところ　どう？", en: "The front right where the pot is. What about it?" }
-      - { who: M, text: "その辺ですか　見てみます", en: "That area? I will look." }
+      - { who: M, text: "その辺ですか　見てみます", en: "That area? I'll look." }
   - id: spawn-hint-AR-02-pot-duplicate-03
     tone: serious
     when: { anomaly: AR-02-pot-duplicate }
@@ -214,7 +214,7 @@ dialogues:
     when: { anomaly: AR-02-shop-reopens }
     lines:
       - { who: A, text: "左のほう　あのあたり　見てみて", en: "Look over there on the left." }
-      - { who: M, text: "左のあたりを　見ていきます", en: "I will look over the left side." }
+      - { who: M, text: "左のあたりを　見ていきます", en: "I'll look over the left side." }
   - id: spawn-hint-AR-02-shop-reopens-02
     tone: serious
     when: { anomaly: AR-02-shop-reopens }
@@ -237,7 +237,7 @@ dialogues:
     when: { anomaly: AR-02-smoke }
     lines:
       - { who: A, text: "右の店のあたり　なんか違うかも", en: "Around the shop on the right, maybe something's off." }
-      - { who: M, text: "右の店ですね　見てみます", en: "The right shop. Let me look." }
+      - { who: M, text: "右の店ですね　見てみます", en: "The right shop. I'll look." }
   - id: spawn-hint-AR-02-smoke-03
     tone: serious
     when: { anomaly: AR-02-smoke }
@@ -332,13 +332,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-person-child }
     lines:
-      - { who: A, text: "通路の右寄り　見てごらん", en: "Look at the right side of the corridor." }
-      - { who: M, text: "右寄りですか　目を向けます", en: "The right side? I will look." }
+      - { who: A, text: "通路の右寄り　見てごらん", en: "Look at the right side of the aisle." }
+      - { who: M, text: "右寄りですか　目を向けます", en: "The right side? I'll look." }
   - id: spawn-hint-AR-04-person-child-02
     tone: serious
     when: { anomaly: AR-04-person-child }
     lines:
-      - { who: M, text: "通路の右側の床が　気になります", en: "The floor on the right side of the corridor bothers me." }
+      - { who: M, text: "通路の右側の床が　気になります", en: "The floor on the right side of the aisle bothers me." }
       - { who: A, text: "右側の床ね　私も見る", en: "The right-hand floor. I'll look too." }
   - id: spawn-hint-AR-04-person-child-03
     tone: serious
@@ -383,19 +383,19 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-person-elder2 }
     lines:
-      - { who: A, text: "通路の右側の床　見てごらん", en: "Look at the floor on the right of the corridor." }
-      - { who: M, text: "通路の右寄りですか　目を向けます", en: "The right side of the corridor? I will look." }
+      - { who: A, text: "通路の右側の床　見てごらん", en: "Look at the floor on the right of the aisle." }
+      - { who: M, text: "通路の右寄りですか　目を向けます", en: "The right side of the aisle? I'll look." }
   - id: spawn-hint-AR-06-person-elder2-02
     tone: serious
     when: { anomaly: AR-06-person-elder2 }
     lines:
-      - { who: M, text: "通路の右寄りの床が　気になります", en: "The floor on the right side of the corridor bothers me." }
+      - { who: M, text: "通路の右寄りの床が　気になります", en: "The floor on the right side of the aisle bothers me." }
       - { who: A, text: "床ね　私も見る", en: "The floor. I'll look too." }
   - id: spawn-hint-AR-06-person-elder2-03
     tone: serious
     when: { anomaly: AR-06-person-elder2 }
     lines:
-      - { who: A, text: "通路の右側の床の上　何かある気がする", en: "I feel like something is on the floor on the right side of the corridor." }
+      - { who: A, text: "通路の右側の床の上　何かある気がする", en: "I feel like something is on the floor on the right side of the aisle." }
   - id: spawn-hint-AR-06-reflected-umbrella-01
     tone: serious
     when: { anomaly: AR-06-reflected-umbrella }
@@ -444,7 +444,7 @@ dialogues:
     when: { anomaly: AR-06-reopened }
     lines:
       - { who: A, text: "ガラスの奥だよ　左の店先", en: "Behind the glass. The left storefront." }
-      - { who: M, text: "はい　そこへ目を向けます", en: "Yes. I will look over there." }
+      - { who: M, text: "はい　そこへ目を向けます", en: "Yes. I'll look over there." }
   - id: spawn-hint-AR-06-soda-01
     tone: serious
     when: { anomaly: AR-06-soda }
@@ -521,7 +521,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-07-notice }
     lines:
-      - { who: M, text: '中央の壁　見落としてませんか', en: 'Have we missed the wall in the center?' }
+      - { who: M, text: '中央の壁　見落としてませんか', en: 'Are we missing the wall in the center?' }
   - id: spawn-hint-AR-07-notice-03
     tone: serious
     when: { anomaly: AR-07-notice }
@@ -533,7 +533,7 @@ dialogues:
     when: { anomaly: AR-07-person-elder1 }
     lines:
       - { who: A, text: "奥の扉の前　ちょっと気になるな", en: "Something about the door in the back bugs me." }
-      - { who: M, text: "そうですか　見てみます", en: "Does it? I will take a look." }
+      - { who: M, text: "そうですか　見てみます", en: "Does it? I'll take a look." }
   - id: spawn-hint-AR-07-person-elder1-02
     tone: serious
     when: { anomaly: AR-07-person-elder1 }
@@ -550,7 +550,7 @@ dialogues:
     when: { anomaly: AR-07-reopened }
     lines:
       - { who: A, text: "右のほうの辺り　怪しくない？", en: "Doesn't the right side look off?" }
-      - { who: M, text: "そうですね　見てみます", en: "Right. Let me look." }
+      - { who: M, text: "そうですね　見てみます", en: "Right. I'll look." }
   - id: spawn-hint-AR-07-reopened-02
     tone: serious
     when: { anomaly: AR-07-reopened }
@@ -694,7 +694,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-person-elder3 }
     lines:
-      - { who: A, text: "看板の向こうの通路に　目が行くんだよね…", en: "My eyes keep going to the corridor past the sign..." }
+      - { who: A, text: "看板の向こうの通路に　目が行くんだよね…", en: "My eyes keep going to the aisle past the sign..." }
   - id: spawn-hint-AR-03-red-string-01
     tone: serious
     when: { anomaly: AR-03-red-string }
@@ -772,7 +772,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-tilted-notice }
     lines:
-      - { who: M, text: "右側の壁に注目です　高さは真ん中より少し上", en: "Focus on the right wall. A little above middle height." }
+      - { who: M, text: "右側の壁に注目です　高さは真ん中より少し上", en: "The right wall — that's the one to watch. A little above middle height." }
   - id: spawn-hint-AR-06-tilted-notice-03
     tone: serious
     when: { anomaly: AR-06-tilted-notice }
@@ -1433,8 +1433,8 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-duplicate-coffee-sign }
     lines:
-      - { who: A, text: "右寄りの通路側　その辺り　見てみて", en: "On the right toward the walkway, look around there." }
-      - { who: M, text: "右寄りの通路側ですね　見ます", en: "Right toward the walkway. Looking." }
+      - { who: A, text: "右寄りの通路側　その辺り　見てみて", en: "On the right toward the aisle, look around there." }
+      - { who: M, text: "右寄りの通路側ですね　見ます", en: "Right toward the aisle. Looking." }
   - id: spawn-hint-AR-02-duplicate-coffee-sign-02
     tone: serious
     when: { anomaly: AR-02-duplicate-coffee-sign }
@@ -1834,7 +1834,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-handle }
     lines:
-      - { who: A, text: '正面奥の中ほど　怪しくない？', en: "Doesn't the middle of the back wall look suspicious?" }
+      - { who: A, text: '正面奥の中ほど　怪しくない？', en: "Doesn't the middle of the back, straight ahead, look suspicious?" }
       - { who: M, text: '確かに　そこは気になりますね', en: "True. That spot does bother me." }
   - id: spawn-hint-AR-08-pillar-notice-01
     tone: serious
@@ -1873,13 +1873,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-back-view-paper-bag }
     lines:
-      - { who: A, text: "通路の奥の真ん中　見てみて", en: "Check out the middle of the passage in the back." }
+      - { who: A, text: "通路の奥の真ん中　見てみて", en: "Check out the middle of the aisle in the back." }
       - { who: M, text: "奥の真ん中ですね　見ます", en: "The back middle. Looking." }
   - id: spawn-hint-AR-01-back-view-paper-bag-02
     tone: serious
     when: { anomaly: AR-01-back-view-paper-bag }
     lines:
-      - { who: M, text: "通路の突き当たり　暗いところが気になります", en: "The dark part at the end of the passage bothers me." }
+      - { who: M, text: "通路の突き当たり　暗いところが気になります", en: "The dark part at the end of the aisle bothers me." }
       - { who: A, text: "突き当たりね　じっと見てみる", en: "The far end. I'll stare at it." }
   - id: spawn-hint-AR-01-back-view-paper-bag-03
     tone: serious
@@ -1891,7 +1891,7 @@ dialogues:
     when: { anomaly: AR-01-cat-in-frosted-window }
     lines:
       - { who: A, text: "左端のあたり　見てくれる？", en: "Can you look around the far left?" }
-      - { who: M, text: "左端ですか　確認してみます", en: "The far left? I will check." }
+      - { who: M, text: "左端ですか　確認してみます", en: "The far left? I'll check." }
   - id: spawn-hint-AR-01-cat-in-frosted-window-02
     tone: serious
     when: { anomaly: AR-01-cat-in-frosted-window }
@@ -2461,7 +2461,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-sign-orange-blue }
     lines:
-      - { who: M, text: "画面の左上　その辺りに注目です", en: "Upper left of the screen. Focus around there." }
+      - { who: M, text: "画面の左上　その辺りに注目です", en: "Around the upper left of the screen — that's the one to watch." }
   - id: spawn-hint-AR-06-sign-orange-blue-03
     tone: serious
     when: { anomaly: AR-06-sign-orange-blue }
@@ -2512,7 +2512,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-ceiling-checker }
     lines:
-      - { who: M, text: "頭上の黒い面に　注目です", en: 'Focus on the dark surface overhead.' }
+      - { who: M, text: "頭上の黒い面に　注目です", en: "The dark surface overhead — that's the one to watch." }
   - id: spawn-hint-AR-06-ceiling-checker-03
     tone: serious
     when: { anomaly: AR-06-ceiling-checker }
@@ -2591,7 +2591,7 @@ dialogues:
     when: { anomaly: AR-07-floor-uphill }
     lines:
       - { who: A, text: '床全体を　ゆっくり見渡してみて', en: 'Slowly take in the whole floor.' }
-      - { who: M, text: '床全体ですか　見てみます', en: 'The whole floor? I will look.' }
+      - { who: M, text: '床全体ですか　見てみます', en: "The whole floor? I'll look." }
   - id: spawn-hint-AR-07-floor-uphill-02
     tone: serious
     when: { anomaly: AR-07-floor-uphill }
@@ -2606,24 +2606,24 @@ dialogues:
     tone: serious
     when: { anomaly: AR-08-old-man-back }
     lines:
-      - { who: A, text: '中央奥の細い通路　見てみて', en: 'Look at the narrow passage at the center back.' }
-      - { who: M, text: '奥の通路ですね', en: 'The back passage.' }
+      - { who: A, text: '中央奥の細い通路　見てみて', en: 'Look at the narrow aisle at the center back.' }
+      - { who: M, text: '奥の通路ですね', en: 'The back aisle.' }
   - id: spawn-hint-AR-08-old-man-back-02
     tone: serious
     when: { anomaly: AR-08-old-man-back }
     lines:
-      - { who: M, text: '奥の通路のあたりに　違和感があります', en: 'Something feels off around the back passage.' }
+      - { who: M, text: '奥の通路のあたりに　違和感があります', en: 'Something feels off around the back aisle.' }
   - id: spawn-hint-AR-08-old-man-back-03
     tone: serious
     when: { anomaly: AR-08-old-man-back }
     lines:
-      - { who: A, text: '真ん中奥の細い通路　目を凝らしてみて', en: 'Look closely at the narrow passage in the middle back.' }
+      - { who: A, text: '真ん中奥の細い通路　目を凝らしてみて', en: 'Look closely at the narrow aisle in the middle back.' }
   - id: spawn-hint-AR-08-barber-pole-01
     tone: serious
     when: { anomaly: AR-08-barber-pole }
     lines:
-      - { who: A, text: '左奥の明るい通路　見ておこう', en: "Let's look at the bright passage at the left back." }
-      - { who: M, text: '左奥の通路ですね', en: 'The left back passage.' }
+      - { who: A, text: '左奥の明るい通路　見ておこう', en: "Let's look at the bright aisle at the left back." }
+      - { who: M, text: '左奥の通路ですね', en: 'The left back aisle.' }
   - id: spawn-hint-AR-08-barber-pole-02
     tone: serious
     when: { anomaly: AR-08-barber-pole }
@@ -2633,7 +2633,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-08-barber-pole }
     lines:
-      - { who: A, text: '左奥の明るい通路の床の辺り　気になる', en: 'The floor of the bright passage at the left back bugs me.' }
+      - { who: A, text: '左奥の明るい通路の床の辺り　気になる', en: 'The floor of the bright aisle at the left back bugs me.' }
   - id: spawn-hint-AR-08-pillar-second-01
     tone: serious
     when: { anomaly: AR-08-pillar-second }
@@ -2687,7 +2687,7 @@ dialogues:
     when: { anomaly: AR-08-vent-square }
     lines:
       - { who: A, text: '天井の真ん中　見てみて', en: 'Look at the middle of the ceiling.' }
-      - { who: M, text: '天井ですね　見てみます', en: 'The ceiling. Let me look.' }
+      - { who: M, text: '天井ですね　見てみます', en: "The ceiling. I'll look." }
   - id: spawn-hint-AR-08-vent-square-02
     tone: serious
     when: { anomaly: AR-08-vent-square }
@@ -2946,7 +2946,7 @@ dialogues:
     when: { anomaly: AR-06-fluorescent-tag }
     lines:
       - { who: A, text: "頭の上の右　灯りの端を見て", en: "Overhead on the right. Look at the end of the light." }
-      - { who: M, text: "右の床ですね　目を向けます", en: 'The right floor. I will turn my eyes there.' }
+      - { who: M, text: "右の灯りですね　目を向けます", en: "The light on the right. I'll look there." }
   - id: spawn-hint-AR-07-pictogram-flip-01
     tone: serious
     when: { anomaly: AR-07-pictogram-flip }
@@ -3057,7 +3057,7 @@ dialogues:
     when: { anomaly: AR-02-tricycle }
     lines:
       - { who: A, text: "右の手前　床のあたり　どう？", en: "The front right, by the floor. How about it?" }
-      - { who: M, text: "はい　そちらに注目しますね", en: "Yes. I will focus there." }
+      - { who: M, text: "はい　そちらに注目しますね", en: "Yes. I'll focus there." }
   - id: spawn-hint-AR-02-tricycle-03
     tone: serious
     when: { anomaly: AR-02-tricycle }
@@ -3213,7 +3213,7 @@ dialogues:
     when: { anomaly: AR-01-bamboo-broom }
     lines:
       - { who: A, text: "床の中ほどの左寄り　目を向けて", en: "Turn your eyes to the floor's mid-left." }
-      - { who: M, text: "はい　目を向けます", en: "Yes. I will look." }
+      - { who: M, text: "はい　目を向けます", en: "Yes. I'll look." }
   - id: spawn-hint-AR-01-yellow-boots-01
     tone: serious
     when: { anomaly: AR-01-yellow-boots }
@@ -3287,7 +3287,7 @@ dialogues:
     when: { anomaly: AR-01-wall-faces }
     lines:
       - { who: A, text: "左の壁一面　ざわっとするなあ", en: 'The whole left wall feels off, somehow.' }
-      - { who: M, text: "左の壁全体ですね　見てみます", en: "The whole left wall. Let me look." }
+      - { who: M, text: "左の壁全体ですね　見てみます", en: "The whole left wall. I'll look." }
   - id: spawn-hint-AR-01-wall-faces-02
     tone: serious
     when: { anomaly: AR-01-wall-faces }
@@ -3611,7 +3611,7 @@ dialogues:
     when: { anomaly: AR-02-jump-rope }
     lines:
       - { who: A, text: "手前の中央の床　どう思う？", en: "What do you think about the floor at front center?" }
-      - { who: M, text: "そこですね　見てみます", en: "There. Let me look." }
+      - { who: M, text: "そこですね　見てみます", en: "There. I'll look." }
   - id: spawn-hint-AR-02-jump-rope-03
     tone: serious
     when: { anomaly: AR-02-jump-rope }
@@ -3656,7 +3656,7 @@ dialogues:
     when: { anomaly: AR-02-mint-suitcase }
     lines:
       - { who: A, text: "左手前の隅っこ　床を見てごらん", en: "Look at the floor in the front-left corner." }
-      - { who: M, text: "左手前の隅ですか　確かめてみます", en: "The front-left corner? I will check." }
+      - { who: M, text: "左手前の隅ですか　確かめてみます", en: "The front-left corner? I'll check." }
   - id: spawn-hint-AR-02-mint-suitcase-02
     tone: serious
     when: { anomaly: AR-02-mint-suitcase }
@@ -3811,7 +3811,7 @@ dialogues:
     when: { anomaly: AR-07-n1 }
     lines:
       - { who: A, text: '左手前の床　見てみて', en: 'Look at the floor front left.' }
-      - { who: M, text: '左の手前ですか　目を向けます', en: 'Front left? I will look.' }
+      - { who: M, text: '左の手前ですか　目を向けます', en: "Front left? I'll look." }
   - id: spawn-hint-AR-07-n1-02
     tone: serious
     when: { anomaly: AR-07-n1 }
@@ -3996,7 +3996,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-red-bucket }
     lines:
-      - { who: M, text: "右手前の床に注目です　下のほうの角寄りです", en: "Focus on the front right floor, near the lower corner." }
+      - { who: M, text: "右手前の床に注目です　下のほうの角寄りです", en: "The front right floor — that's the one to watch. Near the lower corner." }
   - id: spawn-hint-AR-06-red-bucket-03
     tone: serious
     when: { anomaly: AR-06-red-bucket }
@@ -4070,7 +4070,7 @@ dialogues:
     when: { anomaly: AR-06-yellow-raincoat }
     lines:
       - { who: A, text: "左の端の壁を見て　暗い面の辺り", en: "Look at the wall at the left end. By the dark surface." }
-      - { who: M, text: "はい　あちらを見ます", en: "Yes, I will check over there." }
+      - { who: M, text: "はい　あちらを見ます", en: "Yes, I'll check over there." }
   - id: spawn-hint-AR-01-floor-crosswalk-01
     tone: serious
     when: { anomaly: AR-01-floor-crosswalk }
@@ -4387,13 +4387,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-aisle-light-streak }
     lines:
-      - { who: M, text: "床の左奥です　その周りに注目です", en: "Back left of the floor. Focus around it." }
+      - { who: M, text: "床の左奥です　その周りに注目です", en: "Around the back left of the floor — that's the one to watch." }
   - id: spawn-hint-AR-05-aisle-light-streak-03
     tone: serious
     when: { anomaly: AR-05-aisle-light-streak }
     lines:
       - { who: A, text: "左側の奥　床を見てみよう", en: "Back on the left. Let's look at the floor." }
-      - { who: M, text: "了解です　追ってみます", en: "Understood. I will follow it." }
+      - { who: M, text: "了解です　追ってみます", en: "Understood. I'll follow it." }
   - id: spawn-hint-AR-05-aisle-goldfish-01
     tone: serious
     when: { anomaly: AR-05-aisle-goldfish }
@@ -4455,7 +4455,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-floor-child-shadow }
     lines:
-      - { who: M, text: "右寄りの床に注目です　やや手前の辺り", en: "Focus on the floor right of center, slightly toward the front." }
+      - { who: M, text: "右寄りの床に注目です　やや手前の辺り", en: "The floor right of center — that's the one to watch. Slightly toward the front." }
   - id: spawn-hint-AR-05-floor-child-shadow-03
     tone: serious
     when: { anomaly: AR-05-floor-child-shadow }
@@ -4632,7 +4632,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-floor-light-slant }
     lines:
-      - { who: M, text: "床の中ほどに注目です", en: "Pay attention to the middle of the floor." }
+      - { who: M, text: "床の中ほどに注目です", en: "The middle of the floor — that's the one to watch." }
       - { who: A, text: "中ほどね　見てみる", en: "The middle. I'll look." }
   - id: spawn-hint-AR-04-glass-silhouette-01
     tone: serious
@@ -4989,7 +4989,7 @@ dialogues:
     when: { anomaly: AR-08-ceiling-light-inverse }
     lines:
       - { who: A, text: '左上の天井　見てみて', en: 'Look at the upper left of the ceiling.' }
-      - { who: M, text: '左の上ですか　見てみます', en: 'The upper left? I will look.' }
+      - { who: M, text: '左の上ですか　見てみます', en: "The upper left? I'll look." }
   - id: spawn-hint-AR-08-ceiling-light-inverse-02
     tone: serious
     when: { anomaly: AR-08-ceiling-light-inverse }
@@ -5113,7 +5113,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-shelf-items-gone }
     lines:
-      - { who: M, text: "左奥の棚を　見てもらえますか", en: "Could you look at the narrow shelf at the back left?" }
+      - { who: M, text: "左奥の棚を　見てもらえますか", en: "Could you look at the shelf at the back left?" }
       - { who: A, text: "細長いやつね", en: "The narrow one." }
   - id: spawn-hint-AR-01-window-peeping-face-01
     tone: serious
@@ -5154,7 +5154,7 @@ dialogues:
     when: { anomaly: AR-01-ceiling-spider }
     lines:
       - { who: A, text: "天井の右寄り　継ぎ目のあたり見てみて", en: "Look near the seam on the right part of the ceiling." }
-      - { who: M, text: "右寄りの天井ですか　見てみます", en: "The right ceiling? Let me look." }
+      - { who: M, text: "右寄りの天井ですか　見てみます", en: "The right ceiling? I'll look." }
   - id: spawn-hint-AR-01-ceiling-spider-02
     tone: serious
     when: { anomaly: AR-01-ceiling-spider }
