@@ -294,12 +294,12 @@ dialogues:
     when: { anomaly: AR-06-soda }
     lines:
       - { who: A, text: 'あっ　左寄りの通路をちゃんと　見てなかったかも', en: "Oh, I may not have checked the left aisle carefully." }
-      - { who: M, text: '分かりました　左寄りの通路まで目を通します', en: "Understood. I'll take a look at the left corridor." }
+      - { who: M, text: '分かりました　左寄りの通路まで目を通します', en: "Understood. I'll take a look at the left aisle." }
   - id: an-AR-06-soda-02
     tone: serious
     when: { anomaly: AR-06-soda }
     lines:
-      - { who: M, text: '左寄りの通路を一度見て　隣の範囲とも比べてください', en: "Please compare the left corridor with the area beside it." }
+      - { who: M, text: '左寄りの通路を一度見て　隣の範囲とも比べてください', en: "Please compare the left aisle with the area beside it." }
       - { who: A, text: 'うそ　左寄りの通路を　見たつもりだったのに！', en: "No way! I thought I'd checked the left aisle!" }
   - id: an-AR-06-umbrella-01
     tone: serious
@@ -317,14 +317,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-worker }
     lines:
-      - { who: A, text: '奥の通路の見え方　前と同じだったかな', en: "Did the corridor in the back look the same as before?" }
-      - { who: M, text: '了解です　奥の通路の前後も見てみます', en: "Understood. I'll check around the corridor in the back too." }
+      - { who: A, text: '奥の通路の見え方　前と同じだったかな', en: "Did the aisle in the back look the same as before?" }
+      - { who: M, text: '了解です　奥の通路の前後も見てみます', en: "Understood. I'll check around the aisle in the back too." }
   - id: an-AR-06-worker-02
     tone: serious
     when: { anomaly: AR-06-worker }
     lines:
-      - { who: M, text: 'はい　奥の通路を　もう一度見てみてください', en: "Yes. Please take another look at the corridor in the back." }
-      - { who: A, text: '分かった　奥の通路と隣を比べてみよう', en: "Got it. I'll compare the corridor in the back with the area beside it." }
+      - { who: M, text: 'はい　奥の通路を　もう一度見てみてください', en: "Yes. Please take another look at the aisle in the back." }
+      - { who: A, text: '分かった　奥の通路と隣を比べてみよう', en: "Got it. I'll compare the aisle in the back with the area beside it." }
   - id: an-AR-07-crane-01
     tone: serious
     when: { anomaly: AR-07-crane }
@@ -570,7 +570,7 @@ dialogues:
     when: { anomaly: AR-05-curtain-mend }
     lines:
       - { who: A, text: '店先　もう一度確かめようか', en: "Let's check the storefront again." }
-      - { who: M, text: 'はい　店先の近くも確かめます', en: "Yes, I will also check the vicinity of the store." }
+      - { who: M, text: 'はい　店先の近くも確かめます', en: "Yes, I'll also check the vicinity of the store." }
   - id: an-AR-05-curtain-mend-02
     tone: serious
     when: { anomaly: AR-05-curtain-mend }
@@ -582,7 +582,7 @@ dialogues:
     when: { anomaly: AR-03-striped-sign }
     lines:
       - { who: A, text: '中央上部のシャッターのあたり　もう一度見てもらえる？', en: "Can you take another look at the shutter area in the upper center?" }
-      - { who: M, text: 'はい　中央上部のシャッターの周りも　含めて見ます', en: "Yes, I will also look at the area around the shutter at the top center." }
+      - { who: M, text: 'はい　中央上部のシャッターの周りも　含めて見ます', en: "Yes, I'll also look at the area around the shutter at the top center." }
   - id: an-AR-03-striped-sign-02
     tone: serious
     when: { anomaly: AR-03-striped-sign }
@@ -690,12 +690,12 @@ dialogues:
     when: { anomaly: AR-05-stand-tag }
     lines:
       - { who: A, text: '左の通路だけで決めないで　全体を見てみようか', en: "Don't judge by the left aisle alone. Let's check the whole scene." }
-      - { who: M, text: '了解です　左の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the left corridor." }
+      - { who: M, text: '了解です　左の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the left aisle." }
   - id: an-AR-05-stand-tag-02
     tone: serious
     when: { anomaly: AR-05-stand-tag }
     lines:
-      - { who: M, text: '周りとのつながりも見て　左の通路を確かめてください', en: "Please check the left corridor alongside its surroundings." }
+      - { who: M, text: '周りとのつながりも見て　左の通路を確かめてください', en: "Please check the left aisle alongside its surroundings." }
       - { who: A, text: 'うん　今度は左の通路を　決めつけずに見るね', en: "I'll keep an open mind while checking the left aisle." }
   - id: an-AR-07-blue-push-plate-01
     tone: serious
@@ -714,7 +714,7 @@ dialogues:
     when: { anomaly: AR-06-missing-flower }
     lines:
       - { who: A, text: '左中段　もう一度確かめようか', en: "Middle left: Let's check again." }
-      - { who: M, text: 'はい　左中段の近くも確かめます', en: "Yes, I will also check near the middle left row." }
+      - { who: M, text: 'はい　左中段の近くも確かめます', en: "Yes, I'll also check near the middle left row." }
   - id: an-AR-06-missing-flower-02
     tone: serious
     when: { anomaly: AR-06-missing-flower }
@@ -786,7 +786,7 @@ dialogues:
     when: { anomaly: AR-07-opening-paper }
     lines:
       - { who: A, text: '奥の開口のあたり　もう一度見てもらえる？', en: "Can you take another look around the opening in the back?" }
-      - { who: M, text: 'はい　奥の開口の周りも含めて見ます', en: "Yes, I will also look at the area around the opening in the back." }
+      - { who: M, text: 'はい　奥の開口の周りも含めて見ます', en: "Yes, I'll also look at the area around the opening in the back." }
   - id: an-AR-07-opening-paper-02
     tone: serious
     when: { anomaly: AR-07-opening-paper }
@@ -833,13 +833,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-chair-reflection }
     lines:
-      - { who: A, text: '中央の通路　もう一度確かめようか', en: "Let's check the central passage again." }
-      - { who: M, text: 'はい　中央の通路の近くも確かめます', en: "Yes, I will also check near the central aisle." }
+      - { who: A, text: '中央の通路　もう一度確かめようか', en: "Let's check the central aisle again." }
+      - { who: M, text: 'はい　中央の通路の近くも確かめます', en: "Yes, I'll also check near the central aisle." }
   - id: an-AR-05-chair-reflection-02
     tone: serious
     when: { anomaly: AR-05-chair-reflection }
     lines:
-      - { who: M, text: '画面の端から見直して　中央の通路も確認してください', en: "Please look back from the edge of the screen and also check the center passage." }
+      - { who: M, text: '画面の端から見直して　中央の通路も確認してください', en: "Please look back from the edge of the screen and also check the center aisle." }
       - { who: A, text: 'ちょっと頭を冷やす　中央の通路をもう一回見る', en: "Let me clear my head, then I'll check the central aisle again." }
   - id: an-AR-05-amber-pane-01
     tone: serious
@@ -1086,7 +1086,7 @@ dialogues:
     when: { anomaly: AR-07-stair-figures }
     lines:
       - { who: A, text: '右の階段の辺り　見方を変えたら分かるかな', en: "Maybe a different angle will reveal something around the stairs on the right?" }
-      - { who: M, text: 'はい　右の階段から順に　確認していきます', en: "Yes, I will check the stairs in order, starting from the right staircase." }
+      - { who: M, text: 'はい　右の階段から順に　確認していきます', en: "Yes, I'll check the stairs in order, starting from the right staircase." }
   - id: an-AR-07-stair-figures-02
     tone: serious
     when: { anomaly: AR-07-stair-figures }
@@ -1289,14 +1289,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-back-view-paper-bag }
     lines:
-      - { who: A, text: 'ええと　奥の通路の先まで　視線を動かしてみて', en: 'Well, try moving your gaze to the end of the back corridor.' }
-      - { who: M, text: 'そうですね　まず奥の通路を落ち着いて見ます', en: "Well, first, let's calmly look at back corridor." }
+      - { who: A, text: 'ええと　奥の通路の先まで　視線を動かしてみて', en: 'Well, try moving your gaze to the end of the back aisle.' }
+      - { who: M, text: 'そうですね　まず奥の通路を落ち着いて見ます', en: "Well, first, let's calmly look at the back aisle." }
   - id: an-AR-01-back-view-paper-bag-02
     tone: serious
     when: { anomaly: AR-01-back-view-paper-bag }
     lines:
-      - { who: M, text: '奥の通路　前後と比べて　気になるところは　ありませんか', en: "Compare the back corridor with the areas around it. Anything odd?" }
-      - { who: A, text: 'そうなの？　奥の通路の見方を変えてみるね', en: "Is that so? Let's try changing the way we look at the back passage." }
+      - { who: M, text: '奥の通路　前後と比べて　気になるところは　ありませんか', en: "Compare the back aisle with the areas around it. Anything odd?" }
+      - { who: A, text: 'そうなの？　奥の通路の見方を変えてみるね', en: "Is that so? Let's try changing the way we look at the back aisle." }
   - id: an-AR-01-cat-in-frosted-window-01
     tone: serious
     when: { anomaly: AR-01-cat-in-frosted-window }
@@ -1625,14 +1625,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-sign-in-glass }
     lines:
-      - { who: A, text: 'ううん　左の通路が気になる　もう一回見よう', en: "Hmm, the left corridor has been on my mind a little. Let's look again." }
+      - { who: A, text: 'ううん　左の通路が気になる　もう一回見よう', en: "Hmm, the left aisle has been on my mind a little. Let's look again." }
       - { who: M, text: 'はい　左の通路を急がず確かめます', en: "Yes. I'll take my time checking the left aisle." }
   - id: an-AR-05-sign-in-glass-02
     tone: serious
     when: { anomaly: AR-05-sign-in-glass }
     lines:
-      - { who: M, text: '少し引いて　左の通路の周囲まで　見てみましょう', en: "Let's pull back a little and take a look around the left corridor." }
-      - { who: A, text: '決めつけないで　左の通路を見直そう', en: "Let's not jump to conclusions. Let's check the left corridor again." }
+      - { who: M, text: '少し引いて　左の通路の周囲まで　見てみましょう', en: "Let's pull back a little and take a look around the left aisle." }
+      - { who: A, text: '決めつけないで　左の通路を見直そう', en: "Let's not jump to conclusions. Let's check the left aisle again." }
   - id: an-AR-05-joint-into-glass-01
     tone: serious
     when: { anomaly: AR-05-joint-into-glass }
@@ -1673,13 +1673,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-menu-price-old }
     lines:
-      - { who: A, text: '少し引いて見よう　左の通路の周りも含めて', en: "Let's zoom out and check around the left corridor too." }
-      - { who: M, text: 'そうですね　左の通路に視線を戻しましょう', en: "Well, let's return our gaze to the left corridor." }
+      - { who: A, text: '少し引いて見よう　左の通路の周りも含めて', en: "Let's zoom out and check around the left aisle too." }
+      - { who: M, text: 'そうですね　左の通路に視線を戻しましょう', en: "Well, let's return our gaze to the left aisle." }
   - id: an-AR-06-menu-price-old-02
     tone: serious
     when: { anomaly: AR-06-menu-price-old }
     lines:
-      - { who: M, text: '左の通路の近くも　続けて見てください', en: "Please continue looking near the left corridor." }
+      - { who: M, text: '左の通路の近くも　続けて見てください', en: "Please continue looking near the left aisle." }
       - { who: A, text: 'あっ　左の通路を先走って見てたかも', en: "Oh, I may have rushed past the left aisle." }
   - id: an-AR-06-tin-planter-01
     tone: serious
@@ -1709,14 +1709,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-far-sign-same }
     lines:
-      - { who: A, text: '奥の通路だけで決めないで　全体を見てみようか', en: "Don't judge by the back passage alone. Let's check the whole scene." }
-      - { who: M, text: '了解です　奥の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the back passage." }
+      - { who: A, text: '奥の通路だけで決めないで　全体を見てみようか', en: "Don't judge by the back aisle alone. Let's check the whole scene." }
+      - { who: M, text: '了解です　奥の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the back aisle." }
   - id: an-AR-06-far-sign-same-02
     tone: serious
     when: { anomaly: AR-06-far-sign-same }
     lines:
-      - { who: M, text: '周りとのつながりも見て　奥の通路を確かめてください', en: "Please check the back corridor alongside its surroundings." }
-      - { who: A, text: 'うん　今度は奥の通路を　決めつけずに見るね', en: "I'll keep an open mind while checking back corridor." }
+      - { who: M, text: '周りとのつながりも見て　奥の通路を確かめてください', en: "Please check the back aisle alongside its surroundings." }
+      - { who: A, text: 'うん　今度は奥の通路を　決めつけずに見るね', en: "I'll keep an open mind while checking the back aisle." }
   - id: an-AR-06-wall-puddle-01
     tone: serious
     when: { anomaly: AR-06-wall-puddle }
@@ -1770,7 +1770,7 @@ dialogues:
     when: { anomaly: AR-06-crt-tv-glow }
     lines:
       - { who: A, text: '左端の店先のあたり　もう一度見てもらえる？', en: "Can you take another look around the storefront on the left?" }
-      - { who: M, text: 'はい　左端の店先の周りも含めて見ます', en: "Yes, I will also look at the area around the storefront on the far left." }
+      - { who: M, text: 'はい　左端の店先の周りも含めて見ます', en: "Yes, I'll also look at the area around the storefront on the far left." }
   - id: an-AR-06-crt-tv-glow-02
     tone: serious
     when: { anomaly: AR-06-crt-tv-glow }
@@ -1805,32 +1805,32 @@ dialogues:
     tone: serious
     when: { anomaly: AR-08-old-man-back }
     lines:
-      - { who: A, text: 'えっ　奥の通路って　さっきも見たかな？', en: "Huh? Did I already check back corridor?" }
-      - { who: M, text: 'はい　奥の通路を含めて確認を続けます', en: "Yes. I'll keep checking, including the back passage." }
+      - { who: A, text: 'えっ　奥の通路って　さっきも見たかな？', en: "Huh? Did I already check the back aisle?" }
+      - { who: M, text: 'はい　奥の通路を含めて確認を続けます', en: "Yes. I'll keep checking, including the back aisle." }
   - id: an-AR-08-old-man-back-02
     tone: serious
     when: { anomaly: AR-08-old-man-back }
     lines:
-      - { who: M, text: '奥の通路のあたり　何度か見比べてみましょう', en: "Let's compare the area around the back passage several times." }
-      - { who: A, text: '奥の通路を見落としたの悔しい！　次は見つける', en: "It bugs me that I missed the back corridor! I'll catch it next time." }
+      - { who: M, text: '奥の通路のあたり　何度か見比べてみましょう', en: "Let's compare the area around the back aisle several times." }
+      - { who: A, text: '奥の通路を見落としたの悔しい！　次は見つける', en: "It bugs me that I missed the back aisle! I'll catch it next time." }
   - id: an-AR-08-barber-pole-01
     tone: serious
     when: { anomaly: AR-08-barber-pole }
     lines:
-      - { who: A, text: 'その左の通路　周りと見比べてみない？', en: "Why not compare the left corridor with its surroundings?" }
+      - { who: A, text: 'その左の通路　周りと見比べてみない？', en: "Why not compare the left aisle with its surroundings?" }
       - { who: M, text: '分かりました　左の通路の端まで確認します', en: "Okay, I'll check to the end of the left aisle." }
   - id: an-AR-08-barber-pole-02
     tone: serious
     when: { anomaly: AR-08-barber-pole }
     lines:
-      - { who: M, text: '左の通路の端も　確認してみてください', en: "Please also check the end of the left corridor." }
-      - { who: A, text: '分かった　左の通路の周りと比べてみる', en: "Got it. I'll compare it with the area around the left corridor." }
+      - { who: M, text: '左の通路の端も　確認してみてください', en: "Please also check the end of the left aisle." }
+      - { who: A, text: '分かった　左の通路の周りと比べてみる', en: "Got it. I'll compare it with the area around the left aisle." }
   - id: an-AR-08-pillar-second-01
     tone: serious
     when: { anomaly: AR-08-pillar-second }
     lines:
       - { who: A, text: 'ええと　中央上部の柱の先まで　視線を動かしてみて', en: 'Well, move your gaze past the pillar in the upper center.' }
-      - { who: M, text: 'はい　中央上部の柱の周りも　含めて見ます', en: "Yes, I will also look at the area around the pillar at the top center." }
+      - { who: M, text: 'はい　中央上部の柱の周りも　含めて見ます', en: "Yes, I'll also look at the area around the pillar at the top center." }
   - id: an-AR-08-pillar-second-02
     tone: serious
     when: { anomaly: AR-08-pillar-second }
@@ -1998,7 +1998,7 @@ dialogues:
     when: { anomaly: AR-07-mask-on-floor }
     lines:
       - { who: A, text: '中央の床のあたり　もう一度見てもらえる？', en: "Can you take another look at the floor area in the center?" }
-      - { who: M, text: 'はい　中央の床の周りも含めて見ます', en: "Yes, I will also look at the area around the center floor." }
+      - { who: M, text: 'はい　中央の床の周りも含めて見ます', en: "Yes, I'll also look at the area around the center floor." }
   - id: an-AR-07-mask-on-floor-02
     tone: serious
     when: { anomaly: AR-07-mask-on-floor }
@@ -2021,14 +2021,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-sunken-opening-floor }
     lines:
-      - { who: A, text: '見ているつもりだったけど　奥の通路に戻ろう', en: "I thought I was watching the back passage. Let's check it again." }
-      - { who: M, text: 'そうですね　奥の通路だけで　決めないようにします', en: "Right. I'll avoid judging by the back passage alone." }
+      - { who: A, text: '見ているつもりだったけど　奥の通路に戻ろう', en: "I thought I was watching the back aisle. Let's check it again." }
+      - { who: M, text: 'そうですね　奥の通路だけで　決めないようにします', en: "Right. I'll avoid judging by the back aisle alone." }
   - id: an-AR-03-sunken-opening-floor-02
     tone: serious
     when: { anomaly: AR-03-sunken-opening-floor }
     lines:
-      - { who: M, text: '少し気になる範囲です　奥の通路を確認してください', en: "That area's been on my mind a little. Please check the back corridor." }
-      - { who: A, text: 'えっ　奥の通路に気づかなかった　もう一度！', en: "Huh? I missed back corridor. I'll check again!" }
+      - { who: M, text: '少し気になる範囲です　奥の通路を確認してください', en: "That area's been on my mind a little. Please check the back aisle." }
+      - { who: A, text: 'えっ　奥の通路に気づかなかった　もう一度！', en: "Huh? I missed the back aisle. I'll check again!" }
   - id: an-AR-05-floor-glare-backside-01
     tone: serious
     when: { anomaly: AR-05-floor-glare-backside }
@@ -2393,13 +2393,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-ceiling-lanterns }
     lines:
-      - { who: A, text: '右の通路だけで決めないで　全体を見てみようか', en: "Don't judge by the right corridor alone. Let's check the whole scene." }
-      - { who: M, text: '了解です　右の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the right corridor." }
+      - { who: A, text: '右の通路だけで決めないで　全体を見てみようか', en: "Don't judge by the right aisle alone. Let's check the whole scene." }
+      - { who: M, text: '了解です　右の通路の様子をもう一度見ます', en: "Understood. I'll take another look at the right aisle." }
   - id: an-AR-01-ceiling-lanterns-02
     tone: serious
     when: { anomaly: AR-01-ceiling-lanterns }
     lines:
-      - { who: M, text: '周りとのつながりも見て　右の通路を確かめてください', en: "Please check the right corridor alongside its surroundings." }
+      - { who: M, text: '周りとのつながりも見て　右の通路を確かめてください', en: "Please check the right aisle alongside its surroundings." }
       - { who: A, text: 'うん　今度は右の通路を　決めつけずに見るね', en: "I'll keep an open mind while checking the right aisle." }
   - id: an-AR-02-shutter-crayon-drawings-01
     tone: serious
@@ -3256,10 +3256,10 @@ dialogues:
     lines:
       - who: A
         text: ええと　右の通路の先まで　視線を動かしてみて
-        en: "Well, move your gaze to the end of the right corridor."
+        en: "Well, move your gaze to the end of the right aisle."
       - who: M
         text: そうですね　まず右の通路を落ち着いて見ます
-        en: "Right. I'll take a careful look at the right corridor first."
+        en: "Right. I'll take a careful look at the right aisle first."
   - id: an-AR-01-crouching-silhouette-02
     tone: serious
     when:
@@ -3270,7 +3270,7 @@ dialogues:
         en: "Compare the right aisle with the areas around it. Anything stand out?"
       - who: A
         text: そうなの？　右の通路の見方を変えてみるね
-        en: "Is that so? Let's try changing the way we look at the right corridor."
+        en: "Is that so? Let's try changing the way we look at the right aisle."
   - id: an-AR-01-threshold-pigeon-01
     tone: serious
     when:
@@ -3498,10 +3498,10 @@ dialogues:
     lines:
       - who: A
         text: ええと　左の通路の先まで　視線を動かしてみて
-        en: 'Well, move your gaze to the end of the left corridor.'
+        en: 'Well, move your gaze to the end of the left aisle.'
       - who: M
         text: そうですね　まず左の通路を落ち着いて見ます
-        en: "Right. I'll first of all, calmly look at the left corridor."
+        en: "Right. I'll first of all, calmly look at the left aisle."
   - id: an-AR-05-aisle-silhouette-02
     tone: serious
     when:
@@ -3512,7 +3512,7 @@ dialogues:
         en: "Compare the left aisle with the areas around it. Anything stand out?"
       - who: A
         text: そうなの？　左の通路の見方を変えてみるね
-        en: "Is that so? Let's change the way we look at the left corridor."
+        en: "Is that so? Let's change the way we look at the left aisle."
   - id: an-AR-05-aisle-light-streak-01
     tone: serious
     when:
@@ -3520,10 +3520,10 @@ dialogues:
     lines:
       - who: A
         text: ちょっと待って　左の通路に見落としが　ないか見たい
-        en: "Hold on. I may have missed something on the left corridor."
+        en: "Hold on. I may have missed something on the left aisle."
       - who: M
         text: はい　左の通路の見え方を比べます
-        en: "Yes. I'll compare the view of the left corridor."
+        en: "Yes. I'll compare the view of the left aisle."
   - id: an-AR-05-aisle-light-streak-02
     tone: serious
     when:
@@ -3534,7 +3534,7 @@ dialogues:
         en: "Let's check around the left aisle, bit by bit."
       - who: A
         text: 分かった　少し休んでから左の通路を見るね
-        en: "Got it. I'll give my eyes a short rest, then check the left corridor."
+        en: "Got it. I'll give my eyes a short rest, then check the left aisle."
   - id: an-AR-05-aisle-goldfish-01
     tone: serious
     when:
@@ -3542,10 +3542,10 @@ dialogues:
     lines:
       - who: A
         text: 左の通路　ほかの場所と何か違わない？
-        en: "Is the left corridor any different from other places?"
+        en: "Is the left aisle any different from other places?"
       - who: M
         text: 分かりました　左の通路を全体の中で見ます
-        en: "Okay, I'll look at the left corridor as part of the whole scene."
+        en: "Okay, I'll look at the left aisle as part of the whole scene."
   - id: an-AR-05-aisle-goldfish-02
     tone: serious
     when:
@@ -3553,10 +3553,10 @@ dialogues:
     lines:
       - who: M
         text: 全体を見てから　左の通路を見直しましょう
-        en: "Let's check the left corridor after looking at the whole scene."
+        en: "Let's check the left aisle after looking at the whole scene."
       - who: A
         text: そこかあ　左の通路をもう一度確かめる
-        en: "There it is. I'll check the left corridor again."
+        en: "There it is. I'll check the left aisle again."
   - id: an-AR-05-door-fingers-01
     tone: serious
     when:
@@ -3831,7 +3831,7 @@ dialogues:
         en: "Can you take another look at the floor area on the left?"
       - who: M
         text: はい　左の床の周りも含めて見ます
-        en: "Yes, I will also look around the floor on the left."
+        en: "Yes, I'll also look around the floor on the left."
   - id: an-AR-06-floor-light-slant-02
     tone: serious
     when:
@@ -3875,7 +3875,7 @@ dialogues:
         en: "Can you take another look at the wall on the right?"
       - who: M
         text: はい　右の壁の周りも含めて見ます
-        en: "Yes, I will also look around the right wall."
+        en: "Yes, I'll also look around the right wall."
   - id: an-AR-06-wall-gecko-02
     tone: serious
     when:
@@ -4073,7 +4073,7 @@ dialogues:
         en: "Can you take another look at the floor area on the far left?"
       - who: M
         text: はい　左端の床の周りも含めて見ます
-        en: "Yes, I will also look at the area around the floor on the far left."
+        en: "Yes, I'll also look at the area around the floor on the far left."
   - id: an-AR-04-left-edge-eyes-02
     tone: serious
     when:
@@ -4095,7 +4095,7 @@ dialogues:
         en: "Well, move your gaze to the mid-left floor."
       - who: M
         text: はい　左中段の床の周りも含めて見ます
-        en: "Yes, I will also look at the area around the mid-left floor."
+        en: "Yes, I'll also look at the area around the mid-left floor."
   - id: an-AR-04-floor-shoes-rows-02
     tone: serious
     when:
@@ -4271,7 +4271,7 @@ dialogues:
         en: 'Shall we check the pillar on the right once more?'
       - who: M
         text: はい　右の柱の近くも確かめます
-        en: "Yes, I will also check near the pillar on the right."
+        en: "Yes, I'll also check near the pillar on the right."
   - id: an-AR-08-floor-tile-groove-02
     tone: serious
     when:
