@@ -6374,7 +6374,7 @@ anomalies:
     camera_id: 'CAM08'
     element_id: 'CAM08-E01'
     base_photo: 'stage/public/images/cam8.webp'
-    category: ['surreal', 'environment']
+    category: ['surreal', 'environment', 'object']
     anomaly_type: 'surreal'
     phase: 'late'
     subtlety: 'medium'
@@ -6389,7 +6389,7 @@ anomalies:
     overlay_origin: '(93,2)'
     dimensions: '94x46'
     review_status: 'composited'
-    note: '小物。CAM08-E01。最近傍の既存は AR-08-light-blue-bleed（30.0px）・AR-08-vent-square（71.0px）（最終 overlay の alpha bbox 93,2–187,48 との矩形距離の実測）。大面積 AR-08-ceiling-light-grid と同じ天井面なので排他（同プレイで共存させない）。天井の面に穴が開き、あり得ない景色（上下逆さの同じ通路）が見える。生成のテイク1は穴が箱より大きく light-blue-bleed に 16px まで寄ったため、楕円を縮小して置き直し 30px を確保した（作り方は generation_prompt）。穴の周りの天井は元のまま。視認性の実測は max234・mean79.6・n25=2,755（面積 3,360 の 82%）。ワイドでは天井の埋め込み器具に見え、逆さの通路は拡大して初めて読める。ライブ blink で穴として読めなければ削除（目視で判断）。ゲーム画面とライブ blink での確認は未了。'
+    note: '小物。CAM08-E01。最近傍の既存は AR-08-light-blue-bleed（30.0px）・AR-08-vent-square（71.0px）（最終 overlay の alpha bbox 93,2–187,48 との矩形距離の実測）。大面積 AR-08-ceiling-light-grid と同じ天井面なので排他（同プレイで共存させない）。天井の面に穴が開き、あり得ない景色（上下逆さの同じ通路）が見える。生成のテイク1は穴が箱より大きく light-blue-bleed に 16px まで寄ったため、楕円を縮小して置き直し 30px を確保した（作り方は generation_prompt）。穴の周りの天井は元のまま。視認性の実測は max234・mean79.6・n25=2,755（面積 3,360 の 82%）。ワイドでは天井の埋め込み器具に見え、逆さの通路は拡大して初めて読める。ライブ blink で穴として読めなければ削除（目視で判断）。ゲーム画面とライブ blink での確認は未了。 カテゴリ追記（2026-12-19、#21）: kako の実プレイで「天井左上にある丸いミラーをオブジェクトでは不正解にされた」と報告。金属の縁を持つ楕円の盤に通路が映る合成結果は、天井に取り付けられた丸いミラー（凸面鏡）そのものに見え、Object の付箋（「床や壁、天井の物も」）に当てはまる読みが正解側に入っていなかった登録漏れ。主カテゴリ（surreal）は変えず、object を末尾に足した（docs/engine/anomaly-ledger.md の「主は変えず、不足側を後ろに足す」）。'
   - id: 'AR-08-floor-tile-upright'
     candidate_id: 'AR-08-floor-tile-upright'
     camera_id: 'CAM08'
