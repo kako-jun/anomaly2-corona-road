@@ -5,7 +5,7 @@ dialogues:
     when: { situation: hot }
     lines:
       - { who: A, text: '今夜は冴えてる　次々見える', en: "I'm sharp tonight. I keep spotting them." }
-      - { who: M, text: 'はい　いい流れですよ', en: "Yes, it's a good flow." }
+      - { who: M, text: 'はい　いい流れですよ', en: "Yes, we're on a good run." }
   - id: situation-hot-02
     tone: light
     when: { situation: hot }
@@ -36,7 +36,7 @@ dialogues:
     tone: light
     when: { situation: hot }
     lines:
-      - { who: A, text: 'ふふん　今夜はいい感じかも', en: 'Heh, tonight might feel good.' }
+      - { who: A, text: 'ふふん　今夜はいい感じかも', en: "Heh, I'm feeling good tonight." }
       - { who: M, text: 'その顔　悪くないですね', en: "That look isn't bad." }
   - id: situation-cold-01
     tone: light
@@ -68,7 +68,7 @@ dialogues:
     tone: light
     when: { situation: cold }
     lines:
-      - { who: A, text: 'あくびが出ちゃう　見つからない時間って長いね', en: 'I keep yawning. Time with nothing found is so long.' }
+      - { who: A, text: 'あくびが出ちゃう　見つからない時間って長いね', en: 'I keep yawning. Time drags when nothing turns up.' }
       - { who: M, text: '何もないなら　それが一番ですけどね', en: "If there really is nothing, that's the best outcome." }
   - id: situation-cold-06
     tone: light
@@ -150,4 +150,4 @@ dialogues:
     lines:
       - { who: A, text: 'いつの間にか１０件　数えてなかった', en: "Ten already. I wasn't counting." }
       - { who: M, text: '俺は数えてました', en: 'I was counting.' }
-      - { who: A, text: '細かい！', en: 'So particular!' }
+      - { who: A, text: '細かい！', en: 'Of course you were counting.' }

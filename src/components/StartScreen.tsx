@@ -62,7 +62,7 @@ const OVER_NOTE: Record<Language, string> = {
 }
 const OVER_WARN: Record<Language, string> = {
   ja: '見つけた異変・捜査メモなど、すべて消えます。元には戻せません。',
-  en: 'Erases everything, including found anomalies. This cannot be undone.',
+  en: 'Erases everything — found anomalies, case memos, all of it. This cannot be undone.',
 }
 
 /** The lamp beside the key: green when the key can be pressed, amber while the shift is loading. */

@@ -10,7 +10,7 @@ dialogues:
     tone: serious
     when: { stage: few }
     lines:
-      - { who: A, text: 'うそ　まだ少ししか見つけてない？　私なにしてたの', en: "No way, we have found so few? What have I been doing?" }
+      - { who: A, text: 'うそ　まだ少ししか見つけてない？　私なにしてたの', en: "No way, we've only found a few so far? What have I been doing?" }
       - { who: M, text: 'はい　記録はそうなってます　まだ時間はありますよ', en: "Yes, that's what the log says. There's still time." }
   - id: midpoint-03
     tone: serious

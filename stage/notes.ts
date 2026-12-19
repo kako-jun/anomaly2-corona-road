@@ -52,12 +52,12 @@ export const notes = {
         k(
           'start',
           '警備員室に頼んで、夜に張り込む。',
-          'I asked the guard room for a stakeout.'
+          'Asked the guard room for a stakeout.'
         ),
         k(
           'start',
           '樫原くんは、ここの警備員で監視員。',
-          'Kashihara: guard here, and the monitor.'
+          'Kashihara watches the monitors here.'
         ),
       ],
       scrib: [],

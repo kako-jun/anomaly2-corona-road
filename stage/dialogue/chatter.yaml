@@ -130,7 +130,7 @@ dialogues:
       - { who: A, text: '夜勤明けって　温かいもの食べたくならない？', en: "After a night shift, don't you want something warm to eat?" }
       - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Yes, miso soup is nice." }
       - { who: A, text: 'そうなの！　それだけのために　店を探す日もある', en: "Exactly! Some days I go looking for a place just for that." }
-      - { who: M, text: '出河さんは　食べる店を決めるのが早いですね', en: "Ms. Dekawa is quick to pick a place to eat." }
+      - { who: M, text: '出河さんは　食べる店を決めるのが早いですね', en: "You're quick to pick a place to eat, Ms. Dekawa." }
   - id: chatter-20
     tone: light
     lines:

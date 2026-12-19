@@ -159,7 +159,7 @@ dialogues:
     tone: serious
     when: { result: withdraw, quota: unmet }
     lines:
-      - { who: A, text: '撤収しよう　あと少しだった気がするのに', en: "Let's pack up. I felt like we were close, too." }
+      - { who: A, text: '撤収しよう　あと少しだった気がするのに', en: "Let's pack up. I felt like we were close." }
   - id: closing-withdraw-07
     tone: serious
     when: { result: withdraw, quota: unmet }
@@ -304,7 +304,7 @@ dialogues:
       - { who: A, text: 'やった　今夜はよくできたよね？', en: 'Yes! I did well tonight, right?' }
       - { who: M, text: 'はい　冴えてましたよ', en: 'Yes, you were sharp.' }
       - { who: A, text: 'そんなに褒めると　本気にするよ', en: "If you praise me that much I'll believe it." }
-      - { who: M, text: 'ほどほどにお願いします', en: 'Please keep it moderate.' }
+      - { who: M, text: 'ほどほどにお願いします', en: "Please don't overdo it." }
   - id: closing-dawn-32
     tone: light
     when: { result: dawn, quota: met }
@@ -370,7 +370,7 @@ dialogues:
     lines:
       - { who: M, text: '朝です　今夜は静かな夜でしたね', en: "It's morning. A quiet night, wasn't it." }
       - { who: A, text: '静かすぎて　見逃したのかも', en: 'So quiet that I may have missed something.' }
-      - { who: M, text: '静かな夜も　あっていいんですよ', en: 'Quiet nights are allowed too.' }
+      - { who: M, text: '静かな夜も　あっていいんですよ', en: 'Quiet nights are fine too.' }
   - id: closing-dawn-42
     tone: light
     when: { result: dawn, quota: unmet }
@@ -443,7 +443,7 @@ dialogues:
       - { who: A, text: 'よく見てるね', en: "You pay attention, don't you?" }
       - { who: M, text: '仕事柄です', en: "Occupational habit." }
       - { who: A, text: '１か月たったね　あの３人は　まだ帰りたくないって？', en: "It's been a month. Those three still don't want to come home?" }
-      - { who: M, text: 'はい　異変の食べ物も　効いているようです　急ぐ必要はなさそうです', en: "Yes. The food in the anomalies seems to sustain them. There's no rush." }
+      - { who: M, text: 'はい　異変の食べ物も　効いているようです　急ぐ必要はなさそうです', en: "Yes. The food from the anomalies seems to sustain them. There's no rush." }
       - { who: A, text: 'あの子は　どうしてる？', en: "How's the child doing?" }
       - { who: M, text: '窓口の人が　ついてくれています　少しずつ　話せるそうです', en: "The counselors are with the child. I hear they're slowly opening up." }
       - { who: A, text: '普通の家に戻せば解決って　決めつけなくてよかった', en: "I'm glad we didn't assume sending the child home would fix things." }
@@ -599,7 +599,7 @@ dialogues:
     when: { result: withdraw, quota: met }
     lines:
       - { who: M, text: '引き上げた記録を残しますね', en: "I'll put the pull-out in the record." }
-      - { who: A, text: '何て書こう　異変を見つけたとは書きづらい', en: "What do I say? It's hard to write that we found an oddity." }
+      - { who: A, text: '何て書こう　異変を見つけたとは書きづらい', en: "What do I say? It's hard to write that we found an anomaly." }
       - { who: M, text: '事実だけ書いておきます', en: "I'll just write down the facts." }
   - id: closing-child-withdraw-unmet-01
     tone: serious

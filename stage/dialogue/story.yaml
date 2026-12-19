@@ -51,7 +51,7 @@ dialogues:
     tone: serious
     when: { flag: reiwaPrelude }
     lines:
-      - { who: M, text: '出河さん　新しい種類の　異変が出ているような', en: "Dekawa-san, it looks like a new kind of anomaly is showing up." }
+      - { who: M, text: '出河さん　新しい種類の　異変が出ているような', en: "Ms. Dekawa, it looks like a new kind of anomaly is showing up." }
       - { who: A, text: 'うん　昭和じゃない匂いがする…', en: "Yeah. It doesn't smell like the Showa era..." }
   - id: story-reiwa-prelude-3
     tone: serious
