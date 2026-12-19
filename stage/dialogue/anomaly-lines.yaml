@@ -2665,7 +2665,7 @@ dialogues:
         en: "Well, try moving your gaze to the near-side floor."
       - who: M
         text: そうですね　まず手前の床を落ち着いて見ます
-        en: "Right. I'll first of all, calmly look at the near-side floor."
+        en: "Right. First of all, I'll calmly look at the near-side floor."
   - id: an-AR-03-sake-bottle-02
     tone: serious
     when:
@@ -3501,7 +3501,7 @@ dialogues:
         en: 'Well, move your gaze to the end of the left aisle.'
       - who: M
         text: そうですね　まず左の通路を落ち着いて見ます
-        en: "Right. I'll first of all, calmly look at the left aisle."
+        en: "Right. First of all, I'll calmly look at the left aisle."
   - id: an-AR-05-aisle-silhouette-02
     tone: serious
     when:
