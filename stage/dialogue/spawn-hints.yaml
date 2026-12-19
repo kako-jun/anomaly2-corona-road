@@ -1127,7 +1127,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-white-cap }
     lines:
-      - { who: A, text: '右寄りの奥に　目を向けてみて', en: 'Turn your eyes to the back, toward the right.' }
+      - { who: A, text: '右寄りの奥に　目を向けてみて', en: 'Look toward the back, on the right side.' }
   - id: spawn-hint-AR-03-white-cap-03
     tone: serious
     when: { anomaly: AR-03-white-cap }
