@@ -151,17 +151,21 @@ export const noiseGrain = (
 /** The grain resolution (the game's is 120x160 on a 3:4 glass; the glass here is a little narrower). */
 export const GRAIN = { w: 140, h: 198 } as const
 
-/** The wording of the share (a short sentence; no hashtags, nothing about the device): `share` in `stage/stage.config.ts`. */
+/** The wording of the share (a short sentence; nothing about the device): `share` in `stage/stage.config.ts`. */
 export const SHARE_URL = stage.site.url
 export const shareText = (lang: Language): string =>
   lang === 'en' ? stage.share.text.en : stage.share.text.ja
 
+/** The hashtag line of the share, between the sentence and the URL: `share` in `stage/stage.config.ts`. */
+export const shareHashtags = (lang: Language): string =>
+  lang === 'en' ? stage.share.hashtags.en : stage.share.hashtags.ja
+
 /**
- * What goes in the share's `text`: the sentence and the URL together, with no separate `url` (some share targets on iOS
+ * What goes in the share's `text`: the sentence, the hashtag line and the URL together, with no separate `url` (some share targets on iOS
  * drop the picture when a URL is passed beside the files; the URL in the text reaches every target).
  */
 export const shareMessage = (lang: Language): string =>
-  `${shareText(lang)}\n${SHARE_URL}`
+  `${shareText(lang)}\n${shareHashtags(lang)}\n${SHARE_URL}`
 
 export const SHARE_MIME = 'image/jpeg'
 export const SHARE_QUALITY = 0.9

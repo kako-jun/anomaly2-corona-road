@@ -59,6 +59,8 @@ export interface StageConfig {
   share: {
     /** The sentence shared with the picture, per language. */
     text: { ja: string; en: string }
+    /** The hashtag line shared between the sentence and the URL, per language. */
+    hashtags: { ja: string; en: string }
     /** The shared picture's file name; it must not give an anomaly away. */
     fileName: string
   }
