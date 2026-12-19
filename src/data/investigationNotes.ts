@@ -159,7 +159,7 @@ export const QUOTA_MET_LINES: QuotaMetLine[] = [
   kq('目がよく見えた夜だった。', 'My eyes were sharp tonight.', true),
   kq(
     'うまく見つけられて、少しうれしかった。',
-    'Found things well, and a little happy.',
+    'I did well finding them. A little happy.',
     true
   ),
 ]

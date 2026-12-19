@@ -26,7 +26,7 @@ dialogues:
     lines:
       - { who: A, text: '今の記録されちゃう？', en: "Will that go in the log?" }
       - { who: M, text: 'はい　記録には残りますよ', en: "Yes, it'll be recorded." }
-      - { who: A, text: 'うわ　見られるの恥ずかしい', en: "Ugh, it's embarrassing to be seen." }
+      - { who: A, text: 'うわ　見られるの恥ずかしい', en: "Ugh, it's embarrassing that people will see it." }
   - id: false-report-06
     tone: light
     lines:
@@ -43,7 +43,7 @@ dialogues:
     lines:
       - { who: M, text: 'はい　今のは誤報ですよ', en: "Yes, that was a false report." }
       - { who: A, text: 'そんなに淡々と　言わなくてもいいよ', en: "You don't have to say it so flatly." }
-      - { who: M, text: '結果なので', en: "It's the result." }
+      - { who: M, text: '結果なので', en: "I'm just stating the result." }
   - id: false-report-09
     tone: light
     lines:
@@ -142,7 +142,7 @@ dialogues:
     lines:
       - { who: M, text: '今のは違いますよ', en: "That one wasn't it." }
       - { who: A, text: '分かってる　ちょっと照れくさい', en: 'I know. A bit embarrassing.' }
-      - { who: M, text: '照れる出河さん　珍しいですね', en: "Ms. Dekawa embarrassed. That's rare." }
+      - { who: M, text: '照れる出河さん　珍しいですね', en: "You, embarrassed? That's rare." }
   - id: false-report-met-05
     tone: light
     when: { quota: met }
