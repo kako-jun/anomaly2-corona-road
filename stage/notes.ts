@@ -24,7 +24,7 @@ const k = (knownFrom: string, ja: string, en: string): NoteKnownPair => ({
 export const notes = {
   stages: {
     // The very first night: only what docs/corona-road/story.md says is known when the stakeout begins (the case, why she is
-    // here, who watches). Nothing that is learned by seeing an oddity or meeting a missing person.
+    // here, who watches). Nothing that is learned by seeing an anomaly or meeting a missing person.
     // This is a note of the investigation: the impressions told in the opening movie do not go into it.
     start: {
       tail: 2,
@@ -47,7 +47,7 @@ export const notes = {
         k(
           'start',
           'コロナロードの異変が、手がかりでは。',
-          'Corona Road’s oddities may be a lead.'
+          'Corona Road’s anomalies may be a lead.'
         ),
         k(
           'start',
@@ -74,7 +74,7 @@ export const notes = {
         k(
           'start',
           'コロナロードの異変が、手がかりでは。',
-          'Corona Road’s oddities may be a lead.'
+          'Corona Road’s anomalies may be a lead.'
         ),
       ],
       scrib: [],
@@ -92,7 +92,7 @@ export const notes = {
         k(
           'elder1',
           '異変でも、現実よりマシだと。',
-          'Even an oddity beats reality, they say.'
+          'Even an anomaly beats reality, they say.'
         ),
       ],
       scrib: [],
@@ -132,7 +132,7 @@ export const notes = {
         k(
           'elder3',
           '３人とも現実よりマシな優しい異変だと。',
-          'All three: a kinder oddity than reality.'
+          'All three: kinder anomaly than reality.'
         ),
         k('elder3', '残るは４人目。子供。', 'One left. The child.'),
       ],
@@ -151,7 +151,7 @@ export const notes = {
         k(
           'child',
           '子供の家の捜査は、すでに動いている。',
-          'Home inquiry already under way.'
+          'Child’s home search already under way.'
         ),
       ],
       scrib: [
@@ -166,7 +166,7 @@ export const notes = {
    * `knownFrom` gates it like every other sentence: below that stage the flag
    * stays waiting (not lost) and is shown at the first result at or after it. The stage is the earliest the existing
    * net (`LEARNED` in investigationNotes.test.ts) lets these words appear: story.md calls the shutter line a working
-   * hypothesis and names Showa as the era of the oddities without saying at which point the detective knows either,
+   * hypothesis and names Showa as the era of the anomalies without saying at which point the detective knows either,
    * so both wait for `child`; the food line rests on what the elders' state shows (`elder1`).
    */
   memoFlags: {
@@ -178,7 +178,7 @@ export const notes = {
     food: k(
       'elder1',
       '異変の食べ物は、口にして大丈夫らしい。',
-      'Oddity food seems safe to eat.'
+      'Anomaly food seems safe to eat.'
     ),
     reiwa: k(
       'child',
@@ -191,18 +191,18 @@ export const notes = {
   finalFound: k(
     'child',
     '子供を発見。家の捜査が動き出した。',
-    'Child found. Home inquiry under way.'
+    'Child found. Home search under way.'
   ),
 
   // Only reachable after the child is found (the true ending, docs/corona-road/story.md).
   ending: {
     lines: [
-      k('child', '異変を、すべて見送った。', 'Let every oddity pass.'),
+      k('child', '異変を、すべて見送った。', 'Let every anomaly pass.'),
       // The dedicated progress line of the true ending (#491): the child reached a support service.
       k(
         'child',
         '子供は、相談窓口につながった。',
-        'The child reached a support desk.'
+        'The child reached a support service.'
       ),
     ],
     // After the decision (#273, #490): things are moving toward a fix; what the family did stays unsaid.

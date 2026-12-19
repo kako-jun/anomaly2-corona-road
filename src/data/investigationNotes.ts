@@ -90,11 +90,11 @@ export interface OutcomeText {
 export const OUTCOMES: Record<Outcome, OutcomeText> = {
   newKinds: {
     lines: [
-      k('start', '今夜も異変を報告。', 'More oddities reported tonight.'),
+      k('start', '今夜も異変を報告。', 'More anomalies reported tonight.'),
       k('start', '捜査は一歩前へ。', 'One step forward.'),
     ],
     firstNight: [
-      k('start', '今夜は異変を報告。', 'Oddities reported tonight.'),
+      k('start', '今夜は異変を報告。', 'Anomalies reported tonight.'),
       k('start', '捜査は一歩前へ。', 'One step forward.'),
     ],
   },
