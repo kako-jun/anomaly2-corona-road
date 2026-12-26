@@ -11,8 +11,8 @@ export const stage = {
   slug: 'corona-road',
   title: {
     full: 'Anomaly²: Corona Road',
-    short: 'Corona Road',
-    heading: 'ANOMALY² Corona Road',
+    short: 'Anomaly²',
+    heading: 'Anomaly²: Corona Road',
     logo: '/images/logo.webp',
     openingMovie: '/video/opening.mp4',
     openingSubtitles: [

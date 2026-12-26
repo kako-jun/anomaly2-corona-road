@@ -94,7 +94,7 @@ STAGE_DIR=starter npm run check   # starter/ の全検査
 
 ### `index.html` の穴埋め
 
-`index.html` は舞台によらず1つで、タイトルとアイコンは設定から入る（`src/utils/stageHtml.ts`）: `%STAGE_TITLE%`、`%STAGE_ICON_*%`（favicon 32 / 16・iOS 用）、`%STAGE_LOGO%`、`%STAGE_MODEL_PLATE%`、`%STAGE_STORY_SKETCHES%`（物語の人物の似顔絵の先読みリンク。`story` の人物ごとに1本。`story: null` の舞台では出ない）。
+`index.html` は舞台によらず1つで、タイトルとアイコンは設定から入る（`src/utils/stageHtml.ts`）: `%STAGE_TITLE%`、`%STAGE_SHORT_TITLE%`（iOS のホーム画面の名前）、`%STAGE_ICON_*%`（favicon 32 / 16・iOS 用）、`%STAGE_LOGO%`、`%STAGE_MODEL_PLATE%`、`%STAGE_STORY_SKETCHES%`（物語の人物の似顔絵の先読みリンク。`story` の人物ごとに1本。`story: null` の舞台では出ない）。
 
 ## 5. 物語を足す（`story` が `null` でないとき）
 

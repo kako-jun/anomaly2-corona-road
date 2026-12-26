@@ -2,6 +2,8 @@
 
 このリポジトリが今出している舞台「Anomaly²: Corona Road」の、コンセプト・空気・実装の経緯・調整値。エンジンの仕様は [`../engine/game-spec.md`](../engine/game-spec.md)、物語・設定の正本は [`story.md`](story.md)。ここに書いたものは、別の舞台では置き換わる。
 
+ホーム画面（インストール後）に出る名前は「Anomaly²」（`stage/stage.config.ts` の `title.short`）。作品名の表記は「Anomaly²: <副題>」（上付き数字、半角コロンと半角スペース）で、`Anomaly2`・ハイフン区切りは使わない。
+
 ## ゲームコンセプト
 
 **Anomaly²: Corona Road** is an anomaly detection horror game set in an underground shopping corridor in Japan. The core concept is a meta-horror experience where the rules of anomaly detection themselves break down in later stages.
