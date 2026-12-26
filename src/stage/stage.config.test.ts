@@ -181,6 +181,10 @@ describe('the stage name is written only in the stage settings', () => {
     // the title photo and the model plate come from the settings too (%STAGE_LOGO%, %STAGE_MODEL_PLATE%)
     const page = fillStageHtml(html, stage as StageConfig)
     expect(page).toContain(`href="${stage.title.logo}"`)
+    // iOS takes the home-screen name from this meta: the short name, as in the manifest
+    expect(page).toContain(
+      `<meta name="apple-mobile-web-app-title" content="${stage.title.short}" />`
+    )
     expect(page).toContain(`href="${stage.modelPlate.image}"`)
     expect(html).not.toContain(stage.title.logo)
     expect(html).not.toContain(stage.modelPlate.image)
@@ -208,6 +212,7 @@ describe('the stage name is written only in the stage settings', () => {
       '%STAGE_ICON_APPLE%',
       '%STAGE_LOGO%',
       '%STAGE_MODEL_PLATE%',
+      '%STAGE_SHORT_TITLE%',
       '%STAGE_STORY_SKETCHES%',
       '%STAGE_TITLE%',
     ])
