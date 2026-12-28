@@ -217,7 +217,11 @@ const glassClip = (ctx: CanvasRenderingContext2D, g: Rect) => {
   ctx.clip()
 }
 
-/** The soft glow of the bright parts (`.glow`: the photo blurred, 35% screen); a small copy scaled up is the blur. */
+/**
+ * The soft glow of the bright parts (`.glow`: the photo with its overlay, blurred, 35% screen); a small copy scaled
+ * up is the blur. The overlay goes into the small copy too, so its spot glows like its surroundings (#34). The photo
+ * is shrunk from the same image either way: shrinking a composed canvas instead samples differently in Chromium.
+ */
 const drawGlow = (
   ctx: CanvasRenderingContext2D,
   create: CanvasFactory,
@@ -231,6 +235,15 @@ const drawGlow = (
   const sctx = small.getContext('2d')
   if (!sctx) return
   sctx.drawImage(src.photo, 0, 0, small.width, small.height)
+  if (src.overlay) {
+    const r = overlayRect(src.overlay, src.photoW, src.photoH, {
+      x: 0,
+      y: 0,
+      w: small.width,
+      h: small.height,
+    })
+    if (r) sctx.drawImage(src.overlay.image, r.x, r.y, r.w, r.h)
+  }
   ctx.save()
   ctx.imageSmoothingEnabled = true
   ctx.globalAlpha = 0.35
@@ -360,8 +373,8 @@ const drawOsd = (ctx: CanvasRenderingContext2D, g: Rect, label: string) => {
 }
 
 /**
- * Draws the shared picture and returns its canvas. Order: dark ground, then inside the glass the photo, its glow, the
- * overlay, the OSD, the grain, the scan lines and the veil, and last the frame over everything (its transparent
+ * Draws the shared picture and returns its canvas. Order: dark ground, then inside the glass the photo, the overlay, the
+ * glow of both, the OSD, the grain, the scan lines and the veil, and last the frame over everything (its transparent
  * opening shows the glass; its solid part hides the glass's rim).
  */
 export const composeShareImage = (
@@ -387,7 +400,6 @@ export const composeShareImage = (
   ctx.filter = 'saturate(0.9)'
   ctx.drawImage(src.photo, photo.x, photo.y, photo.w, photo.h)
   ctx.restore()
-  drawGlow(ctx, create, src, photo)
   if (src.overlay) {
     const r = overlayRect(src.overlay, src.photoW, src.photoH, photo)
     if (r) {
@@ -397,6 +409,7 @@ export const composeShareImage = (
       ctx.restore()
     }
   }
+  drawGlow(ctx, create, src, photo)
   drawNoise(ctx, create, g, makeRng(src.seed))
   drawScan(ctx, g)
   drawVeil(ctx, g)

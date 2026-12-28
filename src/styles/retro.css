@@ -61,11 +61,20 @@
   -webkit-user-drag: none;
 }
 
-.pic img.glow {
+/* The glow (GlowLayer, #34): blur and blend on the box, so the photo and the overlay inside it are composed first. */
+.pic .glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   filter: brightness(var(--bri, 1)) contrast(var(--con, 1)) blur(7px)
     saturate(1.3);
   opacity: 0.35;
   mix-blend-mode: screen;
+}
+
+/* the knobs are applied once, by the box */
+.pic .glow img {
+  filter: none;
 }
 
 @keyframes flick {
