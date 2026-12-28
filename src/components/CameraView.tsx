@@ -13,6 +13,7 @@ import { FeedGlitchKind } from '../utils/feedGlitch'
 import { isFigureKind } from '../utils/feedSprites'
 import { FeedGlitchFilters } from './FeedGlitchFilters'
 import { FeedFigure, FlickerPatch } from './FeedSprites'
+import { GlowLayer, overlayStyle } from './GlowLayer'
 import { GlitchCanvas } from './GlitchCanvas'
 import { NoiseCanvas } from './NoiseCanvas'
 import '../styles/feedGlitch.css'
@@ -197,7 +198,7 @@ export const CameraView = ({
     if (!ready) return
     let cancelled = false
     // A rejected decode (a broken picture) counts as done: it must not hold the camera. Only the base photo and the
-    // overlay are waited for; the glow copy of the photo is the same resource, so it is decoded by then.
+    // overlay are waited for; the glow copies of both are the same resources, so they are decoded by then.
     const decoded = (img: HTMLImageElement | null) =>
       Promise.resolve(img?.decode?.()).catch(() => {})
     void Promise.all([
@@ -255,15 +256,6 @@ export const CameraView = ({
                 onLoad={e => readSize(e.currentTarget)}
               />
               <FlickerPatch kind={feedGlitch} cameraId={camera.id} />
-              {/* glow sits right above the base photo and BELOW the overlay: its blur would otherwise
-                  ghost the original object that the overlay replaces. */}
-              <img
-                className="glow"
-                src={camera.image}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-              />
               {anomalyHere && overlay && placement && (
                 <img
                   key={anomalyHere.id}
@@ -273,14 +265,17 @@ export const CameraView = ({
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  style={{
-                    left: `${placement.left}%`,
-                    top: `${placement.top}%`,
-                    width: `${placement.width}%`,
-                    height: `${placement.height}%`,
-                  }}
+                  style={overlayStyle(placement)}
                 />
               )}
+              <GlowLayer
+                image={camera.image}
+                overlay={
+                  overlay && placement
+                    ? { url: overlay.url, ...placement }
+                    : undefined
+                }
+              />
               <FeedFigure kind={feedGlitch} cameraId={camera.id} />
               {feedGlitch === 'ghost' && (
                 <img

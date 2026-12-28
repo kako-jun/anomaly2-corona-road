@@ -264,7 +264,7 @@ describe('CameraView anomaly overlay', () => {
     expect(overlayOf(container)).toBeNull()
   })
 
-  it('is a decorative, non-draggable image in the DOM order base < glow < overlay', () => {
+  it('is a decorative, non-draggable image in the DOM order base < overlay < glow', () => {
     loaded.add('/images/cam1.webp')
     const { container } = render(
       <CameraView {...props({ anomalyHere: anomaly1 })} />
@@ -274,11 +274,16 @@ describe('CameraView anomaly overlay', () => {
     expect(o).toHaveAttribute('aria-hidden', 'true')
     expect(o).toHaveAttribute('draggable', 'false')
     expect(o).toHaveClass('overlay')
-    // base < glow < overlay: the glow must not ghost the object the overlay replaces
-    const glow = o.previousElementSibling as HTMLElement
+    // base < overlay < glow, and the glow is made of photo AND overlay (#34): otherwise the overlay's spot is darker
+    expect(o.previousElementSibling).toBe(baseOf(cams[0]))
+    const glow = o.nextElementSibling as HTMLElement
     expect(glow).toHaveClass('glow')
-    expect(glow.previousElementSibling).toBe(baseOf(cams[0]))
-    expect(o.nextElementSibling).toBeNull()
+    const [photo, copy, ...rest] = Array.from(glow.querySelectorAll('img'))
+    expect(rest).toHaveLength(0)
+    expect(photo).toHaveAttribute('src', '/images/cam1.webp')
+    expect(copy).toHaveAttribute('src', o.getAttribute('src'))
+    expect(copy.getAttribute('style')).toBe(o.getAttribute('style'))
+    expect(glow.nextElementSibling).toBeNull()
   })
 
   it('removes the overlay when the anomaly is resolved', () => {

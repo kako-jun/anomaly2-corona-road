@@ -6,6 +6,7 @@ import { cx } from '../utils/cx'
 import { syncAnimations } from '../utils/syncAnimations'
 import { FeedGlitchKind } from '../utils/feedGlitch'
 import { FeedFigure, FlickerPatch } from './FeedSprites'
+import { GlowLayer, overlayStyle } from './GlowLayer'
 import { GlitchCanvas } from './GlitchCanvas'
 import { NoiseCanvas } from './NoiseCanvas'
 
@@ -92,24 +93,19 @@ export const Loupe = ({
       <div className="loupe__frame" style={frameStyle}>
         <img src={image} alt="" draggable={false} />
         <FlickerPatch kind={feedGlitch} cameraId={cameraId} />
-        <img className="glow" src={image} alt="" draggable={false} />
-        <FeedFigure kind={feedGlitch} cameraId={cameraId} />
-        {feedGlitch === 'ghost' && (
-          <img className="ghost" src={image} alt="" draggable={false} />
-        )}
         {overlay && (
           <img
             className="overlay"
             src={overlay.url}
             alt=""
             draggable={false}
-            style={{
-              left: `${overlay.left}%`,
-              top: `${overlay.top}%`,
-              width: `${overlay.width}%`,
-              height: `${overlay.height}%`,
-            }}
+            style={overlayStyle(overlay)}
           />
+        )}
+        <GlowLayer image={image} overlay={overlay} />
+        <FeedFigure kind={feedGlitch} cameraId={cameraId} />
+        {feedGlitch === 'ghost' && (
+          <img className="ghost" src={image} alt="" draggable={false} />
         )}
       </div>
       {(feedGlitch === 'letterbox' || feedGlitch === 'heavyvignette') && (

@@ -49,11 +49,18 @@
   height: auto;
   object-fit: fill;
 }
-.loupe__frame img.glow {
+/* the glow box (GlowLayer, #34), like .pic .glow with the blur magnified */
+.loupe__frame .glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   filter: brightness(var(--bri, 1)) contrast(var(--con, 1))
     blur(calc(7px * var(--zoom, 1))) saturate(1.3);
   opacity: 0.35;
   mix-blend-mode: screen;
+}
+.loupe__frame .glow img {
+  filter: none;
 }
 
 /* monitor-sized glitch layers that follow the held spot (letterbox bars, heavy vignette): left/top inline */
