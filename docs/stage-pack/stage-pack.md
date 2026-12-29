@@ -150,7 +150,7 @@ STAGE_DIR=starter npm run check   # starter/ の全検査
 | `test-engine`        | Tests that do not read the default pack (stage/) (the engine's and the pack's own) | 別のパック、または `STAGE_TESTS=engine`    |
 | `composite-selftest` | Selftest of composite-polygon.py                                                   | いつも                                     |
 | `bezel`              | Monitor frame picture vs CSS opening and clip-path                                 | いつも                                     |
-| `bezel-overlays`     | No image anomaly under the area the monitor frame hides (#457)                     | いつも                                     |
+| `bezel-overlays`     | No image anomaly more than 50% hidden by the monitor frame (#457)                  | いつも                                     |
 | `note-fonts`         | Note fonts have every listed character                                             | いつも                                     |
 | `build`              | Type check & build                                                                 | いつも                                     |
 

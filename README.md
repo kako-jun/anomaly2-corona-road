@@ -90,7 +90,7 @@ npm run check       # 全検査（lint・各種検査・テスト・ビルド。
 npm test            # Vitest（1回実行）
 npm run test:watch  # Vitest（監視）
 npm run check:bezel # モニター枠画像の透明開口と retro.css の数値群・clip-path の一致検査（要 uv）
-npm run check:bezel-overlays # 画像異変の overlay がモニター枠の隠れ領域に入っていないかの検査（要 uv。#457）
+npm run check:bezel-overlays # 画像異変の overlay がモニター枠に 50% を超えて隠れていないかの検査（要 uv。#457）
 npm run check:note-fonts # 捜査メモのフォントが字の一覧の全字を持つかの検査（要 uv）
 npm run check:scroll # 画面下端より先へスクロールできないことの検査（vh を使うと失敗。要 uv と Chromium、CI 未接続）
 ```

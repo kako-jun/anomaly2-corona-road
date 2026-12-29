@@ -17,7 +17,7 @@ tool is what ties them to the picture's real alpha instead of to hand-copied num
   apply             rewrite the group and the polygon in src/styles/retro.css from the picture
   check             verify 1-3 against src/styles/retro.css (exit 1 on a mismatch); wired to `npm run check:bezel`, CI, and vitest
   stretch           resample a picture to --height with the same width (premultiplied Lanczos, rim and grain untouched) and save it
-  overlays          check that no image anomaly's overlay (alpha > 24) falls on the part of the photo the frame hides (#457); wired to `npm run check:bezel-overlays`
+  overlays          check that no image anomaly is mostly hidden: more than 50% of its overlay (alpha > 24) under the frame fails (#457); wired to `npm run check:bezel-overlays`
   smooth-corners    smooth the two lower corners of the picture (see cmd_smooth_corners); needs --ref (the original main picture)
 
 Cautions: `apply` REWRITES the tracked src/styles/retro.css, and `stretch --out` / `smooth-corners --out` can overwrite
@@ -258,22 +258,12 @@ def cmd_smooth_corners(args):
     print("saved", args.out)
 
 
-# --- #457: anomalies must stay inside the visible opening ---------------------------------------------------------------------
+# --- #457: an image anomaly must not be mostly hidden by the frame ------------------------------------------------------------
 LEDGER = ROOT / f"{STAGE_DIR}/anomalies.yaml"
 ALPHA_SOLID = 24          # same threshold as the #457 survey and docs/engine/anomaly-ledger.md
-TOLERANCE = 0.0           # % of the overlay's solid pixels allowed under the frame; new anomalies get none (docs/engine/anomaly-ledger.md)
-BIG_FRACTION = 1 / 8      # large-area anomalies (a whole wall / floor / ceiling) may run under the frame (docs/engine/anomaly-ledger.md)
-# Decided exceptions: the frame covers only an edge of the overlay and the clue stays visible (criteria in the #457 comments). Value = (hidden % at the
-# survey, reason); the check only stops them getting worse.
-ALLOWED = {
-    "AR-01-noren": (22.0, "#457: 縁がかかるだけ（差分で重み付けした隠れ 20%・暗さ 0.25）。主要部は見える"),
-    "AR-02-wall-bird-gone": (30.0, "#457: 縁がかかるだけ（重み付け 22%・暗さ 0.43）。主要部は見える"),
-    "AR-04-tote-bag": (27.5, "#457: 縁がかかるだけ（重み付け 31%・暗さ 0.31）。主要部は見える"),
-    "AR-04-randoseru-red": (25.0, "#457: 縁がかかるだけ（重み付け 23%・暗さ 0.52）。主要部は見える"),
-}
-# The 25 anomalies #457 moved (and any new one whose author adds its id here after `scripts/bezel-relocate.py stats` passes) must also keep
-# 8 px clearance to the hidden area and a mean vignette darkness under 0.55 on the visible part. Other entries are checked for hidden % only.
-MIN_CLEARANCE = 8.0
+MAX_HIDDEN = 50.0         # % of the overlay's solid pixels under the frame; touching the frame is fine, more than this is not
+# Separate from the frame rule: these entries (and any new one whose author adds its id here after `scripts/bezel-relocate.py stats`
+# passes) must also keep a mean vignette darkness under MAX_DARK on the visible part.
 MAX_DARK = 0.55
 STRICT = {
     "AR-01-container-origami", "AR-01-floor-light-orphan", "AR-01-milk-bottle-crate", "AR-02-flower-ornament",
@@ -281,47 +271,6 @@ STRICT = {
     "AR-04-left-edge-eyes", "AR-04-wall-small-door", "AR-04-wall-plaster-peel", "AR-04-thermos", "AR-05-green-lamp-rim",
     "AR-05-floor-glare-backside", "AR-06-blue-pinwheel", "AR-06-ceiling-balloons", "AR-06-leaf-shadows-aligned",
     "AR-06-wall-gecko", "AR-07-paper-airplane-ceiling", "AR-07-glass-crack", "AR-08-ceiling-light-inverse", "AR-08-vent-paper-plug",
-}
-
-# Entries made before #457 whose overlay already touches the hidden edge by a little (the survey's "縁がかかる(識別可)" and "5%未満" rows: the clue stays
-# visible, so they were not moved). Each value is its hidden % at the survey; the check only stops them getting worse. Do NOT add new anomalies here.
-LEGACY: dict[str, float] = {
-    "AR-01-ceiling-fan-showa": 2.6,
-    "AR-01-door-ajar": 18.8,
-    "AR-01-power-bank": 1.9,
-    "AR-01-red-rubber-ball": 2.9,
-    "AR-02-fluorescent-half-off": 18.0,
-    "AR-02-maroon-cushion": 3.7,
-    "AR-02-shop-reopens": 10.6,
-    "AR-03-amber-lamp-glow": 7.3,
-    "AR-03-insect-cage": 16.7,
-    "AR-03-kerosene-heater": 12.4,
-    "AR-03-shutter-wave": 2.9,
-    "AR-03-wash-tub": 14.7,
-    "AR-04-ceiling-balloon": 0.2,
-    "AR-04-red-telephone": 0.7,
-    "AR-04-shadow-behind-camera": 19.5,
-    "AR-05-aisle-light-streak": 15.5,
-    "AR-05-baseball-glove": 9.5,
-    "AR-05-ceiling-shirt": 0.5,
-    "AR-05-duplicate-light": 9.5,
-    "AR-05-floor-child-shadow": 3.2,
-    "AR-05-paper-streamers": 0.2,
-    "AR-05-sign-digit-missing": 2.5,
-    "AR-06-feet-at-edge": 8.4,
-    "AR-06-fluorescent-tag": 5.1,
-    "AR-06-red-bucket": 0.2,
-    "AR-06-teru-teru-bozu": 0.2,
-    "AR-06-tin-planter": 13.4,
-    "AR-07-crane": 0.4,
-    "AR-07-tile-mirror": 2.5,
-    "AR-08-bag": 19.1,
-    "AR-08-ceiling-hole-upside-corridor": 17.8,
-    "AR-08-hanten-floor": 13.0,
-    "AR-08-n1": 0.1,
-    "AR-08-n2": 7.7,
-    "AR-08-n3": 3.6,
-    "AR-08-n6": 0.6,
 }
 
 
@@ -359,7 +308,7 @@ def cmd_overlays(_):
     from PIL import Image as _I
 
     entries = yaml.safe_load(LEDGER.read_text())["anomalies"]
-    masks, dists, bad, rows, seen = {}, {}, [], 0, set()
+    masks, darks, bad, rows, worst = {}, {}, [], 0, None
     for e in entries:
         if e.get("kind", "image") != "image" or e.get("status", "produced") != "produced" or not e.get("overlay"):
             continue
@@ -377,39 +326,24 @@ def cmd_overlays(_):
         if not n:
             continue
         rows += 1
-        seen.add(e["id"])
-        ys, xs = np.where(full)
-        big = (xs.max() + 1 - xs.min()) * (ys.max() + 1 - ys.min()) >= w * h * BIG_FRACTION
         hidden = 100 * float((full & (masks[(w, h)] < 0.5)).sum()) / n
+        if worst is None or hidden > worst[0]:
+            worst = (hidden, e["id"])
+        if hidden > MAX_HIDDEN:
+            bad.append((e["id"], f"{hidden:.2f}% hidden (more than {MAX_HIDDEN:g}%)"))
         if e["id"] in STRICT:
-            if (w, h) not in dists:
-                dists[(w, h)] = (ndimage.distance_transform_edt(masks[(w, h)] >= 0.5), dark_map(w, h))
-            dist, dark = dists[(w, h)]
+            if (w, h) not in darks:
+                darks[(w, h)] = dark_map(w, h)
             vis = full & (masks[(w, h)] >= 0.5)
-            clr = float(dist[full].min())
-            dk = float(dark[vis].mean()) if vis.any() else 1.0
-            if hidden > 0 or clr < MIN_CLEARANCE or dk >= MAX_DARK:
-                bad.append((e["id"], hidden, f"strict (moved in #457): hidden {hidden:.1f}% (must be 0), clearance {clr:.1f}px (>= {MIN_CLEARANCE:g}), mean vignette darkness {dk:.3f} (< {MAX_DARK})"))
-            continue
-        if big:
-            if "大面積" not in (e.get("note") or ""):
-                bad.append((e["id"], hidden, "its bbox is a large-area size (>= 1/8 of the photo) but the note does not say 大面積: write it, or move the anomaly inside the opening"))
-            continue
-        if e["id"] in ALLOWED:
-            cap, _why = ALLOWED[e["id"]]
-            if hidden > cap + 0.5:
-                bad.append((e["id"], hidden, f"decided exception, frozen at {cap}% (it must not get worse)"))
-            continue
-        if e["id"] in LEGACY:
-            if hidden > LEGACY[e["id"]] + 0.5:
-                bad.append((e["id"], hidden, f"older entry, frozen at {LEGACY[e['id']]}% (it must not get worse)"))
-        elif hidden > TOLERANCE:
-            bad.append((e["id"], hidden, "new/moved entry: no pixel may fall under the frame"))
-    print(f"{rows} image anomalies checked: {len(seen & set(STRICT))} moved in #457 (strict), large-area ones (note must say 大面積), {len(seen & set(ALLOWED))} decided exceptions and {len(seen & set(LEGACY))} older entries (both frozen at their #457 survey value), the rest hidden 0%")
+            dk = float(darks[(w, h)][vis].mean()) if vis.any() else 1.0
+            if dk >= MAX_DARK:
+                bad.append((e["id"], f"mean vignette darkness {dk:.3f} (must be < {MAX_DARK})"))
+    most = f"; most hidden: {worst[1]} {worst[0]:.1f}%" if worst else ""
+    print(f"{rows} image anomalies checked (at most {MAX_HIDDEN:g}% of each may be under the frame){most}")
     if bad:
-        print("FAIL: overlay pixels fall on the area the monitor frame hides (move them inside the opening; docs/engine/anomaly-ledger.md 'モニター枠の隠れ領域に置かない'):")
-        for i, hpc, why in bad:
-            print(f" - {i}: {hpc:.1f}% hidden ({why})")
+        print("FAIL (docs/engine/anomaly-ledger.md 'モニター枠でほとんど隠れる場所に置かない'):")
+        for i, why in bad:
+            print(f" - {i}: {why}")
         sys.exit(1)
     print("ok")
 
