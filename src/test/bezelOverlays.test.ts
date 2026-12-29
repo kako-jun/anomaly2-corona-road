@@ -32,15 +32,11 @@ const overlay = (
   return Buffer.concat([head, body])
 }
 
-/**
- * One anomaly at (0, top): columns 0..hidden-1 lie under the left band of the frame, `visible` columns from x = 300 show.
- * `extra` adds one more hidden pixel.
- */
-const run = (o: {
-  hidden: number
-  visible: number
-  rows: number
-  extra?: boolean
+/** Runs the script on a pack holding one anomaly. */
+const check = (entry: {
+  id: string
+  origin: string
+  overlay: Buffer
   note?: string
 }) => {
   const dir = mkdtempSync(join(tmpdir(), 'bezel-overlays-'))
@@ -61,25 +57,17 @@ const run = (o: {
       Buffer.alloc(W * H * 3),
     ])
   )
-  writeFileSync(
-    join(dir, 'stage/overlay.tga'),
-    overlay(
-      300 + o.visible,
-      o.rows,
-      (x, y) =>
-        x < o.hidden || x >= 300 || (!!o.extra && x === o.hidden && y === 0)
-    )
-  )
+  writeFileSync(join(dir, 'stage/overlay.tga'), entry.overlay)
   writeFileSync(
     join(dir, 'stage/anomalies.yaml'),
     JSON.stringify({
       anomalies: [
         {
-          id: 'XX-01',
+          id: entry.id,
           base_photo: 'stage/photo.ppm',
           overlay: 'stage/overlay.tga',
-          overlay_origin: '0, 300',
-          note: o.note ?? '',
+          overlay_origin: entry.origin,
+          note: entry.note ?? '',
         },
       ],
     })
@@ -91,6 +79,29 @@ const run = (o: {
   )
   return { status: r.status, out: r.stdout + r.stderr }
 }
+
+/**
+ * One anomaly at (0, 300): columns 0..hidden-1 lie under the left band of the frame, `visible` columns from x = 300 show.
+ * `extra` adds one more hidden pixel.
+ */
+const run = (o: {
+  hidden: number
+  visible: number
+  rows: number
+  extra?: boolean
+  note?: string
+}) =>
+  check({
+    id: 'XX-01',
+    origin: '0, 300',
+    note: o.note,
+    overlay: overlay(
+      300 + o.visible,
+      o.rows,
+      (x, y) =>
+        x < o.hidden || x >= 300 || (!!o.extra && x === o.hidden && y === 0)
+    ),
+  })
 
 afterEach(() => {
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true })
@@ -118,6 +129,34 @@ describe.skipIf(!hasUv)('bezel-frame.py overlays: hidden share', () => {
 
   it('asks nothing extra of a large-area overlay at 50%', () => {
     const r = run({ hidden: 10, visible: 10, rows: 500 })
+    expect(r.status, r.out).toBe(0)
+  }, 120_000)
+})
+
+// One visible pixel on the diagonal towards the top left corner: (72, 96) has darkness 0.549, (71, 95) has 0.553.
+describe.skipIf(!hasUv)('bezel-frame.py overlays: vignette darkness', () => {
+  const dot = (id: string, origin: string) =>
+    check({
+      id,
+      origin,
+      overlay: overlay(10, 10, (x, y) => x === 0 && y === 0),
+    })
+  const strict = 'AR-01-container-origami'
+
+  it('accepts a STRICT entry just under 0.55', () => {
+    const r = dot(strict, '72, 96')
+    expect(r.out).toContain(`most hidden: ${strict} 0.0%`)
+    expect(r.status, r.out).toBe(0)
+  }, 120_000)
+
+  it('rejects a STRICT entry just over 0.55', () => {
+    const r = dot(strict, '71, 95')
+    expect(r.out).toContain(`${strict}: mean vignette darkness 0.553`)
+    expect(r.status, r.out).toBe(1)
+  }, 120_000)
+
+  it('does not check the darkness of an entry outside STRICT', () => {
+    const r = dot('XX-01', '71, 95')
     expect(r.status, r.out).toBe(0)
   }, 120_000)
 })

@@ -89,7 +89,7 @@ stage/
 
 - **モニター枠でほとんど隠れる場所に置かない**（#457）: モニター枠のため、写真の左右は約19px切れ、四隅は大きな角丸で隠れる（見える割合は約89.5%）。枠にかかることは違反ではない。枠でほとんど隠れることが違反で、画像異変の overlay の alpha（>24）の画素のうち枠の隠れ領域に入る割合が **50% を超えたら違反、50% 以下は合格**。大面積の異変も含めて全画像異変に一律で適用し、例外は無い。
 
-  枠の隠れとは別の基準として、見える部分のビネット暗さ（`.vignette` と `.glass::before` の合成）の平均が 0.55 未満の場所に置く。測定は `.vignette` を既定の 0.55 で計算する（`vignetteEdge` で緩めたカメラでは実際より暗め＝厳しい側になる）。測定は `uv run scripts/bezel-relocate.py stats --overlay <webp> --cam N --origin x,y`（hidden / clearance / dark）。
+  枠の隠れとは別の基準として、見える部分のビネット暗さ（`.vignette` と `.glass::before` の合成）の平均が 0.55 未満の場所に置く。測定は `.vignette` を既定の 0.55 で計算する（`vignetteEdge` で緩めたカメラでは実際より暗め＝厳しい側になる）。測定は `uv run scripts/bezel-relocate.py stats --overlay <webp> --cam N --origin x,y`（hidden / clearance / dark。clearance は参考値で、合否に使わない）。
 
   **機械検査**: `npm run check:bezel-overlays`（`scripts/bezel-frame.py overlays`。CI と vitest でも実行）。見るのは次のとおり:
   - 全件: 隠れ % が 50 以下。解析は `.glass` の clip-path（`src/styles/retro.css`。`scripts/bezel-frame.py check` が画像の透過との一致を保つ）が正本。
