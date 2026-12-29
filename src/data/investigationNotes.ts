@@ -149,17 +149,17 @@ const kq = (ja: string, en: string, claimsFind?: true): QuotaMetLine => ({
 })
 
 export const QUOTA_MET_LINES: QuotaMetLine[] = [
-  kq('今夜は、手応えがあった。', 'Felt a solid hit tonight.', true),
+  kq('今夜は、手応えがあった。', 'Felt we were onto something tonight.', true),
   kq('見ていてよかった夜だった。', 'A night that made the watching worth it.'),
   kq('朝まで、いい夜だった。', 'A good night, all the way to morning.'),
   kq(
     '少しうれしい、気分のいい夜だった。',
-    'A good-feeling night. A little happy.'
+    'A nice night. I was a little happy.'
   ),
   kq('目がよく見えた夜だった。', 'My eyes were sharp tonight.', true),
   kq(
     'うまく見つけられて、少しうれしかった。',
-    'I did well finding them. A little happy.',
+    'Spotting them made me a little happy.',
     true
   ),
 ]
@@ -188,7 +188,7 @@ export const LABELS = {
   stampBefore: { ja: '前回まで', en: 'SO FAR' },
   stampAfter: { ja: '今夜の捜査', en: 'TONIGHT' },
   stampDawn: { ja: '夜明け', en: 'DAWN' },
-  stampWithdraw: { ja: '撤収', en: 'WITHDRAWN' },
+  stampWithdraw: { ja: '撤収', en: 'CALLED OFF' },
   slot: (n: number): Pair => ({
     ja: `${toFullWidthDigits(n)}人目`,
     en: `#${n}`,
@@ -210,7 +210,7 @@ export const LABELS = {
   }),
   shiftWithdrew: (clock: string): Pair => ({
     ja: `${toFullWidthDigits(clock)}で撤収`,
-    en: `Withdrew at ${clock}`,
+    en: `Left at ${clock}`,
   }),
   rowTotal: { ja: '延べ', en: 'Total' },
   rowKinds: { ja: '見つけた種類', en: 'Kinds' },

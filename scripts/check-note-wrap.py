@@ -16,7 +16,7 @@ fixed 340x620, so the result does not depend on the screen), in Japanese and Eng
   - a line starts with a closing mark / small kana (kinsoku),
   - the end-of-night memo, rendered for real with the two memo lines of #325 (a hypothesis and an anomaly's one-liner),
     overflows the sheet or the ruled area at any stage, in either language, or a memo line is missing from it,
-  - a stamp collides with the night number, the title or the first sketch frame (WITHDRAWN at its longest).
+  - a stamp collides with the night number, the title or the first sketch frame (CALLED OFF at its longest).
   - the memo scribble of #325 (an anomaly's one-liner with its `memo_image`) is not exactly where it should be: every
     ledger scribble is rendered with the longest one-liner at the worst stage (6 synopsis lines: the longest a night with a scribble shows, #520; the widest scribble under them),
     and the squarest (largest) one at every stage / size / language; it must load, stay inside the ruled sheet, clear the

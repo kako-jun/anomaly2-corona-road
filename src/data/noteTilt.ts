@@ -8,7 +8,7 @@ export const TILT = {
   tape: -6.4, // tape: 3..8 degrees
   night: 1.4, // the night number written top right
   stamp: -3.4, // the small red stamp (SO FAR / TONIGHT)
-  stampBig: 2.7, // the big red stamp (DAWN / WITHDRAWN)
+  stampBig: 2.7, // the big red stamp (DAWN / CALLED OFF)
   tag: -4.6, // the red "found" tag
   scrib: [-3.81, -2.95, -2.25], // the blue scribbles, one angle per line (each line is turned as a whole, glyphs and all). The first was -4.0, then -3.85: the longest line (the full-width ？ of #334 widened it) ended 0.1px past the rule tolerance (check:note-wrap RULEFIT)
   action: -1.35, // the handwritten action at the bottom right ("Start the shift →")

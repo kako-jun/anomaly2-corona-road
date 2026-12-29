@@ -89,7 +89,7 @@ dialogues:
     when: { result: dawn, quota: met }
     lines:
       - { who: A, text: '夜勤明け　温かいもの食べたくなるね', en: "I always want something warm after a night shift." }
-      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Miso soup would be nice." }
+      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Yes, miso soup would be nice." }
       - { who: A, text: '今朝もそれにしようかな', en: "Maybe I'll have that again this morning." }
   - id: closing-dawn-15
     tone: light
@@ -275,21 +275,21 @@ dialogues:
     when: { result: dawn, quota: met }
     lines:
       - { who: A, text: 'さて　今夜の成果を報告しに行こうか', en: "Well, shall we go report tonight's results?" }
-      - { who: M, text: 'はい　堂々と持っていけますよ', en: 'Yes, we can carry them in with confidence.' }
+      - { who: M, text: 'はい　堂々と持っていけますよ', en: 'Yes, we can hand them in with our heads held high.' }
   - id: closing-dawn-28
     tone: light
     when: { result: dawn, quota: met }
     lines:
-      - { who: A, text: '眠い　でも嬉しい朝だね', en: "Sleepy, but it's a happy morning." }
+      - { who: A, text: '眠い　でも嬉しい朝だね', en: "I'm sleepy, but it's a happy morning." }
       - { who: M, text: 'いい夜でしたからね', en: 'It was a good night.' }
       - { who: A, text: 'また明日もこの調子でいこう', en: "Let's keep this up tomorrow too." }
   - id: closing-dawn-29
     tone: light
     when: { result: dawn, quota: met }
     lines:
-      - { who: M, text: '朝です　今夜はよく見えてましたね', en: "It's morning. You were seeing well tonight." }
+      - { who: M, text: '朝です　今夜はよく見えてましたね', en: "It's morning. Your eyes were sharp tonight." }
       - { who: A, text: '自分でも手応えあった　悪くない気分', en: "I felt it too. Feels pretty good." }
-      - { who: M, text: '次の夜も期待してます', en: "I'm counting on the next night too." }
+      - { who: M, text: '次の夜も期待してます', en: "I'm counting on you again tomorrow night." }
   - id: closing-dawn-30
     tone: light
     when: { result: dawn, quota: met }
@@ -310,7 +310,7 @@ dialogues:
     when: { result: dawn, quota: met }
     lines:
       - { who: A, text: '誰かに自慢したい気分', en: 'I feel like bragging to someone.' }
-      - { who: M, text: 'じゃあ　俺が聞いておきますよ', en: "Then I'll listen." }
+      - { who: M, text: 'じゃあ　俺が聞いておきますよ', en: "Then you can brag to me." }
   - id: closing-dawn-33
     tone: light
     when: { result: dawn, quota: unmet }
@@ -330,7 +330,7 @@ dialogues:
     when: { result: dawn, quota: unmet }
     lines:
       - { who: A, text: '悔しいなあ　あと少し　見つけられた気がする', en: 'Annoying. I feel like I could have found a few more.' }
-      - { who: M, text: '次の夜に取り返しましょう', en: "We'll make it up on the next night." }
+      - { who: M, text: '次の夜に取り返しましょう', en: "We'll make up for it next time." }
   - id: closing-dawn-36
     tone: light
     when: { result: dawn, quota: unmet }
@@ -361,7 +361,7 @@ dialogues:
     tone: light
     when: { result: dawn, quota: unmet }
     lines:
-      - { who: A, text: 'はあ　朝だ　物足りない夜だった', en: "Haa, it's morning. That night felt unfinished." }
+      - { who: A, text: 'はあ　朝だ　物足りない夜だった', en: "Sigh... it's morning. That night felt unfinished." }
       - { who: M, text: 'コーヒー淹れましょうか', en: 'Shall I make some coffee?' }
       - { who: A, text: 'お願い　濃いやつね', en: 'Please. Make it strong.' }
   - id: closing-dawn-41
@@ -382,14 +382,14 @@ dialogues:
     when: { result: dawn, quota: unmet }
     lines:
       - { who: A, text: 'ぼちぼちの夜だったかな', en: 'I guess it was a so-so night.' }
-      - { who: M, text: 'ぼちぼちが一番続きますよ', en: 'So-so is what lasts the longest.' }
+      - { who: M, text: 'ぼちぼちが一番続きますよ', en: 'Slow and steady lasts the longest.' }
       - { who: A, text: 'それ　慰めてる？', en: 'Are you trying to comfort me?' }
   - id: closing-dawn-44
     tone: light
     when: { result: dawn, quota: unmet }
     lines:
       - { who: A, text: '夜が明けちゃった　もう少し粘りたかったのに', en: 'The night is over. I wanted to hold out a bit longer.' }
-      - { who: M, text: '次の夜に続きをしましょう', en: "We'll continue on the next night." }
+      - { who: M, text: '次の夜に続きをしましょう', en: "We'll pick it up tomorrow night." }
   - id: closing-withdraw-21
     tone: serious
     when: { result: withdraw, quota: met }
@@ -421,7 +421,7 @@ dialogues:
     tone: serious
     when: { result: withdraw, quota: met }
     lines:
-      - { who: A, text: '撤収する　これ以上は外しそう', en: 'Pulling out. I would only get more wrong.' }
+      - { who: A, text: '撤収する　これ以上は外しそう', en: 'Pulling out. I''d only keep getting it wrong.' }
       - { who: M, text: 'はい　今夜はここまでですね', en: "Yes, that's it for tonight." }
       - { who: A, text: 'でも　見つけた分は　胸を張っていいよね？', en: 'But I can be proud of what we found, right?' }
       - { who: M, text: 'もちろんです', en: 'Of course.' }
@@ -431,7 +431,7 @@ dialogues:
     lines:
       - { who: A, text: '今夜は目が疲れた　ここで引き上げる', en: "My eyes are tired tonight. We're pulling out here." }
       - { who: M, text: 'はい　帰ってゆっくり休みましょう', en: "Yes, let's go home and rest well." }
-      - { who: A, text: 'うん　次の夜に備えるよ', en: "Yeah. I'll get ready for the next night." }
+      - { who: A, text: 'うん　次の夜に備えるよ', en: "Yeah. I'll get ready for next time." }
   - id: closing-ending-01
     tone: serious
     when: { result: ending }
@@ -473,9 +473,9 @@ dialogues:
     final: true
     when: { result: dawn, quota: met }
     lines:
-      - { who: A, text: '朝だね　終わったのに　すっきりしない', en: "It's morning. We're done, and I still don't feel clear." }
+      - { who: A, text: '朝だね　終わったのに　すっきりしない', en: "It's morning. We're done, and something still doesn't sit right." }
       - { who: M, text: '報告書の欄は埋まりましたよ', en: 'The report is all filled in.' }
-      - { who: A, text: '埋まっただけだよ　中身はどうなんだろう', en: "Just filled in. I wonder about what's inside." }
+      - { who: A, text: '埋まっただけだよ　中身はどうなんだろう', en: "Filled in, sure. But what does it really say?" }
   - id: closing-child-dawn-met-03
     tone: light
     final: true
@@ -489,7 +489,7 @@ dialogues:
     final: true
     when: { result: dawn, quota: met }
     lines:
-      - { who: M, text: '出河さん　お疲れさまです　一区切りですね', en: "Good work, Ms. Dekawa. That's a stopping point." }
+      - { who: M, text: '出河さん　お疲れさまです　一区切りですね', en: "Good work, Ms. Dekawa. That wraps up one chapter." }
       - { who: A, text: '区切りって言っていいのかな', en: 'Can we even call it that?' }
       - { who: M, text: '俺にはまだ分かりません', en: "I don't know yet." }
   - id: closing-child-dawn-met-05
@@ -537,7 +537,7 @@ dialogues:
     when: { result: dawn, quota: unmet }
     lines:
       - { who: M, text: '引き継ぎの人が来ましたよ', en: 'The next shift is here.' }
-      - { who: A, text: 'うん　何て引き継げばいいんだろう', en: 'Yeah. What am I supposed to hand over?' }
+      - { who: A, text: 'うん　何て引き継げばいいんだろう', en: 'Yeah. What do I even say at the handover?' }
       - { who: M, text: 'ありのままで　いいと思います', en: 'I think the plain truth is fine.' }
   - id: closing-child-dawn-unmet-05
     tone: light
@@ -561,15 +561,15 @@ dialogues:
     when: { result: withdraw, quota: met }
     lines:
       - { who: A, text: 'ノルマは満たしたけど　引き上げるのは複雑だな', en: 'We made the quota, but pulling out feels complicated.' }
-      - { who: M, text: 'はい　満たしても晴れませんね', en: "Yes. Meeting it doesn't clear anything up." }
+      - { who: M, text: 'はい　満たしても晴れませんね', en: "Yes. Meeting it doesn't make it feel any better." }
   - id: closing-child-withdraw-met-02
     tone: serious
     final: true
     when: { result: withdraw, quota: met }
     lines:
-      - { who: A, text: '間違いが続いたのに　引き上げると決めた途端に　気が抜けた　それが引っかかる', en: "So many misses, yet deciding to pull out let the tension go. That bothers me." }
+      - { who: A, text: '間違いが続いたのに　引き上げると決めた途端に　気が抜けた　それが引っかかる', en: "So many misses, yet once we decided to leave, I felt relieved. That bothers me." }
       - { who: M, text: '引っかかりますか', en: 'It bothers you?' }
-      - { who: A, text: 'うん　なんで気が抜けたのか分からない', en: "Yeah. I don't know why it let go." }
+      - { who: A, text: 'うん　なんで気が抜けたのか分からない', en: "Yeah. I don't know why I felt relieved." }
   - id: closing-child-withdraw-met-03
     tone: serious
     final: true
@@ -598,7 +598,7 @@ dialogues:
     final: true
     when: { result: withdraw, quota: met }
     lines:
-      - { who: M, text: '引き上げた記録を残しますね', en: "I'll put the pull-out in the record." }
+      - { who: M, text: '引き上げた記録を残しますね', en: "I'll log that we left early." }
       - { who: A, text: '何て書こう　異変を見つけたとは書きづらい', en: "What do I say? It's hard to write that we found an anomaly." }
       - { who: M, text: '事実だけ書いておきます', en: "I'll just write down the facts." }
   - id: closing-child-withdraw-unmet-01
@@ -640,7 +640,7 @@ dialogues:
       - { who: M, text: '出河さん　顔色がよくないですよ', en: "Ms. Dekawa, you don't look well." }
       - { who: A, text: '寝てないからじゃないよ　迷ってるんだ', en: "It's not the lack of sleep. I'm torn." }
       - { who: M, text: '何をですか', en: 'About what?' }
-      - { who: A, text: 'これでよかったのかって　ずっと', en: 'Whether this was the right thing. All the time.' }
+      - { who: A, text: 'これでよかったのかって　ずっと', en: 'I keep asking myself if this was right.' }
   - id: closing-child-withdraw-unmet-06
     tone: serious
     final: true
