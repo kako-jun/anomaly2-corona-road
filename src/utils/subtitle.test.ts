@@ -47,9 +47,9 @@ describe('subtitleHoldMs', () => {
 })
 
 describe('subtitleHoldMs in English (#37)', () => {
-  it('counts 65 ms a character, over the same base and minimum', () => {
+  it('counts 50 ms a character, over the same base and minimum', () => {
     expect(subtitleHoldMs('a'.repeat(4), true)).toBe(2200)
-    expect(subtitleHoldMs('a'.repeat(40), true)).toBe(1600 + 40 * 65)
+    expect(subtitleHoldMs('a'.repeat(40), true)).toBe(1600 + 40 * 50)
   })
 
   it('keeps the whole ledger about as long as in Japanese', () => {

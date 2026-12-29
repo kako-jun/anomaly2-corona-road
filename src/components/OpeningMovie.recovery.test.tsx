@@ -627,7 +627,8 @@ describe('subtitles', () => {
     expect(text).toHaveAttribute('lang', 'en')
     expect(text).toHaveClass('en')
     expect(text.querySelector('.seg')).toBeNull()
-    expect(lines.every(l => !/[^\x20-\x7e]/.test(l.text.en))).toBe(true)
+    for (const l of lines)
+      expect(l.text.en).toMatch(/^[\x20-\x7e]*[A-Za-z][\x20-\x7e]*$/)
   })
 
   it('breaks a Japanese line only between phrases, and is read out', () => {

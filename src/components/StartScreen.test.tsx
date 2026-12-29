@@ -483,3 +483,26 @@ describe('StartScreen note paper sound', () => {
     expect(button()).toHaveAttribute('data-own-sound')
   })
 })
+
+describe('StartScreen: the language menu over the confirmation (#37)', () => {
+  it('closes the menu only on Escape, and the confirmation on the next', async () => {
+    const user = userEvent.setup()
+    render(
+      <StartScreen
+        onStart={vi.fn()}
+        endingReached
+        onStartOver={vi.fn()}
+        language="en"
+      />
+    )
+    await user.click(screen.getByRole('button', { name: 'START OVER' }))
+    await user.click(screen.getByRole('button', { name: 'Language' }))
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'ERASE ALL' })
+    ).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('button', { name: 'ERASE ALL' })).toBeNull()
+  })
+})
