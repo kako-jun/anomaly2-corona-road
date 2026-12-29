@@ -154,7 +154,7 @@ dialogues:
     tone: light
     when: { quota: met }
     lines:
-      - { who: A, text: '格好悪いところ見せちゃったね', en: 'I showed you something uncool.' }
+      - { who: A, text: '格好悪いところ見せちゃったね', en: 'That wasn''t my coolest moment.' }
       - { who: M, text: 'いえ　ここまで頼もしかったですよ', en: 'No, you were reliable up to now.' }
   - id: false-report-met-07
     tone: light

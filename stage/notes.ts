@@ -52,7 +52,7 @@ export const notes = {
         k(
           'start',
           '警備員室に頼んで、夜に張り込む。',
-          'Asked the guard room for a stakeout.'
+          'Asked security to stake out the place.'
         ),
         k(
           'start',
@@ -82,7 +82,7 @@ export const notes = {
     elder1: {
       tail: 2,
       lines: [
-        k('elder1', '老人１人目を見つけた。', 'Found the 1st old person.'),
+        k('elder1', '老人１人目を見つけた。', 'Found the 1st elder.'),
         k('elder1', '帰りたくないという。', 'Doesn’t want to go home.'),
         k(
           'elder1',
@@ -100,11 +100,7 @@ export const notes = {
     elder2: {
       tail: 2,
       lines: [
-        k(
-          'elder2',
-          '老人２人目を見つけたが、',
-          'Found the 2nd old person, but'
-        ),
+        k('elder2', '老人２人目を見つけたが、', 'Found the 2nd elder, but'),
         k('elder2', '帰りたくないという。', 'they don’t want to go home.'),
         k(
           'elder2',
@@ -122,7 +118,7 @@ export const notes = {
     elder3: {
       tail: 2,
       lines: [
-        k('elder3', '老人３人目を見つけた。', 'Found the 3rd old person.'),
+        k('elder3', '老人３人目を見つけた。', 'Found the 3rd elder.'),
         k(
           'elder3',
           'やはり帰りたくないという。',
@@ -132,7 +128,7 @@ export const notes = {
         k(
           'elder3',
           '３人とも現実よりマシな優しい異変だと。',
-          'All three: kinder anomaly than reality.'
+          'All three call it kinder than reality.'
         ),
         k('elder3', '残るは４人目。子供。', 'One left. The child.'),
       ],
@@ -151,11 +147,15 @@ export const notes = {
         k(
           'child',
           '子供の家の捜査は、すでに動いている。',
-          'Child’s home search already under way.'
+          'Already looking into the child’s family.'
         ),
       ],
       scrib: [
-        k('child', '帰りたくないのは、なぜ？', 'Why not want to go home?'),
+        k(
+          'child',
+          '帰りたくないのは、なぜ？',
+          'Why don’t they want to go home?'
+        ),
       ],
     },
   },
@@ -191,7 +191,7 @@ export const notes = {
   finalFound: k(
     'child',
     '子供を発見。家の捜査が動き出した。',
-    'Child found. Home search under way.'
+    'Child found. Family inquiry under way.'
   ),
 
   // Only reachable after the child is found (the true ending, docs/corona-road/story.md).

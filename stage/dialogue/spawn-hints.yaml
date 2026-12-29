@@ -89,7 +89,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-cat }
     lines:
-      - { who: A, text: "左の端のシャッター　足元あたりが怪しい", en: "Around the foot of the leftmost shutter is suspicious." }
+      - { who: A, text: "左の端のシャッター　足元あたりが怪しい", en: "Something's off around the foot of the leftmost shutter." }
   - id: spawn-hint-AR-02-cigarette-01
     tone: serious
     when: { anomaly: AR-02-cigarette }
@@ -981,7 +981,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-tile-diagonal }
     lines:
-      - { who: A, text: '左下の床の辺りに　ヒントがありそう', en: "I bet there's a hint around the lower-left floor." }
+      - { who: A, text: '左下の床の辺りに　ヒントがありそう', en: "I bet there's a clue around the lower-left floor." }
       - { who: M, text: '了解です　そちらを注視します', en: "Understood. I'll watch that area closely." }
   - id: spawn-hint-AR-08-panel-off-01
     tone: serious
@@ -1109,7 +1109,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-shutter-wave }
     lines:
-      - { who: A, text: '左側の壁にヒントがありそう', en: "I bet there's a hint around the left wall." }
+      - { who: A, text: '左側の壁にヒントがありそう', en: "I bet there's a clue around the left wall." }
       - { who: M, text: "承知しました　そちらを見ておきます", en: "Understood. I'll keep an eye there." }
   - id: spawn-hint-AR-03-shutter-wave-03
     tone: serious
@@ -1279,7 +1279,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-paper-cup }
     lines:
-      - { who: A, text: '右の中ほどの足元に　ヒントがありそう', en: "I bet there's a hint down low, right of center." }
+      - { who: A, text: '右の中ほどの足元に　ヒントがありそう', en: "I bet there's a clue down low, right of center." }
       - { who: M, text: "分かりました　そちらに目を向けます", en: "Got it. I'll look there." }
   - id: spawn-hint-AR-06-wall-stripes-01
     tone: serious
@@ -1712,7 +1712,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-newspaper }
     lines:
-      - { who: A, text: '手前の右寄りにヒントがありそう', en: "I bet there's a hint around the front right." }
+      - { who: A, text: '手前の右寄りにヒントがありそう', en: "I bet there's a clue around the front right." }
       - { who: M, text: "はい　そちらに　重点的に目を向けます", en: "Yes. I'll focus on that side." }
   - id: spawn-hint-AR-04-newspaper-03
     tone: serious
@@ -1735,7 +1735,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-basket }
     lines:
-      - { who: M, text: '静かに　左側のガラスの前に注目です', en: "Quietly now, focus on in front of the glass on the left." }
+      - { who: M, text: '静かに　左側のガラスの前に注目です', en: "Quietly now, focus on the area in front of the left glass." }
       - { who: A, text: "了解　息をひそめて見るよ", en: "Got it. I'll hold my breath and watch." }
   - id: spawn-hint-AR-04-poster-01
     tone: serious
@@ -2088,7 +2088,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-slipper-single }
     lines:
-      - { who: A, text: '奥の中央寄りの床に　ヒントがありそう', en: "I bet there's a hint around the floor at the back, near the center." }
+      - { who: A, text: '奥の中央寄りの床に　ヒントがありそう', en: "I bet there's a clue around the floor at the back, near the center." }
       - { who: M, text: '了解です　そちらを注視します', en: "Understood. I'll watch that area closely." }
   - id: spawn-hint-AR-03-face-ornament-01
     tone: serious
@@ -2190,7 +2190,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-hatch-frame-round }
     lines:
-      - { who: M, text: '出河さん　足元の中央はどうでしょう', en: 'Ms. Dekawa, how about the foot area at center?' }
+      - { who: M, text: '出河さん　足元の中央はどうでしょう', en: 'Ms. Dekawa, how about down low at the center?' }
       - { who: A, text: "いい勘だね　見てみよう", en: "Good instinct. Let's look." }
   - id: spawn-hint-AR-04-pot-duplicate-01
     tone: serious
@@ -2224,7 +2224,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-sign-colour-blue }
     lines:
-      - { who: A, text: '左の上寄りにヒントがありそう', en: "I bet there's a hint around the upper left." }
+      - { who: A, text: '左の上寄りにヒントがありそう', en: "I bet there's a clue around the upper left." }
       - { who: M, text: "承知しました　そちらを見ておきます", en: "Understood. I'll keep an eye there." }
   - id: spawn-hint-AR-04-fluorescent-frame-grey-01
     tone: serious
@@ -2275,7 +2275,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-ceiling-corner-fold }
     lines:
-      - { who: A, text: '上のほうの真ん中より右に　ヒントがありそう', en: "I bet there's a hint around the top, right of center." }
+      - { who: A, text: '上のほうの真ん中より右に　ヒントがありそう', en: "I bet there's a clue around the top, right of center." }
       - { who: M, text: "分かりました　そちらに目を向けます", en: "Got it. I'll look there." }
   - id: spawn-hint-AR-04-ceiling-corner-fold-03
     tone: serious
@@ -2671,7 +2671,7 @@ dialogues:
     when: { anomaly: AR-08-tile-concentric }
     lines:
       - { who: A, text: "足元の辺り　よく見てみて", en: 'Look closely at the floor down in front.' }
-      - { who: M, text: "足元ですね　確かめます", en: "Our feet. Looking." }
+      - { who: M, text: "足元ですね　確かめます", en: "Down low. Checking." }
   - id: spawn-hint-AR-08-tile-concentric-02
     tone: serious
     when: { anomaly: AR-08-tile-concentric }
@@ -2805,7 +2805,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-earbud-single }
     lines:
-      - { who: A, text: 'うーん　足元の中央に何かありそう', en: "Hmm, something might be at the foot area at center." }
+      - { who: A, text: 'うーん　足元の中央に何かありそう', en: "Hmm, something might be down low at the center." }
       - { who: M, text: "怪しいですね　そこから見ましょう", en: "Suspicious. Let's start there." }
   - id: spawn-hint-AR-04-earbud-single-03
     tone: serious
@@ -2838,7 +2838,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-silver-can }
     lines:
-      - { who: A, text: '右寄りの足元にヒントがありそう', en: "I bet there's a hint down low on the right." }
+      - { who: A, text: '右寄りの足元にヒントがありそう', en: "I bet there's a clue down low on the right." }
       - { who: M, text: "はい　そちらを重点的に見ます", en: "Yes. I'll focus on that side." }
   - id: spawn-hint-AR-03-silver-can-03
     tone: serious
@@ -3130,7 +3130,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-randoseru-red }
     lines:
-      - { who: M, text: '左端の足元を　重点的に見ます', en: "I'll focus on the foot area at the far left." }
+      - { who: M, text: '左端の足元を　重点的に見ます', en: "I'll focus down low at the far left." }
   - id: spawn-hint-AR-05-marbles-scattered-01
     tone: serious
     when: { anomaly: AR-05-marbles-scattered }
@@ -3408,7 +3408,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-05-floor-white-cranes }
     lines:
-      - { who: A, text: "足元がどうも気になる　手前のほうを見て", en: "Our feet bug me. Look at the front part." }
+      - { who: A, text: "足元がどうも気になる　手前のほうを見て", en: "Something down low bugs me. Look at the near side." }
   - id: spawn-hint-AR-05-floor-white-cranes-03
     tone: serious
     when: { anomaly: AR-05-floor-white-cranes }
@@ -3599,7 +3599,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-navy-handy-fan }
     lines:
-      - { who: A, text: "左寄りの床の真ん中あたり　怪しい", en: "The left-leaning mid floor is suspicious." }
+      - { who: A, text: "左寄りの床の真ん中あたり　怪しい", en: "The middle of the floor, left of center, looks off." }
   - id: spawn-hint-AR-02-jump-rope-01
     tone: serious
     when: { anomaly: AR-02-jump-rope }
@@ -3672,7 +3672,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-tricycle }
     lines:
-      - { who: M, text: '右寄りの足元を　重点的に確かめます', en: "I'll focus on the foot area on the right." }
+      - { who: M, text: '右寄りの足元を　重点的に確かめます', en: "I'll focus down low on the right." }
   - id: spawn-hint-AR-03-tricycle-02
     tone: serious
     when: { anomaly: AR-03-tricycle }
@@ -3703,7 +3703,7 @@ dialogues:
     when: { anomaly: AR-03-wash-tub }
     lines:
       - { who: M, text: '落ち着いて　左端の足元を見てください', en: 'Take your time. Please look down low at the far left.' }
-      - { who: A, text: '了解　左端の足元ね', en: "Got it. The foot area at the far left." }
+      - { who: A, text: '了解　左端の足元ね', en: "Got it. Down low at the far left." }
   - id: spawn-hint-AR-03-insect-cage-01
     tone: serious
     when: { anomaly: AR-03-insect-cage }
@@ -3730,13 +3730,13 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-sake-bottle }
     lines:
-      - { who: M, text: '静かに　右寄りの床の中ほどに注目です', en: "Quietly now, focus on the middle of the right-leaning floor." }
+      - { who: M, text: '静かに　右寄りの床の中ほどに注目です', en: "Quietly now, focus on the middle of the floor, right of center." }
       - { who: A, text: "…うん　静かに集中する", en: "...Yeah. Quietly focusing." }
   - id: spawn-hint-AR-03-sake-bottle-03
     tone: serious
     when: { anomaly: AR-03-sake-bottle }
     lines:
-      - { who: A, text: '中央右の床にヒントがありそう', en: "I bet there's a hint around the center-right floor." }
+      - { who: A, text: '中央右の床にヒントがありそう', en: "I bet there's a clue around the center-right floor." }
       - { who: M, text: '了解です　そちらを注視します', en: "Understood. I'll watch that area closely." }
   - id: spawn-hint-AR-04-thermos-01
     tone: serious
@@ -3748,7 +3748,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-thermos }
     lines:
-      - { who: A, text: 'んー　右手前の足元を見たいな', en: "Mm, I want to look at the foot area at the front right." }
+      - { who: A, text: 'んー　右手前の足元を見たいな', en: "Mm, I want to look down low at the front right." }
   - id: spawn-hint-AR-04-thermos-03
     tone: serious
     when: { anomaly: AR-04-thermos }
@@ -3787,7 +3787,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-tote-bag }
     lines:
-      - { who: A, text: '右端の壁際にヒントがありそう', en: "I bet there's a hint around the edge of the wall at the far right." }
+      - { who: A, text: '右端の壁際にヒントがありそう', en: "I bet there's a clue around the edge of the wall at the far right." }
       - { who: M, text: "承知しました　そちらを見ておきます", en: "Understood. I'll keep an eye there." }
   - id: spawn-hint-AR-04-tin-robot-01
     tone: serious
@@ -4007,7 +4007,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-styrofoam-box }
     lines:
-      - { who: M, text: "床の左寄りです　手前の中ほど", en: "The left-leaning floor, midway toward the front." }
+      - { who: M, text: "床の左寄りです　手前の中ほど", en: "Left side of the floor, midway toward the front." }
       - { who: A, text: "左の手前の床か", en: "The front left floor, huh." }
   - id: spawn-hint-AR-06-styrofoam-box-02
     tone: serious
@@ -4308,7 +4308,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-wall-bird-triplet }
     lines:
-      - { who: A, text: "右のはじの壁　なんか数が気になる", en: "Something about the far-right wall feels off." }
+      - { who: A, text: "右のはじの壁　なんか数が気になる", en: "Something about the number on that far-right wall bugs me." }
   - id: spawn-hint-AR-02-floor-ripple-01
     tone: serious
     when: { anomaly: AR-02-floor-ripple }
@@ -4505,7 +4505,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-tube-light-bent }
     lines:
-      - { who: A, text: '右の上端にヒントがありそう', en: "I bet there's a hint around the top edge on the right." }
+      - { who: A, text: '右の上端にヒントがありそう', en: "I bet there's a clue around the top edge on the right." }
       - { who: M, text: "分かりました　そちらに目を向けます", en: "Got it. I'll look there." }
   - id: spawn-hint-AR-03-tube-light-bent-03
     tone: serious
@@ -4605,7 +4605,7 @@ dialogues:
     when: { anomaly: AR-06-door-gap-light }
     lines:
       - { who: A, text: "右の下のほう　床に近い所だな", en: "The lower right. Close to the floor." }
-      - { who: M, text: "足元ですね", en: "The foot area." }
+      - { who: M, text: "足元ですね", en: "Down low, then." }
   - id: spawn-hint-AR-06-door-gap-light-02
     tone: serious
     when: { anomaly: AR-06-door-gap-light }
@@ -4615,7 +4615,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-06-door-gap-light }
     lines:
-      - { who: A, text: "右の足元をよく見て", en: "Look carefully at the foot area on the right." }
+      - { who: A, text: "右の足元をよく見て", en: "Look carefully down low on the right." }
       - { who: M, text: "足元のあたりですね　確認します", en: "Around the foot. Checking." }
   - id: spawn-hint-AR-06-floor-light-slant-01
     tone: serious
@@ -4677,7 +4677,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-shadow-behind-camera }
     lines:
-      - { who: A, text: '足元の左のほうに　ヒントがありそう', en: "I bet there's a hint down low on the left." }
+      - { who: A, text: '足元の左のほうに　ヒントがありそう', en: "I bet there's a clue down low on the left." }
       - { who: M, text: "はい　そちらを重点的に見ます", en: "Yes. I'll focus on that side." }
   - id: spawn-hint-AR-04-shadow-behind-camera-03
     tone: serious
@@ -4821,7 +4821,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-left-edge-eyes }
     lines:
-      - { who: A, text: 'ここは　左の端の足元に注目してみて', en: "Focus on the foot area at the far left." }
+      - { who: A, text: 'ここは　左の端の足元に注目してみて', en: "Focus down low at the far left." }
       - { who: M, text: "そこですね　絞り込んでみます", en: "That spot, then. I'll focus on it." }
   - id: spawn-hint-AR-04-floor-shoes-rows-01
     tone: serious
@@ -5242,7 +5242,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-tile-shifted }
     lines:
-      - { who: A, text: '真ん中寄りの足元　気になるな', en: "The foot area near center is bugging me." }
+      - { who: A, text: '真ん中寄りの足元　気になるな', en: "Something down low near center is bugging me." }
   - id: spawn-hint-AR-03-tile-shifted-03
     tone: serious
     when: { anomaly: AR-03-tile-shifted }

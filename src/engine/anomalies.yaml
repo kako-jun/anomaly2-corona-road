@@ -13,7 +13,7 @@ anomalies:
     detail: 'frame crop: 同じカメラなのに少しズームされている。'
     memo:
       ja: '同じカメラなのに拡大。操作か？'
-      en: 'Same camera, zoomed in. Manual?'
+      en: 'Same camera, zoomed in. Someone zooming?'
   - id: 'RT-FEED-02'
     status: 'produced'
     kind: 'non_image'
@@ -132,7 +132,7 @@ anomalies:
     detail: 'camera auto switch: 特定のカメラ（出現ごとに無作為に1台）を映していると、到着から約6秒後（PROVISIONAL）に勝手に別のカメラ（無作為）へ切り替わる。選択は普通に効く（自分で切り替えるのは妨げない）。切り替わった直後の約10秒は、切り替わった先のカメラからの Camera 報告も、この異変（切替元のカメラのもの）の正解として受け付ける（報告一覧が開いている間は切り替えないので、守るのは、報告しようとした瞬間に切り替わり、切替後に一覧を開いたために切替後のカメラで判定されて誤報告になる場合。切替先のカメラ自身に別の異変があるときは、そちらが先に判定される）。遅延中の切替（RT-RULE-06）が待っている間と、REPORT の一覧が開いている間は勝手に切り替えない（開いている間に判定カメラがずれて不正解になるのを防ぐ）。prefers-reduced-motion でも変わらない（静止した映像の差し替えで、動きも点滅もない）。'
     memo:
       ja: 'カメラが勝手に切替。選択は効く？'
-      en: 'Camera switches itself. Selection works?'
+      en: 'Camera switches itself. Do keys work?'
   - id: 'RT-FEED-18'
     status: 'produced'
     kind: 'non_image'
@@ -332,7 +332,7 @@ anomalies:
     detail: 'false strike display: strike 表示が増えたように見える。'
     memo:
       ja: '誤報の表示が増えて見える。実数も？'
-      en: 'False-report count looks higher. Truly?'
+      en: 'False-report count looks higher. Really?'
   - id: 'RT-UI-05'
     status: 'produced'
     kind: 'non_image'
@@ -363,7 +363,7 @@ anomalies:
     detail: 'language drift: 英語 UI に日本語/記号が混ざる。'
     memo:
       ja: '英語の表示に日本語や記号が混じる。'
-      en: 'Japanese and symbols in English display.'
+      en: 'Japanese and symbols in English text.'
   - id: 'RT-UI-08'
     status: 'produced'
     exclusive: 'digit-window'
@@ -471,7 +471,7 @@ anomalies:
     detail: 'digit ghost smear: TIME / REPORTS の数字に別の数字の薄い残像が重なり、縦ににじむ（値は変わらず字形だけが崩れる）。'
     memo:
       ja: '数字に薄い残像が重なる。'
-      en: 'A faint other digit overlaps the digits.'
+      en: 'A faint extra digit overlaps the number.'
   - id: 'RT-UI-20'
     status: 'produced'
     kind: 'non_image'

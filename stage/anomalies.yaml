@@ -389,7 +389,7 @@ anomalies:
     detail: '店先のガラスだけに赤い傘が映る'
     memo:
       ja: '赤い傘はガラスだけ。実物はどこ？'
-      en: 'Red umbrella, glass only. Real one?'
+      en: 'Red umbrella only in glass. Real one?'
     memo_image: 'AR-06-reflected-umbrella.webp'
     overlay: 'stage/overlays/cam06/reflected-umbrella.webp'
     overlay_origin: '(277,313)'
@@ -406,7 +406,7 @@ anomalies:
     detail: 'ガラスにだけ買い物客の後ろ姿が映る'
     memo:
       ja: 'ガラスの中に買い物客。通路にはいない？'
-      en: 'Shopper in glass. Anyone in aisle?'
+      en: 'Shopper in glass. Not in the aisle?'
     overlay: 'stage/overlays/cam06/reflection.webp'
     overlay_origin: '(264,286)'
     dimensions: '64x133'
@@ -1609,7 +1609,7 @@ anomalies:
     detail: "床タイル一枚だけ淡い紫色になる。"
     memo:
       ja: '紫のタイル。染みではなさそう。'
-      en: 'A purple tile. Not a stain?'
+      en: 'Purple tile. Doesn''t look like a stain.'
     generation_prompt: "Use case: precise-object-edit. Edit the attached 675x900 surveillance camera photo. Make exactly one local change: change one existing floor tile in the lower central foreground, near x=345 y=680, to a muted pale lavender-purple color. Preserve that tile's existing outline and all its grout boundaries, texture, grain, perspective and reflections. All other floor tiles, lights, stairs, walls, doors, signs, camera framing and lighting stay unchanged. No objects or text added. Return the full photo in the original composition."
     overlay: "stage/overlays/cam07/purple-floor-tile.webp"
     overlay_origin: "(267,703)"
@@ -2071,7 +2071,7 @@ anomalies:
     detail: '右の艶のある壁面に、通路にはいない背広姿の後ろ姿が淡く映る。'
     memo:
       ja: '壁にだけ背広姿の後ろ姿。'
-      en: 'Suit''s back, wall only.'
+      en: 'A suited back, seen only on the wall.'
     generation_prompt: 'Edit the attached surveillance camera photo. Make ONLY this single change: a faint reflection of a man in a dark Showa-era business suit seen from behind, small, no face, appears only on the glossy dark right wall panels (approx x=470-535, y=170-400). Keep camera angle, framing, lighting, floor reflections, grain, compression and every other object unchanged. No new readable text.'
     overlay: 'stage/overlays/cam08/suit.webp'
     overlay_origin: '(469,211)'
@@ -2516,7 +2516,7 @@ anomalies:
     detail: '奥の吊り看板の白い円面が空洞になり、背後の天井板が円形に透けて見える'
     memo:
       ja: '看板の円が抜け、天井が見える。向こう側？'
-      en: 'Sign hole; ceiling visible. Beyond what?'
+      en: 'Hole in sign shows ceiling. Other side?'
     generation_prompt: 'Edit the attached surveillance camera photo (an empty shopping-arcade corridor, 676x900 px reference). Make ONLY this single change: the hanging sign far in the back under the ceiling (white circular face with a red-orange frame, approx x=456-535, y=72-234 of 676x900, right of center, above the potted plant) has its white circular face hollowed out: the circle is a hole, and through it the ceiling panel behind is visible as a circular cut-out. The red-orange frame stays intact. CRITICAL: keep everything else PIXEL-IDENTICAL to the source: camera angle, framing, lens distortion, aspect ratio, all buildings, signs, walls, floor, ceiling, fixtures, lighting color temperature, shadows, highlights, film grain, JPEG compression, low-fi surveillance look, and all existing objects. Do not regenerate or redraw the scene; only inject the specified change. Photo-realistic, matching the surveillance aesthetic exactly. Any text must be illegible or fictional; do not add real brand or store names.'
     overlay: 'stage/overlays/cam04/sign-hollow.webp'
     overlay_origin: '(386,202)'
@@ -3488,7 +3488,7 @@ anomalies:
     detail: '左手前の白い床反射の中にだけ、ガラス区画の裏側（カーテンと窓枠）が映る。'
     memo:
       ja: '床の反射にだけガラスの裏側。'
-      en: 'Glass back in floor reflection only.'
+      en: 'Back of the glass, only in reflection.'
     generation_prompt: 'Original method (before #457): the target area was enlarged about 6x into a 1536x1024 crop of the baseline, edited with image generation (three takes, the best take picked by eye), shrunk back and pasted into the baseline PNG, then cut out with scripts/composite-anomaly.py. Change: Only inside the white glare reflection on the floor, the back side of the glass partition (a curtain and a window frame) is reflected. #457 move: the original reflection picture (curtain and window frame) was reused as the texture, resampled into the left white glare band (the glare is narrower there), and its alpha was derived from the baseline brightness (bright glare only, soft window falloff) so the reflection shows only inside the white glare. #457 レビュー対応: scripts/bezel-relocate.py relight --id AR-05-floor-glare-backside --old-ref 8c69428 --origin 62,686 --scale 0.9 --full 0.4 --window vertical --edge 0.3 --blur 1.2 --strength 1.0（旧 overlay/旧位置の元写真の比を新位置の元写真に乗算。白い反射帯に沿った柔らかい縦形の窓）で作り直した。'
     overlay: 'stage/overlays/cam05/floor-glare-backside.webp'
     overlay_origin: '(62,686)'
@@ -3883,7 +3883,7 @@ anomalies:
     detail: '床一面に、昭和の靴・草履・子供の靴の足跡が無数に付き、全て奥の暗い角へ向かう（帰りの足跡は無い）'
     memo:
       ja: '足跡は奥へ。戻り跡なし。戻った者は？'
-      en: 'Prints in; none back. Who returned?'
+      en: 'Prints in, none back. Did anyone return?'
     memo_image: 'AR-02-floor-footprints.webp'
     generation_prompt: 'Method: two 3:2 windows of the baseline (y250-700 and y450-900) were edited in turn with image generation (window B taken from the restored window A, joined with a 100px blend), then normalised to the baseline''s low-frequency light and cut out along the floor polygon with scripts/composite-polygon.py cutout (hatch E21 left as a hole). Prompt: ''Edit the attached surveillance camera photo of a tiled underground corridor floor. Make ONLY this change: add hundreds of dusty dry footprints on the floor tiles in the centre, right and foreground area. All footprints walk toward the same place, the dark opening at the far end of the corridor beside the pillar, forming many parallel trails. Mix four kinds of soles: old leather dress shoes, flat straw sandals (zori), small children''s sneakers with a plain smooth sole, and bare-ish small feet. The soles are completely plain with no tread lettering, no logos, no marks. ... Keep the existing white lamp reflections and the green glow on the floor visible on top of the footprints. Do not touch the signboard, wooden crate, easel blackboard, chair, floor hatch, left shutter wall or the ceiling. Keep the camera angle, framing, zoom, perspective and aspect ratio exactly as the source ... No text, no letters, no numbers, no logos, no watermark.'' (window B: the same with ''the same trails keep running toward the upper part of the frame'').'
     overlay: 'stage/overlays/cam02/floor-footprints.webp'
@@ -3927,7 +3927,7 @@ anomalies:
     detail: '右手前の床一面が昭和の和室の畳に変わり、既存の白い反射は畳の上に残る'
     memo:
       ja: '床は畳。反射が残る。畳にも？'
-      en: 'Tatami floor, reflection still there?'
+      en: 'Tatami floor, yet it still reflects?'
     generation_prompt: 'Method: the baseline window y450-900 (3:2) was edited with image generation, restored into the full frame with scripts/composite-polygon.py restore and cut out along the tatami''s own left edge (a tile-joint diagonal) and a mat seam at the top with cutout. Prompt: ''Edit the attached surveillance camera photo of a tiled underground corridor. Make ONLY this change: replace the floor tiles in the right and foreground part of the floor with a continuous area of old Japanese tatami mats. Mats are pale green-brown woven rush (igusa), laid in the traditional pattern with 2:1 mats, each mat bordered by a narrow black cloth edging (heri) and thin seams between mats. The mat grid follows the perspective of the floor and converges to the same vanishing point as the original tile joints; mats are large near the camera and smaller toward the far end. The existing white lamp reflections and light pools on the floor stay visible on top of the tatami as soft highlights. The left edge of the tatami area follows a tile-joint line running toward the vanishing point. Do not touch the walls, shutters, ceiling, the dark stepped opening at the far end, or the floor to the left of that line. Keep the camera angle, framing, zoom, perspective and aspect ratio exactly as the source ... No text, no letters, no numbers, no logos, no watermark.'''
     overlay: 'stage/overlays/cam03/floor-tatami.webp'
     overlay_origin: '(29,457)'
@@ -4013,7 +4013,7 @@ anomalies:
     detail: '右の壁一面が白い窓枠の連なる窓になり、窓の外に夕焼けの昭和の路地が見える'
     memo:
       ja: '地下街の窓に夕焼け路地。外へ？'
-      en: 'Sunset alley beyond windows. Reachable?'
+      en: 'Sunset alley beyond windows. A way out?'
     generation_prompt: "Method: the outside view was generated separately with image generation (prompt below), cropped to one continuous portrait view with 5 white mullions drawn on, and warped (1 tile) onto the right wall plane with scripts/composite-polygon.py tile (quad 462,190 675,-66 675,776 462,456, shade 0.4), then cut out with composite-polygon.py cutout (the dark pillar strip kept as a hole). Prompt: Create a flat, straight-on view of what is seen through a window: a narrow Showa-era Japanese back alley at sunset, warm orange and pink evening sky, wooden eaves of old houses with plain cloth awnings (noren) that are completely blank, tiled roofs, a utility pole with wires, a narrow lane receding into the distance, long soft shadows. No signs, no shop names, no lettering, no logos, no people. Slightly hazy, faded film look, fine grain."
     overlay: 'stage/overlays/cam04/window-alley.webp'
     overlay_origin: '(462,0)'
@@ -4208,7 +4208,7 @@ anomalies:
     detail: '右の壁一面に、手を振る子供の後ろ姿の同じポスターが隙間なく並ぶ'
     memo:
       ja: '手を振る子供のポスターが壁一面に。'
-      en: 'Child''s waving poster, wall-wide.'
+      en: 'Waving-child posters cover the wall.'
     generation_prompt: 'Method: the poster material was generated 2 takes (take 1 small figure, take 2 large bold figure, take 2 adopted) with image generation (prompt below, no source image, no baseline edit); the poster was cropped, desaturated and cooled, laid on the right wall plane by a work script (perspective quad along the ceiling line (500,188)-(675,-151) and the skirting line (500,483)-(675,880), 5 columns x 2 rows of identical posters, sized in world units so the near ones are large), shaded with the baseline''s low-frequency light and multiplied by its high-pass wall relief, and cut out with the door and the framed notice (with margin) as holes, limited to the spec box (x>=500, y40-860). Prompt: Create one flat, straight-on photo of a single plain rectangular poster (portrait orientation, 3:4, nearly white paper with a faint cool grey cast, one small piece of clear tape at each top corner), showing a very simple bold illustration of one small child seen from behind, standing on a plain ground line and waving one raised hand, wearing a plain dark navy T-shirt and dark shorts, black hair, drawn as large flat shapes with strong contrast against a mostly empty white poster, filling most of the poster height, very simple almost silhouette-like. Exactly one raised arm, five-finger open hand, the child''s face is not visible. The poster has no title, no caption, no writing, no numbers, no letters, no logos anywhere and no border text. The whole poster is fully visible, centred, with a margin around it, on a plain dark grey surface. Even low-light surveillance-style lighting, fine film grain. Output 1536x1024 (3:2). No watermark.'
     overlay: 'stage/overlays/cam06/wall-same-poster.webp'
     overlay_origin: '(500,40)'

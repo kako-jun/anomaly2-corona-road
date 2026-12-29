@@ -10,7 +10,7 @@ dialogues:
   - id: chatter-02
     tone: light
     lines:
-      - { who: A, text: 'えっ　その髪留め新しくした？　つやつやしてる', en: "Hey, did you get a new hair clip? It's so shiny." }
+      - { who: A, text: 'えっ　その髪留め新しくした？　つやつやしてる', en: "Hey, did you get a new hair tie? It's so shiny." }
       - { who: M, text: 'はい　金沢の店で見つけました　黒なら仕事でも大丈夫ですよ', en: "Yes, I found it at a shop in Kanazawa. Black is fine for work too." }
       - { who: A, text: 'うん　似合ってる　すごくいい', en: "Yeah, it suits you. It looks really nice." }
       - { who: M, text: 'そうですか　よかったです', en: "Really? I'm glad." }
@@ -25,7 +25,7 @@ dialogues:
     tone: light
     lines:
       - { who: A, text: 'ブラック　何杯目だろ', en: "How many cups of black coffee is this?" }
-      - { who: M, text: 'はい　さっきから５杯目ですよ', en: "Yes, that's your fifth since earlier." }
+      - { who: M, text: 'はい　さっきから５杯目ですよ', en: "Yes, that's your fifth so far tonight." }
       - { who: A, text: 'えっ　数えてたの？　もう数えなくていいよ', en: "Huh, you've been counting? You can stop now." }
       - { who: M, text: 'カップが増えてましたから', en: "There were more cups piling up." }
   - id: chatter-05
@@ -81,7 +81,7 @@ dialogues:
       - { who: A, text: 'その曲　今の若い子はよく聴くの？', en: "Do young people listen to that song a lot?" }
       - { who: M, text: 'はい　俺の周りではよく流れてますよ', en: "Yes, it plays a lot around me." }
       - { who: A, text: '名前を聞いても分からなそう', en: "Even if you tell me the name, I probably won't know it." }
-      - { who: M, text: '周りに聞けば分かりますよ', en: "You can ask someone around you." }
+      - { who: M, text: '周りに聞けば分かりますよ', en: "Ask around and you'll find out." }
   - id: chatter-13
     tone: light
     lines:
@@ -168,7 +168,7 @@ dialogues:
   - id: chatter-25
     tone: light
     lines:
-      - { who: A, text: '今日　靴下の左右が違う気がする', en: "I feel like my socks are on the wrong feet today." }
+      - { who: A, text: '今日　靴下の左右が違う気がする', en: "I think I'm wearing mismatched socks today." }
       - { who: M, text: '見たところ　同じ組み合わせですよ', en: "They look like a matching pair to me." }
       - { who: A, text: 'よかった　朝からずっと気になってた', en: "Good. I've been worrying about it all morning." }
   - id: chatter-26
@@ -189,7 +189,7 @@ dialogues:
     lines:
       - { who: M, text: '出河さん　家で時計を見ますか', en: "Ms. Dekawa, do you look at clocks at home?" }
       - { who: A, text: '見るよ　腕時計も壁の時計も', en: "I do. My wristwatch and the wall clock." }
-      - { who: M, text: '俺は時間を見すぎて　まだ１分かと思います', en: "I check the time too much and think, only one minute?" }
+      - { who: M, text: '俺は時間を見すぎて　まだ１分かと思います', en: "I check so often I think, \"Only a minute?\"" }
       - { who: A, text: '分かる　待ってる時ほど進まないよね', en: "I know. Time crawls when you're waiting." }
   - id: chatter-29
     tone: light
@@ -235,7 +235,7 @@ dialogues:
     tone: light
     lines:
       - { who: A, text: '樫原くん　炭酸は強いのが好き？', en: "Kashihara, do you like your soda really fizzy?" }
-      - { who: M, text: '強いほうがいいです　喉がびっくりするくらい', en: "The fizzier, the better. Enough to make my throat jump." }
+      - { who: M, text: '強いほうがいいです　喉がびっくりするくらい', en: "The fizzier, the better. Enough to shock my throat." }
       - { who: A, text: '私は弱め　びっくりしたくない', en: "I like it mild. I don't want to be startled." }
   - id: chatter-36
     tone: light
@@ -340,7 +340,7 @@ dialogues:
     lines:
       - { who: A, text: '昨日　冷凍庫から　何か出したはずなんだけど', en: "I took something out of the freezer yesterday, I think." }
       - { who: M, text: '解凍して食べたんじゃないですか', en: "Maybe you thawed it and ate it." }
-      - { who: A, text: 'そうだった　食べたことまで忘れてた', en: "That's right. I even forgot eating it." }
+      - { who: A, text: 'そうだった　食べたことまで忘れてた', en: "That's right. I'd even forgotten I ate it." }
   - id: chatter-52
     tone: light
     lines:
@@ -358,7 +358,7 @@ dialogues:
     tone: light
     lines:
       - { who: M, text: '出河さん　目覚ましは何回鳴らしますか', en: "Ms. Dekawa, how many times does your alarm go off?" }
-      - { who: A, text: '１回のつもり　止めてから何回も寝る', en: "I mean to do it once, then keep falling asleep again." }
+      - { who: A, text: '１回のつもり　止めてから何回も寝る', en: "Just once, in theory. I turn it off and keep dozing." }
       - { who: M, text: 'それは実質　何回も鳴らしてますね', en: "So in practice, it goes off lots of times." }
       - { who: A, text: 'そうなの　自覚はある！', en: "I know. I'm aware of it!" }
   - id: chatter-55

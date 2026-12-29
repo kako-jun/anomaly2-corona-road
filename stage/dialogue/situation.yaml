@@ -106,7 +106,7 @@ dialogues:
     when: { situation: brink }
     lines:
       - { who: M, text: '焦らなくていいです　見るだけならタダです', en: 'No need to rush. Looking costs nothing.' }
-      - { who: A, text: 'ありがとう　少し落ち着く', en: 'Thanks. Let me settle down for a moment.' }
+      - { who: A, text: 'ありがとう　少し落ち着く', en: 'Thanks. That calms me down a bit.' }
   - id: situation-brink-06
     tone: serious
     when: { situation: brink }

@@ -159,7 +159,7 @@ describe('fmtShiftEnd (in-game clock, not real time)', () => {
     [479000, '05:59'],
   ])('a withdraw after %i real ms is at %s (msToGameTime)', (ms, clock) => {
     expect(fmtShiftEnd(ms, 'withdraw', 'ja')).toBe(`${fw(clock)}で撤収`)
-    expect(fmtShiftEnd(ms, 'withdraw', 'en')).toBe(`Withdrew at ${clock}`)
+    expect(fmtShiftEnd(ms, 'withdraw', 'en')).toBe(`Left at ${clock}`)
     expect(msToGameTime(ms)).toBe(clock)
   })
   it('does not touch the saved real milliseconds', () => {
@@ -535,7 +535,9 @@ describe('the progress line of the child shift and the ending (#490 #491)', () =
     expect(STAGES.child.lines[1].ja).toBe(
       '子供の家の捜査は、すでに動いている。'
     )
-    expect(STAGES.child.lines[1].en).toBe('Child’s home search already under way.')
+    expect(STAGES.child.lines[1].en).toBe(
+      'Already looking into the child’s family.'
+    )
     const before = buildNote(
       { mode: 'before', save: save({ loops: 8, flags: childFlags }) },
       'ja'
