@@ -96,7 +96,7 @@ describe('report notes table (#346)', () => {
     expect(words('Person', 'en')).toContain('Not animals')
     expect(words('Object', 'ja')).toContain('床や壁、天井')
     expect(words('Environment', 'ja')).toContain('床、壁、天井')
-    expect(words('Object', 'en')).toMatch(/floor, wall, ceiling/i)
+    expect(words('Object', 'en')).toMatch(/floors, walls, ceilings/i)
     expect(words('Environment', 'en')).toMatch(/floor, wall, ceiling/i)
     expect(words('Camera', 'ja')).toContain('横切る')
     expect(words('Camera', 'en')).toContain('across the view')
