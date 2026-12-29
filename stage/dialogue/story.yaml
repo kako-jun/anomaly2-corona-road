@@ -26,8 +26,8 @@ dialogues:
     when: { flag: child }
     lines:
       - { who: A, text: '見つけた…よかった　でも家へ戻せば解決なの？', en: "We found the child... Thank goodness. But would sending them home fix it?" }
-      - { who: M, text: '老人たちの様子では　異変の食べ物でも効くようです', en: "Judging by the elders, food from the anomalies does sustain people." }
-      - { who: A, text: '急ぐ必要はないね　家のほうは　もう捜査が動いてる', en: "No need to rush. The investigation at the family's home is already under way." }
+      - { who: M, text: '老人たちの様子では　異変の食べ物でも効くようです', en: "Judging by the elders, food from the anomalies seems to sustain people." }
+      - { who: A, text: '急ぐ必要はないね　家のほうは　もう捜査が動いてる', en: "No need to rush. The family inquiry is already under way." }
       - { who: M, text: '俺たちは異変に　手がかりが残ってないか　確認するだけですね', en: "So all we're doing here is checking whether the anomalies still hold any clues." }
       - { who: A, text: 'でも異変が　多すぎない？　何かに誘われてるみたい', en: "But there are so many anomalies. It feels like something is luring us on." }
       - { who: M, text: '指摘し続けるだけで　いいんでしょうか', en: "Is it enough to keep pointing them out?" }

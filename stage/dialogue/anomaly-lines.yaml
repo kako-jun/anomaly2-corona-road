@@ -6,7 +6,7 @@ dialogues:
     when: { anomaly: AR-01-notice }
     lines:
       - { who: A, text: '焦るとだめだね　左の壁をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the left wall." }
-      - { who: M, text: 'そうですね　左の壁を少し引いて見ます', en: "Right. I'll pull back a little and look at the left wall." }
+      - { who: M, text: 'そうですね　左の壁を少し引いて見ます', en: "Okay. I'll pull back a little and look at the left wall." }
   - id: an-AR-01-notice-02
     tone: serious
     when: { anomaly: AR-01-notice }
@@ -89,8 +89,8 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-newspaper }
     lines:
-      - { who: A, text: '今度は左のシャッターを見てから　判断しよう', en: "Let's check the shutter on the left before we decide this time." }
-      - { who: M, text: 'そうですね　左のシャッターと周辺を比べます', en: "Right. I'll compare the shutter on the left with the area around it." }
+      - { who: A, text: '今度は左のシャッターを見てから　判断しよう', en: "Let's check the shutter on the left before deciding this time." }
+      - { who: M, text: 'そうですね　左のシャッターと周辺を比べます', en: "Okay. I'll compare the shutter on the left with the surrounding area." }
   - id: an-AR-02-newspaper-02
     tone: serious
     when: { anomaly: AR-02-newspaper }
@@ -132,7 +132,7 @@ dialogues:
     when: { anomaly: AR-02-puddle }
     lines:
       - { who: M, text: '周りとのつながりも見て　左の床を確かめてください', en: "Please check the floor on the left alongside its surroundings." }
-      - { who: A, text: 'うん　今度は左の床を　決めつけずに見るね', en: "Right. I'll look at the floor on the left with an open mind." }
+      - { who: A, text: 'うん　今度は左の床を　決めつけずに見るね', en: "Okay. I'll look at the floor on the left with an open mind." }
   - id: an-AR-02-receipt-01
     tone: serious
     when: { anomaly: AR-02-receipt }
@@ -150,13 +150,13 @@ dialogues:
     when: { anomaly: AR-02-shop-reopens }
     lines:
       - { who: A, text: '今度は左のシャッターを　少し違う角度から見たい', en: "This time, I want to look at the shutter on the left from a different angle." }
-      - { who: M, text: '了解です　左のシャッターの辺りを　比べてみます', en: "Got it. I'll compare the area around the shutter on the left." }
+      - { who: M, text: '了解です　左のシャッターの辺りを　比べてみます', en: "Understood. I'll compare the area around the shutter on the left." }
   - id: an-AR-02-shop-reopens-02
     tone: serious
     when: { anomaly: AR-02-shop-reopens }
     lines:
-      - { who: M, text: '左のシャッターの見え方を　周りと比べてください', en: "Please compare how the shutter on the left looks with what's around it." }
-      - { who: A, text: 'ああ　左のシャッターは　見ていたつもりなのに', en: "Ah, I thought I was keeping an eye on the shutter on the left." }
+      - { who: M, text: '左のシャッターの見え方を　周りと比べてください', en: "Please compare the shutter on the left with its surroundings." }
+      - { who: A, text: 'ああ　左のシャッターは　見ていたつもりなのに', en: "Ah, I thought I was looking at the shutter on the left." }
   - id: an-AR-02-smoke-01
     tone: serious
     when: { anomaly: AR-02-smoke }
@@ -168,13 +168,13 @@ dialogues:
     when: { anomaly: AR-02-smoke }
     lines:
       - { who: M, text: 'その右の店先　周りと見比べてください', en: "Please compare that storefront on the right with its surroundings." }
-      - { who: A, text: 'そうだね　右の店先から全体を確認する', en: "Right. I'll scan the whole scene, starting at the right storefront." }
+      - { who: A, text: 'そうだね　右の店先から全体を確認する', en: "Okay. I'll scan the whole scene, starting at the right storefront." }
   - id: an-AR-02-square-pot-01
     tone: serious
     when: { anomaly: AR-02-square-pot }
     lines:
       - { who: A, text: '見ているつもりだったけど　右手前に戻ろう', en: "I thought I was watching the front right. Let's check it again." }
-      - { who: M, text: 'そうですね　右手前だけで　決めないようにします', en: "Right. I'll avoid judging by the front-right side alone." }
+      - { who: M, text: 'そうですね　右手前だけで　決めないようにします', en: "Okay. I'll avoid judging by the front-right side alone." }
   - id: an-AR-02-square-pot-02
     tone: serious
     when: { anomaly: AR-02-square-pot }
@@ -185,14 +185,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-stool }
     lines:
-      - { who: A, text: '見ているつもりだったけど　右中段の通路に戻ろう', en: "I thought I was watching the middle right aisle. Let's check it again." }
-      - { who: M, text: 'そうですね　右中段の通路だけで　決めないようにします', en: "Right. I'll avoid judging by the middle right aisle alone." }
+      - { who: A, text: '見ているつもりだったけど　右中段の通路に戻ろう', en: "I thought I was watching the mid-right aisle. Let's check it again." }
+      - { who: M, text: 'そうですね　右中段の通路だけで　決めないようにします', en: "Okay. I'll avoid judging by the mid-right aisle alone." }
   - id: an-AR-02-stool-02
     tone: serious
     when: { anomaly: AR-02-stool }
     lines:
-      - { who: M, text: '少し気になる範囲です　右中段の通路を確認してください', en: "That area's been on my mind a little. Please check the middle-right aisle." }
-      - { who: A, text: 'えっ　右中段の通路に気づかなかった　もう一度！', en: "Huh? I missed the middle-right aisle. I'll check again!" }
+      - { who: M, text: '少し気になる範囲です　右中段の通路を確認してください', en: "That area's been on my mind a little. Please check the mid-right aisle." }
+      - { who: A, text: 'えっ　右中段の通路に気づかなかった　もう一度！', en: "Huh? I missed the mid-right aisle. I'll check again!" }
   - id: an-AR-02-tile-color-01
     tone: serious
     when: { anomaly: AR-02-tile-color }
@@ -288,7 +288,7 @@ dialogues:
     when: { anomaly: AR-06-reopened }
     lines:
       - { who: M, text: '周りとのつながりも見て　左の店先を確かめてください', en: "Please check the storefront on the left alongside its surroundings." }
-      - { who: A, text: 'うん　今度は左の店先を　決めつけずに見るね', en: "Right. I'll look at the storefront on the left with an open mind." }
+      - { who: A, text: 'うん　今度は左の店先を　決めつけずに見るね', en: "Okay. I'll look at the storefront on the left with an open mind." }
   - id: an-AR-06-soda-01
     tone: serious
     when: { anomaly: AR-06-soda }
@@ -360,7 +360,7 @@ dialogues:
     when: { anomaly: AR-07-reopened }
     lines:
       - { who: M, text: 'その右の扉　周りと見比べてください', en: "Please compare the door on the right with the surrounding area." }
-      - { who: A, text: 'そうだね　右の扉から全体を確認する', en: "Right. I'll scan the whole scene, starting with the door on the right." }
+      - { who: A, text: 'そうだね　右の扉から全体を確認する', en: "Okay. I'll scan the whole scene, starting with the door on the right." }
   - id: an-AR-07-shoe-v2-01
     tone: serious
     when: { anomaly: AR-07-shoe-v2 }
@@ -390,7 +390,7 @@ dialogues:
     when: { anomaly: AR-07-ticket }
     lines:
       - { who: A, text: '左の階段　もう一度確かめようか', en: "Let's check the stairs on the left again." }
-      - { who: M, text: 'そうですね　左の階段を　含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the stairs on the left." }
+      - { who: M, text: 'そうですね　左の階段を　含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the stairs on the left." }
   - id: an-AR-07-ticket-02
     tone: serious
     when: { anomaly: AR-07-ticket }
@@ -426,13 +426,13 @@ dialogues:
     when: { anomaly: AR-01-wiped-window }
     lines:
       - { who: A, text: '今度は左中段のガラスを見てから　判断しよう', en: "Let's check the mid-left glass before deciding this time." }
-      - { who: M, text: 'そうですね　左中段のガラスと周辺を比べます', en: "Right. I'll compare the mid-left glass and the surrounding area." }
+      - { who: M, text: 'そうですね　左中段のガラスと周辺を比べます', en: "Okay. I'll compare the mid-left glass and the surrounding area." }
   - id: an-AR-01-wiped-window-02
     tone: serious
     when: { anomaly: AR-01-wiped-window }
     lines:
       - { who: M, text: '左中段のガラスの辺り　何か違って見えませんか', en: 'Does anything look different around the mid-left glass?' }
-      - { who: A, text: 'ああ　左中段のガラスを急いで見てた　見直そう', en: "Ah, I rushed past the glass on the middle left. Let's check it again." }
+      - { who: A, text: 'ああ　左中段のガラスを急いで見てた　見直そう', en: "Ah, I rushed past the mid-left glass. Let's check it again." }
   - id: an-AR-04-purple-leaves-01
     tone: serious
     when: { anomaly: AR-04-purple-leaves }
@@ -498,7 +498,7 @@ dialogues:
     when: { anomaly: AR-06-tilted-notice }
     lines:
       - { who: A, text: '焦るとだめだね　右の壁をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the wall on the right." }
-      - { who: M, text: 'そうですね　右の壁を少し引いて見ます', en: "Right. I'll pull back a little and look at the wall on the right." }
+      - { who: M, text: 'そうですね　右の壁を少し引いて見ます', en: "Okay. I'll pull back a little and look at the wall on the right." }
   - id: an-AR-06-tilted-notice-02
     tone: serious
     when: { anomaly: AR-06-tilted-notice }
@@ -558,7 +558,7 @@ dialogues:
     when: { anomaly: AR-05-green-lamp-rim }
     lines:
       - { who: A, text: 'あの左上　天井の器具も見てもらえる？', en: "Can you take a look at the ceiling fixture at the top left?" }
-      - { who: M, text: 'そうですね　左上を含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the top left." }
+      - { who: M, text: 'そうですね　左上を含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the top left." }
   - id: an-AR-05-green-lamp-rim-02
     tone: serious
     when: { anomaly: AR-05-green-lamp-rim }
@@ -654,7 +654,7 @@ dialogues:
     when: { anomaly: AR-08-panel-off }
     lines:
       - { who: A, text: 'ううん　右端の柱が気になる　もう一回見よう', en: "Hmm, the pillar on the far right has been on my mind a little. Let's look again." }
-      - { who: M, text: 'そうですね　右端の柱に視線を戻しましょう', en: "Right. Let's return our gaze to the pillar on the far right." }
+      - { who: M, text: 'そうですね　右端の柱に視線を戻しましょう', en: "Okay. Let's return our gaze to the pillar on the far right." }
   - id: an-AR-08-panel-off-02
     tone: serious
     when: { anomaly: AR-08-panel-off }
@@ -870,12 +870,12 @@ dialogues:
     when: { anomaly: AR-06-wall-stripes }
     lines:
       - { who: A, text: 'さっき決めつけたね　右中段の壁から見直そう', en: "We jumped to conclusions earlier. Let's check the mid-right wall again." }
-      - { who: M, text: '分かりました　右中段の壁のあたりから見ます', en: "Okay, I'll look from around the wall in the middle right." }
+      - { who: M, text: '分かりました　右中段の壁のあたりから見ます', en: "Okay, I'll look from around the mid-right wall." }
   - id: an-AR-06-wall-stripes-02
     tone: serious
     when: { anomaly: AR-06-wall-stripes }
     lines:
-      - { who: M, text: '右中段の壁に見落としがないか　確かめてください', en: "Please make sure we haven't missed anything on the middle right wall." }
+      - { who: M, text: '右中段の壁に見落としがないか　確かめてください', en: "Please make sure we haven't missed anything on the mid-right wall." }
       - { who: A, text: 'よし　右中段の壁を落ち着いて探す', en: "All right. I'll take a careful look at the mid-right wall." }
   - id: an-AR-08-fixture-duplicate-01
     tone: serious
@@ -893,20 +893,20 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-lattice-tile }
     lines:
-      - { who: A, text: 'うーん　視線が止まってたね　左下の床も見よう', en: "Hmm, I got fixated. Let's check the floor on the bottom left too." }
-      - { who: M, text: '了解です　左下の床をもう一度確認します', en: "Understood. I'll check the floor on the lower left again." }
+      - { who: A, text: 'うーん　視線が止まってたね　左下の床も見よう', en: "Hmm, I got fixated. Let's check the floor in the lower left too." }
+      - { who: M, text: '了解です　左下の床をもう一度確認します', en: "Understood. I'll check the floor in the lower left again." }
   - id: an-AR-01-lattice-tile-02
     tone: serious
     when: { anomaly: AR-01-lattice-tile }
     lines:
-      - { who: M, text: '今度は左下の床のほうへ　目を向けてみましょう', en: "Now let's turn our attention to the floor at the bottom left." }
+      - { who: M, text: '今度は左下の床のほうへ　目を向けてみましょう', en: "This time, let's turn our attention to the floor in the lower left." }
       - { who: A, text: 'えっ　左下の床？　もう一度見る！', en: "Huh? The floor in the lower left? I'll look again!" }
   - id: an-AR-04-orange-tile-01
     tone: serious
     when: { anomaly: AR-04-orange-tile }
     lines:
       - { who: A, text: '見ているつもりだったけど　左下の床に戻ろう', en: "I thought I was watching the bottom left floor. Let's check it again." }
-      - { who: M, text: 'そうですね　左下の床だけで　決めないようにします', en: "Right. I'll avoid judging by the bottom left floor alone." }
+      - { who: M, text: 'そうですね　左下の床だけで　決めないようにします', en: "Okay. I'll avoid judging by the bottom left floor alone." }
   - id: an-AR-04-orange-tile-02
     tone: serious
     when: { anomaly: AR-04-orange-tile }
@@ -942,7 +942,7 @@ dialogues:
     when: { anomaly: AR-02-wrapping-paper }
     lines:
       - { who: A, text: '少し引いて見よう　左中段のシャッターの周りも　含めて', en: "Let's zoom out and check around the mid-left shutter too." }
-      - { who: M, text: 'そうですね　左中段のシャッターに　視線を戻しましょう', en: "Right. Let's return our gaze to the mid-left shutter." }
+      - { who: M, text: 'そうですね　左中段のシャッターに　視線を戻しましょう', en: "Okay. Let's return our gaze to the mid-left shutter." }
   - id: an-AR-02-wrapping-paper-02
     tone: serious
     when: { anomaly: AR-02-wrapping-paper }
@@ -990,7 +990,7 @@ dialogues:
     when: { anomaly: AR-02-flower-ornament }
     lines:
       - { who: A, text: 'あの右の壁　端のほうまで見てもらえる？', en: "Can you take a look all the way to the edge of that wall on the right?" }
-      - { who: M, text: 'そうですね　右の壁を含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the right wall." }
+      - { who: M, text: 'そうですね　右の壁を含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the right wall." }
   - id: an-AR-02-flower-ornament-02
     tone: serious
     when: { anomaly: AR-02-flower-ornament }
@@ -1014,7 +1014,7 @@ dialogues:
     when: { anomaly: AR-03-amber-lamp-glow }
     lines:
       - { who: A, text: '少し引いて見よう　右側の周りも含めて', en: "Let's pull back a little and look at it, including the area on the right side." }
-      - { who: M, text: 'そうですね　右側に視線を戻しましょう', en: "Right, let's turn our attention back to the right side." }
+      - { who: M, text: 'そうですね　右側に視線を戻しましょう', en: "Okay. Let's turn our attention back to the right side." }
   - id: an-AR-03-amber-lamp-glow-02
     tone: serious
     when: { anomaly: AR-03-amber-lamp-glow }
@@ -1110,7 +1110,7 @@ dialogues:
     when: { anomaly: AR-06-pot-tag }
     lines:
       - { who: A, text: 'あの左中段　端のほうまで見てもらえる？', en: "Can you take a look all the way to the edge of that mid-left area?" }
-      - { who: M, text: 'そうですね　左中段を含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the mid-left." }
+      - { who: M, text: 'そうですね　左中段を含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the mid-left." }
   - id: an-AR-06-pot-tag-02
     tone: serious
     when: { anomaly: AR-06-pot-tag }
@@ -1134,7 +1134,7 @@ dialogues:
     when: { anomaly: AR-01-noren }
     lines:
       - { who: A, text: '焦るとだめだね　左の店先をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the storefront on the left." }
-      - { who: M, text: 'そうですね　左の店先を少し引いて見ます', en: "Right. I'll pull back a little and look at the storefront on the left." }
+      - { who: M, text: 'そうですね　左の店先を少し引いて見ます', en: "Okay. I'll pull back a little and look at the storefront on the left." }
   - id: an-AR-01-noren-02
     tone: serious
     when: { anomaly: AR-01-noren }
@@ -1146,7 +1146,7 @@ dialogues:
     when: { anomaly: AR-01-door-ajar }
     lines:
       - { who: A, text: 'ううん　左の店先が気になる　もう一回見よう', en: "Hmm, the storefront on the left has been on my mind a little. Let's look again." }
-      - { who: M, text: 'そうですね　左の店先に視線を戻しましょう', en: "Right. Let's turn our attention back to the storefront on the left." }
+      - { who: M, text: 'そうですね　左の店先に視線を戻しましょう', en: "Okay. Let's turn our attention back to the storefront on the left." }
   - id: an-AR-01-door-ajar-02
     tone: serious
     when: { anomaly: AR-01-door-ajar }
@@ -1182,7 +1182,7 @@ dialogues:
     when: { anomaly: AR-04-basket }
     lines:
       - { who: A, text: 'ええと　左のガラスの先まで　視線を動かしてみて', en: "Um, try moving your gaze to the end of the glass on the left." }
-      - { who: M, text: 'そうですね　まず左のガラスを　落ち着いて見ます', en: "Right. I'll take a careful look at the glass on the left first." }
+      - { who: M, text: 'そうですね　まず左のガラスを　落ち着いて見ます', en: "Okay. I'll take a careful look at the glass on the left first." }
   - id: an-AR-04-basket-02
     tone: serious
     when: { anomaly: AR-04-basket }
@@ -1301,14 +1301,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-cat-in-frosted-window }
     lines:
-      - { who: A, text: '念のため　左中段の窓も確かめておこう', en: "Just to be sure, let's also check the window on the middle left." }
-      - { who: M, text: 'はい　左中段の窓の端も　見落とさないようにします', en: "Yes. I'll make sure not to overlook the edge of the middle left window." }
+      - { who: A, text: '念のため　左中段の窓も確かめておこう', en: "Just to be sure, let's also check the mid-left window." }
+      - { who: M, text: 'はい　左中段の窓の端も　見落とさないようにします', en: "Yes. I'll make sure not to overlook the edge of the mid-left window." }
   - id: an-AR-01-cat-in-frosted-window-02
     tone: serious
     when: { anomaly: AR-01-cat-in-frosted-window }
     lines:
-      - { who: M, text: '視点を少しずらして　左中段の窓を見てみましょう', en: "Let's shift our gaze a little and look at the window on the middle left." }
-      - { who: A, text: 'そうか　左中段の窓の前後も見てみるね', en: "I see. I'll check around the window on the middle left too." }
+      - { who: M, text: '視点を少しずらして　左中段の窓を見てみましょう', en: "Let's shift our gaze a little and look at the mid-left window." }
+      - { who: A, text: 'そうか　左中段の窓の前後も見てみるね', en: "I see. I'll check around the mid-left window too." }
   - id: an-AR-01-floor-sign-reflection-inverted-01
     tone: serious
     when: { anomaly: AR-01-floor-sign-reflection-inverted }
@@ -1380,13 +1380,13 @@ dialogues:
     when: { anomaly: AR-01-milk-bottle-crate }
     lines:
       - { who: M, text: 'その右の床際　周りと見比べてください', en: "Please compare the right floor edge with its surroundings." }
-      - { who: A, text: 'そうだね　右の床際から全体を確認する', en: "Right. I'll scan the whole scene, starting with the right floor edge." }
+      - { who: A, text: 'そうだね　右の床際から全体を確認する', en: "Okay. I'll scan the whole scene, starting with the right floor edge." }
   - id: an-AR-01-shutter-stripe-break-01
     tone: serious
     when: { anomaly: AR-01-shutter-stripe-break }
     lines:
       - { who: A, text: 'ええと　左のシャッターの先まで　視線を動かしてみて', en: 'Um, try moving your gaze past the shutter on the left.' }
-      - { who: M, text: 'そうですね　まず左のシャッターを　落ち着いて見ます', en: "Right. I'll take a careful look at the left shutter first." }
+      - { who: M, text: 'そうですね　まず左のシャッターを　落ち着いて見ます', en: "Okay. I'll take a careful look at the left shutter first." }
   - id: an-AR-01-shutter-stripe-break-02
     tone: serious
     when: { anomaly: AR-01-shutter-stripe-break }
@@ -1409,7 +1409,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-shutter-faded-poster }
     lines:
-      - { who: A, text: '今度は左のシャッターを　少し違う角度から見たい', en: "Let's view the left shutter from a new angle this time." }
+      - { who: A, text: '今度は左のシャッターを　少し違う角度から見たい', en: "This time, I want to look at the shutter on the left from a different angle." }
       - { who: M, text: '了解です　左のシャッターの辺りを　比べてみます', en: "Understood. I'll compare the area around the shutter on the left." }
   - id: an-AR-03-shutter-faded-poster-02
     tone: serious
@@ -1470,7 +1470,7 @@ dialogues:
     when: { anomaly: AR-04-poster-colour-restore }
     lines:
       - { who: A, text: '見ているつもりだったけど　左のガラスに戻ろう', en: "I thought I was watching the glass on the left. Let's check it again." }
-      - { who: M, text: 'そうですね　左のガラスだけで　決めないようにします', en: "Right. I'll avoid judging by the glass on the left alone." }
+      - { who: M, text: 'そうですね　左のガラスだけで　決めないようにします', en: "Okay. I'll avoid judging by the glass on the left alone." }
   - id: an-AR-04-poster-colour-restore-02
     tone: serious
     when: { anomaly: AR-04-poster-colour-restore }
@@ -1614,7 +1614,7 @@ dialogues:
     when: { anomaly: AR-05-film-poster }
     lines:
       - { who: A, text: '少し引いて見よう　左側の周りも含めて', en: "Let's zoom out and check around the left side too." }
-      - { who: M, text: 'そうですね　左側に視線を戻しましょう', en: "Right. Let's turn our gaze back to the left side." }
+      - { who: M, text: 'そうですね　左側に視線を戻しましょう', en: "Okay. Let's turn our gaze back to the left side." }
   - id: an-AR-05-film-poster-02
     tone: serious
     when: { anomaly: AR-05-film-poster }
@@ -1638,13 +1638,13 @@ dialogues:
     when: { anomaly: AR-05-joint-into-glass }
     lines:
       - { who: A, text: '少し引いて見よう　左中段の床の周りも含めて', en: "Let's zoom out and check around the mid-left floor too." }
-      - { who: M, text: 'そうですね　左中段の床に視線を戻しましょう', en: "Right. Let's return our gaze to the mid-left floor." }
+      - { who: M, text: 'そうですね　左中段の床に視線を戻しましょう', en: "Okay. Let's return our gaze to the mid-left floor." }
   - id: an-AR-05-joint-into-glass-02
     tone: serious
     when: { anomaly: AR-05-joint-into-glass }
     lines:
       - { who: M, text: '左中段の床の近くも　続けて見てください', en: "Please continue looking near the mid-left floor." }
-      - { who: A, text: 'あっ　左中段の床を先走って見てたかも', en: "Oh, I may have rushed past the middle left floor." }
+      - { who: A, text: 'あっ　左中段の床を先走って見てたかも', en: "Oh, I may have rushed past the mid-left floor." }
   - id: an-AR-05-brick-round-01
     tone: serious
     when: { anomaly: AR-05-brick-round }
@@ -1662,7 +1662,7 @@ dialogues:
     when: { anomaly: AR-05-sign-digit-missing }
     lines:
       - { who: A, text: '焦るとだめだね　右上の店舗をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the upper-right store." }
-      - { who: M, text: 'そうですね　右上の店舗を少し引いて見ます', en: "Right. I'll pull back a little and look at the store on the top right." }
+      - { who: M, text: 'そうですね　右上の店舗を少し引いて見ます', en: "Okay. I'll pull back a little and look at the store on the top right." }
   - id: an-AR-05-sign-digit-missing-02
     tone: serious
     when: { anomaly: AR-05-sign-digit-missing }
@@ -1674,7 +1674,7 @@ dialogues:
     when: { anomaly: AR-06-menu-price-old }
     lines:
       - { who: A, text: '少し引いて見よう　左の通路の周りも含めて', en: "Let's zoom out and check around the left aisle too." }
-      - { who: M, text: 'そうですね　左の通路に視線を戻しましょう', en: "Right. Let's return our gaze to the left aisle." }
+      - { who: M, text: 'そうですね　左の通路に視線を戻しましょう', en: "Okay. Let's return our gaze to the left aisle." }
   - id: an-AR-06-menu-price-old-02
     tone: serious
     when: { anomaly: AR-06-menu-price-old }
@@ -1728,7 +1728,7 @@ dialogues:
     when: { anomaly: AR-06-wall-puddle }
     lines:
       - { who: M, text: 'その右の壁　周りと見比べてください', en: "Please compare the wall on the right side with the surrounding area." }
-      - { who: A, text: 'そうだね　右の壁から全体を確認する', en: "Right. I'll scan the whole scene, starting with the right wall." }
+      - { who: A, text: 'そうだね　右の壁から全体を確認する', en: "Okay. I'll scan the whole scene, starting with the right wall." }
   - id: an-AR-06-ceiling-checker-01
     tone: serious
     when: { anomaly: AR-06-ceiling-checker }
@@ -1746,7 +1746,7 @@ dialogues:
     when: { anomaly: AR-06-lamp-squared }
     lines:
       - { who: A, text: 'あの左の天井　端のほうまで見てもらえる？', en: "Can you take a look all the way to the end of that ceiling on the left?" }
-      - { who: M, text: 'そうですね　左の天井を　含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the ceiling on the left." }
+      - { who: M, text: 'そうですね　左の天井を　含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the ceiling on the left." }
   - id: an-AR-06-lamp-squared-02
     tone: serious
     when: { anomaly: AR-06-lamp-squared }
@@ -1793,7 +1793,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-07-floor-uphill }
     lines:
-      - { who: A, text: '左中段の床　もう一度確かめようか', en: "Let's check the middle left floor again." }
+      - { who: A, text: '左中段の床　もう一度確かめようか', en: "Let's check the mid-left floor again." }
       - { who: M, text: 'はい　左中段の床の近くも確かめます', en: "Yes. I'll check near the mid-left floor too." }
   - id: an-AR-07-floor-uphill-02
     tone: serious
@@ -1853,14 +1853,14 @@ dialogues:
     tone: serious
     when: { anomaly: AR-08-tile-concentric }
     lines:
-      - { who: A, text: '見ているつもりだったけど　左中段の床に戻ろう', en: "I thought I was watching the middle left floor. Let's check it again." }
-      - { who: M, text: 'そうですね　左中段の床だけで　決めないようにします', en: "Right. I'll avoid judging by the mid-left floor alone." }
+      - { who: A, text: '見ているつもりだったけど　左中段の床に戻ろう', en: "I thought I was watching the mid-left floor. Let's check it again." }
+      - { who: M, text: 'そうですね　左中段の床だけで　決めないようにします', en: "Okay. I'll avoid judging by the mid-left floor alone." }
   - id: an-AR-08-tile-concentric-02
     tone: serious
     when: { anomaly: AR-08-tile-concentric }
     lines:
       - { who: M, text: '少し気になる範囲です　左中段の床を確認してください', en: "That area's been on my mind a little. Please check the mid-left floor." }
-      - { who: A, text: 'えっ　左中段の床に気づかなかった　もう一度！', en: "Huh? I missed mid-left floor. I'll check again!" }
+      - { who: A, text: 'えっ　左中段の床に気づかなかった　もう一度！', en: "Huh? I missed the mid-left floor. I'll check again!" }
   - id: an-AR-08-vent-square-01
     tone: serious
     when: { anomaly: AR-08-vent-square }
@@ -1914,13 +1914,13 @@ dialogues:
     when: { anomaly: AR-08-floor-reflection-no-pillar }
     lines:
       - { who: A, text: '今度は左中段の柱を　少し違う角度から見たい', en: "Let's view the mid-left pillar from a new angle this time." }
-      - { who: M, text: '了解です　左中段の柱の辺りを比べてみます', en: "Understood. I'll compare the area around the pillar on the middle left." }
+      - { who: M, text: '了解です　左中段の柱の辺りを比べてみます', en: "Understood. I'll compare the area around the mid-left pillar." }
   - id: an-AR-08-floor-reflection-no-pillar-02
     tone: serious
     when: { anomaly: AR-08-floor-reflection-no-pillar }
     lines:
       - { who: M, text: '左中段の柱の見え方を　周りと比べてください', en: "Please compare the mid-left pillar with its surroundings." }
-      - { who: A, text: 'ああ　左中段の柱は　見ていたつもりなのに', en: "Ah, I thought I was looking at the pillar on the middle left." }
+      - { who: A, text: 'ああ　左中段の柱は　見ていたつもりなのに', en: "Ah, I thought I was looking at the mid-left pillar." }
   - id: an-AR-05-hatch-stain-01
     tone: serious
     when: { anomaly: AR-05-hatch-stain }
@@ -2106,7 +2106,7 @@ dialogues:
     when: { anomaly: AR-01-red-rubber-ball }
     lines:
       - { who: A, text: '焦るとだめだね　右の床をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the floor on the right." }
-      - { who: M, text: 'そうですね　右の床を少し引いて見ます', en: "Right. I'll pull back a little and look at the floor on the right." }
+      - { who: M, text: 'そうですね　右の床を少し引いて見ます', en: "Okay. I'll pull back a little and look at the floor on the right." }
   - id: an-AR-01-red-rubber-ball-02
     tone: serious
     when: { anomaly: AR-01-red-rubber-ball }
@@ -2166,7 +2166,7 @@ dialogues:
     when: { anomaly: AR-04-ceiling-balloon }
     lines:
       - { who: A, text: '見ているつもりだったけど　右の天井に戻ろう', en: "I thought I was watching the ceiling on the right. Let's check it again." }
-      - { who: M, text: 'そうですね　右の天井だけで　決めないようにします', en: "Right. I'll avoid judging by the ceiling on the right alone." }
+      - { who: M, text: 'そうですね　右の天井だけで　決めないようにします', en: "Okay. I'll avoid judging by the ceiling on the right alone." }
   - id: an-AR-04-ceiling-balloon-02
     tone: serious
     when: { anomaly: AR-04-ceiling-balloon }
@@ -2178,7 +2178,7 @@ dialogues:
     when: { anomaly: AR-04-randoseru-red }
     lines:
       - { who: A, text: '今度は左手前の床を見てから　判断しよう', en: "Let's check the front-left floor before deciding this time." }
-      - { who: M, text: 'そうですね　左手前の床と周辺を比べます', en: "Right. I'll compare the near-left floor with its surroundings." }
+      - { who: M, text: 'そうですね　左手前の床と周辺を比べます', en: "Okay. I'll compare the near-left floor with its surroundings." }
   - id: an-AR-04-randoseru-red-02
     tone: serious
     when: { anomaly: AR-04-randoseru-red }
@@ -2286,7 +2286,7 @@ dialogues:
     when: { anomaly: AR-03-floor-tatami }
     lines:
       - { who: A, text: 'あの右手前の床　端のほうまで見てもらえる？', en: "Can you take a look at the edge of that front-right floor?" }
-      - { who: M, text: 'そうですね　右手前の床を　含めて全体を見直します', en: "Right. I'll go over the whole scene again, including the front-right floor." }
+      - { who: M, text: 'そうですね　右手前の床を　含めて全体を見直します', en: "Okay. I'll go over the whole scene again, including the front-right floor." }
   - id: an-AR-03-floor-tatami-02
     tone: serious
     when: { anomaly: AR-03-floor-tatami }
@@ -2310,7 +2310,7 @@ dialogues:
     when: { anomaly: AR-07-wall-clocks }
     lines:
       - { who: A, text: '焦るとだめだね　左上の壁をゆっくり確認しよう', en: "Rushing won't help. Let's take a slow look at the wall in the upper left." }
-      - { who: M, text: 'そうですね　左上の壁を少し引いて見ます', en: "Right. I'll pull back a little and look at the upper left wall." }
+      - { who: M, text: 'そうですね　左上の壁を少し引いて見ます', en: "Okay. I'll pull back a little and look at the upper left wall." }
   - id: an-AR-07-wall-clocks-02
     tone: serious
     when: { anomaly: AR-07-wall-clocks }
@@ -2346,7 +2346,7 @@ dialogues:
     when: { anomaly: AR-08-floor-water-mirror }
     lines:
       - { who: A, text: 'あの左上の床　端のほうまで見てもらえる？', en: "Can you take a look all the way to the edge of that upper left floor?" }
-      - { who: M, text: 'そうですね　左上の床を　含めて全体を見直します', en: "Right. I'll go over it all again, including the floor in the upper left." }
+      - { who: M, text: 'そうですね　左上の床を　含めて全体を見直します', en: "Okay. I'll go over it all again, including the floor in the upper left." }
   - id: an-AR-08-floor-water-mirror-02
     tone: serious
     when: { anomaly: AR-08-floor-water-mirror }
@@ -2370,7 +2370,7 @@ dialogues:
     when: { anomaly: AR-04-glass-fog-handprints }
     lines:
       - { who: A, text: '少し引いて見よう　左のガラスの周りも含めて', en: "Let's zoom out and check around the glass on the left too." }
-      - { who: M, text: 'そうですね　左のガラスに視線を戻しましょう', en: "Right. Let's return our gaze to the glass on the left." }
+      - { who: M, text: 'そうですね　左のガラスに視線を戻しましょう', en: "Okay. Let's return our gaze to the glass on the left." }
   - id: an-AR-04-glass-fog-handprints-02
     tone: serious
     when: { anomaly: AR-04-glass-fog-handprints }
@@ -2442,7 +2442,7 @@ dialogues:
     when: { anomaly: AR-06-wall-same-poster }
     lines:
       - { who: A, text: '見ているつもりだったけど　右上の扉に戻ろう', en: "I thought I was watching the door in the upper right. Let's check it again." }
-      - { who: M, text: 'そうですね　右上の扉だけで　決めないようにします', en: "Right. I'll avoid judging by the door in the upper right alone." }
+      - { who: M, text: 'そうですね　右上の扉だけで　決めないようにします', en: "Okay. I'll avoid judging by the door in the upper right alone." }
   - id: an-AR-06-wall-same-poster-02
     tone: serious
     when: { anomaly: AR-06-wall-same-poster }
@@ -2466,7 +2466,7 @@ dialogues:
     when: { anomaly: AR-08-stacked-crt-tvs }
     lines:
       - { who: A, text: '今度は左のガラスを見てから　判断しよう', en: "Let's check the glass on the left before deciding this time." }
-      - { who: M, text: 'そうですね　左のガラスと周辺を比べます', en: "Right. I'll compare the glass on the left with the surrounding area." }
+      - { who: M, text: 'そうですね　左のガラスと周辺を比べます', en: "Okay. I'll compare the glass on the left with the surrounding area." }
   - id: an-AR-08-stacked-crt-tvs-02
     tone: serious
     when: { anomaly: AR-08-stacked-crt-tvs }
@@ -2478,13 +2478,13 @@ dialogues:
     when: { anomaly: AR-01-bamboo-basket }
     lines:
       - { who: A, text: 'ううん　左の壁が気になる　もう一回見よう', en: "No, the wall on the left has been on my mind a little. Let's look again." }
-      - { who: M, text: 'そうですね　左の壁に視線を戻しましょう', en: "Right. Let's return our gaze to the left wall." }
+      - { who: M, text: 'そうですね　左の壁に視線を戻しましょう', en: "Okay. Let's return our gaze to the left wall." }
   - id: an-AR-01-bamboo-basket-02
     tone: serious
     when: { anomaly: AR-01-bamboo-basket }
     lines:
       - { who: M, text: '左の壁に見落としがないか　確かめてください', en: "Please make sure we haven't missed anything on the left wall." }
-      - { who: A, text: 'そうだね　左の壁から全体を確認する', en: "Right. I'll scan the whole scene, starting with the left wall." }
+      - { who: A, text: 'そうだね　左の壁から全体を確認する', en: "Okay. I'll scan the whole scene, starting with the left wall." }
   - id: an-AR-01-bubble-tea-cup-01
     tone: serious
     when: { anomaly: AR-01-bubble-tea-cup }
@@ -2643,7 +2643,7 @@ dialogues:
         en: "Um, move your gaze to the near-left floor."
       - who: M
         text: そうですね　まず左手前の床を　落ち着いて見ます
-        en: "Right. I'll take a careful look at the near-left floor first."
+        en: "Okay. I'll take a careful look at the near-left floor first."
   - id: an-AR-03-insect-cage-02
     tone: serious
     when:
@@ -2731,7 +2731,7 @@ dialogues:
         en: "Let's check the wall on the far right before deciding this time."
       - who: M
         text: そうですね　右端の壁と周辺を比べます
-        en: "Right. I'll compare the wall on the far right with the surrounding area."
+        en: "Okay. I'll compare the wall on the far right with the surrounding area."
   - id: an-AR-04-tote-bag-02
     tone: serious
     when:
@@ -2907,7 +2907,7 @@ dialogues:
         en: "Let's view the ceiling in the upper right from a new angle this time."
       - who: M
         text: そうですね　右上の天井だけで　決めないようにします
-        en: "Right. I'll avoid judging by the upper-right ceiling alone."
+        en: "Okay. I'll avoid judging by the upper-right ceiling alone."
   - id: an-AR-08-n6-02
     tone: serious
     when:
@@ -2973,7 +2973,7 @@ dialogues:
         en: "Hmm, the ceiling on the left has been on my mind a little. Let's look again."
       - who: M
         text: そうですね　左の天井に視線を戻しましょう
-        en: "Right. Let's return our gaze to the ceiling on the left."
+        en: "Okay. Let's return our gaze to the ceiling on the left."
   - id: an-AR-05-paper-streamers-02
     tone: serious
     when:
@@ -3061,7 +3061,7 @@ dialogues:
         en: "Let's zoom out and check around the right wall too."
       - who: M
         text: そうですね　右の壁に視線を戻しましょう
-        en: "Right. Let's return our gaze to the wall on the right."
+        en: "Okay. Let's return our gaze to the wall on the right."
   - id: an-AR-06-blue-pinwheel-02
     tone: serious
     when:
@@ -3259,7 +3259,7 @@ dialogues:
         en: "Um, move your gaze to the end of the right aisle."
       - who: M
         text: そうですね　まず右の通路を落ち着いて見ます
-        en: "Right. I'll take a careful look at the right aisle first."
+        en: "Okay. I'll take a careful look at the right aisle first."
   - id: an-AR-01-crouching-silhouette-02
     tone: serious
     when:
@@ -3457,7 +3457,7 @@ dialogues:
         en: "Rushing won't help. Let's take a slow look at the ceiling in the upper left."
       - who: M
         text: そうですね　左上の天井を少し引いて見ます
-        en: "Right. I'll pull back a little and look at the ceiling in the upper left."
+        en: "Okay. I'll pull back a little and look at the ceiling in the upper left."
   - id: an-AR-02-ceiling-starry-sky-02
     tone: serious
     when:
@@ -3501,7 +3501,7 @@ dialogues:
         en: 'Um, move your gaze to the end of the left aisle.'
       - who: M
         text: そうですね　まず左の通路を落ち着いて見ます
-        en: "Right. First of all, I'll calmly look at the left aisle."
+        en: "Okay. First of all, I'll calmly look at the left aisle."
   - id: an-AR-05-aisle-silhouette-02
     tone: serious
     when:
@@ -3633,7 +3633,7 @@ dialogues:
         en: "I thought I was watching the wall on the right. Let's check it again."
       - who: M
         text: そうですね　右の壁だけで　決めないようにします
-        en: "Right. I'll avoid judging by the right wall alone."
+        en: "Okay. I'll avoid judging by the right wall alone."
   - id: an-AR-03-floor-shadows-02
     tone: serious
     when:
@@ -3765,7 +3765,7 @@ dialogues:
         en: "Let's check the shutter on the left before deciding this time."
       - who: M
         text: そうですね　左のシャッターと周辺を比べます
-        en: "Right. I'll compare the shutter on the left with the surrounding area."
+        en: "Okay. I'll compare the shutter on the left with the surrounding area."
   - id: an-AR-03-shutter-raised-02
     tone: serious
     when:
@@ -3773,7 +3773,7 @@ dialogues:
     lines:
       - who: M
         text: 左のシャッターの辺り　何か違って見えませんか
-        en: 'Does anything look different around the left shutter?'
+        en: 'Does anything look different around the shutter on the left?'
       - who: A
         text: ああ　左のシャッターを急いで見てた　見直そう
         en: "Ah, I rushed past the shutter on the left. Let's check it again."
@@ -3809,7 +3809,7 @@ dialogues:
         en: "We jumped to conclusions earlier. Let's start with the door on the right."
       - who: M
         text: そうですね　右の扉を少し引いて見ます
-        en: "Right. I'll pull back a little and look at the door on the right."
+        en: "Okay. I'll pull back a little and look at the door on the right."
   - id: an-AR-06-door-gap-light-02
     tone: serious
     when:
@@ -4029,7 +4029,7 @@ dialogues:
         en: "Let's check the wall on the right before deciding this time."
       - who: M
         text: そうですね　右の壁と周辺を比べます
-        en: "Right. I'll compare the wall on the right with the surrounding area."
+        en: "Okay. I'll compare the wall on the right with the surrounding area."
   - id: an-AR-06-wall-height-marks-02
     tone: serious
     when:
@@ -4114,10 +4114,10 @@ dialogues:
     lines:
       - who: A
         text: 今度は左中段の床を　少し違う角度から見たい
-        en: "Let's view the middle left floor from a new angle this time."
+        en: "Let's view the mid-left floor from a new angle this time."
       - who: M
         text: 了解です　左中段の床をもう一度確認します
-        en: "Understood. I'll check the middle left floor again."
+        en: "Understood. I'll check the mid-left floor again."
   - id: an-AR-07-floor-frost-02
     tone: serious
     when:
@@ -4125,7 +4125,7 @@ dialogues:
     lines:
       - who: M
         text: 少し引いて　左中段の床の周囲まで　見てみましょう
-        en: "Let's pull back a little and take a look around the middle left floor."
+        en: "Let's pull back a little and take a look around the mid-left floor."
       - who: A
         text: 左中段の床を　見てるつもりだったのに　だめだね
         en: "I thought I was looking at the mid-left floor. Guess I wasn't really looking."
@@ -4139,7 +4139,7 @@ dialogues:
         en: "I thought I was watching the floor on the left. Let's check it again."
       - who: M
         text: そうですね　左の床だけで　決めないようにします
-        en: "Right. I'll avoid judging by the floor on the left alone."
+        en: "Okay. I'll avoid judging by the floor on the left alone."
   - id: an-AR-07-reflection-cut-02
     tone: serious
     when:
@@ -4194,7 +4194,7 @@ dialogues:
         en: "Please compare the mid-left floor with its surroundings."
       - who: A
         text: ああ　左中段の床は　見ていたつもりなのに
-        en: "Ah, I thought I was looking at the middle left floor."
+        en: "Ah, I thought I was looking at the mid-left floor."
   - id: an-AR-07-glass-crack-01
     tone: serious
     when:
@@ -4293,7 +4293,7 @@ dialogues:
         en: "Let's zoom out and check around the pillar on the left too."
       - who: M
         text: そうですね　左の柱に視線を戻しましょう
-        en: "Right. Let's return our gaze to the pillar on the left."
+        en: "Okay. Let's return our gaze to the pillar on the left."
   - id: an-AR-08-pillar-sparrow-02
     tone: serious
     when:
@@ -4326,7 +4326,7 @@ dialogues:
         en: "Please compare the upper-left ceiling with the surrounding area."
       - who: A
         text: そうだね　左上の天井から全体を確認する
-        en: "Right. I'll scan the whole scene, starting with the upper-left ceiling."
+        en: "Okay. I'll scan the whole scene, starting with the upper-left ceiling."
   - id: an-AR-08-column-door-ajar-01
     tone: serious
     when:
@@ -4381,7 +4381,7 @@ dialogues:
         en: "I thought I was watching the ceiling in the upper left. Let's check it again."
       - who: M
         text: そうですね　左上の天井だけで　決めないようにします
-        en: "Right. I'll avoid judging by the ceiling in the upper left alone."
+        en: "Okay. I'll avoid judging by the ceiling in the upper left alone."
   - id: an-AR-08-ceiling-light-grid-02
     tone: serious
     when:
@@ -4546,7 +4546,7 @@ dialogues:
         en: "Let's check the ceiling in the upper left after looking at the whole scene."
       - who: A
         text: そうだね　左上の天井から全体を確認する
-        en: "Right. I'll scan the whole scene, starting with the ceiling in the upper left."
+        en: "Okay. I'll scan the whole scene, starting with the upper-left ceiling."
   - id: an-AR-02-sign-katakana-gone-01
     tone: serious
     when:
@@ -4601,7 +4601,7 @@ dialogues:
         en: "Can you take a look all the way to the edge of that upper left ceiling?"
       - who: M
         text: そうですね　左上の天井に視線を戻しましょう
-        en: "Right. Let's return our gaze to the ceiling in the upper left."
+        en: "Okay. Let's return our gaze to the ceiling in the upper left."
   - id: an-AR-08-ceiling-hole-upside-corridor-02
     tone: serious
     when:

@@ -536,7 +536,7 @@ describe('the progress line of the child shift and the ending (#490 #491)', () =
       '子供の家の捜査は、すでに動いている。'
     )
     expect(STAGES.child.lines[1].en).toBe(
-      'Already looking into the child’s family.'
+      'The family inquiry is already under way.'
     )
     const before = buildNote(
       { mode: 'before', save: save({ loops: 8, flags: childFlags }) },

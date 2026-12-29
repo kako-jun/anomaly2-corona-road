@@ -147,7 +147,7 @@ export const notes = {
         k(
           'child',
           '子供の家の捜査は、すでに動いている。',
-          'Already looking into the child’s family.'
+          'The family inquiry is already under way.'
         ),
       ],
       scrib: [
@@ -191,7 +191,7 @@ export const notes = {
   finalFound: k(
     'child',
     '子供を発見。家の捜査が動き出した。',
-    'Child found. Family inquiry under way.'
+    'Child found. The family inquiry begins.'
   ),
 
   // Only reachable after the child is found (the true ending, docs/corona-road/story.md).

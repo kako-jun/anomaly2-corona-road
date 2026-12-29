@@ -10,7 +10,7 @@ dialogues:
   - id: chatter-02
     tone: light
     lines:
-      - { who: A, text: 'えっ　その髪留め新しくした？　つやつやしてる', en: "Hey, did you get a new hair tie? It's so shiny." }
+      - { who: A, text: 'えっ　その髪留め新しくした？　つやつやしてる', en: "Hey, did you get a new hair clip? It's so shiny." }
       - { who: M, text: 'はい　金沢の店で見つけました　黒なら仕事でも大丈夫ですよ', en: "Yes, I found it at a shop in Kanazawa. Black is fine for work too." }
       - { who: A, text: 'うん　似合ってる　すごくいい', en: "Yeah, it suits you. It looks really nice." }
       - { who: M, text: 'そうですか　よかったです', en: "Really? I'm glad." }
@@ -128,7 +128,7 @@ dialogues:
     tone: light
     lines:
       - { who: A, text: '夜勤明けって　温かいもの食べたくならない？', en: "After a night shift, don't you want something warm to eat?" }
-      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Yes, miso soup is nice." }
+      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Yes, miso soup would be nice." }
       - { who: A, text: 'そうなの！　それだけのために　店を探す日もある', en: "Exactly! Some days I go looking for a place just for that." }
       - { who: M, text: '出河さんは　食べる店を決めるのが早いですね', en: "You're quick to pick a place to eat, Ms. Dekawa." }
   - id: chatter-20

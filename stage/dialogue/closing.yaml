@@ -89,7 +89,7 @@ dialogues:
     when: { result: dawn, quota: met }
     lines:
       - { who: A, text: '夜勤明け　温かいもの食べたくなるね', en: "I always want something warm after a night shift." }
-      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Miso soup would be nice." }
+      - { who: M, text: 'はい　味噌汁とかいいですよ', en: "Yes, miso soup would be nice." }
       - { who: A, text: '今朝もそれにしようかな', en: "Maybe I'll have that again this morning." }
   - id: closing-dawn-15
     tone: light
