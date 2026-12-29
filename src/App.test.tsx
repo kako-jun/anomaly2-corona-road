@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -16,10 +16,25 @@ vi.mock('@stage/stage.config', async importOriginal => {
   }
 })
 import { SAVE_KEY } from './utils/saveData'
+import { LANGUAGE_KEY } from './utils/language'
 import {
   initInstallPrompt,
   resetInstallPromptForTest,
 } from './utils/installPrompt'
+
+// The preloads are only watched: which language they were asked for.
+const preload = vi.hoisted(() => ({ title: vi.fn(), report: vi.fn() }))
+vi.mock('./utils/uiPreload', async importOriginal => ({
+  ...(await importOriginal<typeof import('./utils/uiPreload')>()),
+  preloadTitleNotes: (language: string) => {
+    preload.title(language)
+    return Promise.resolve()
+  },
+  preloadReportNotes: (language: string) => {
+    preload.report(language)
+    return Promise.resolve()
+  },
+}))
 
 // A fresh save store per test (the real one keeps the last save in memory); the App itself is imported once.
 vi.mock('./utils/saveData', async importOriginal => {
@@ -142,7 +157,32 @@ describe('App: title -> investigation note (#297) and the language from the brow
     expect(screen.getByText('捜査メモ')).toBeInTheDocument()
   })
 
-  it('there is no language key, and nothing is saved about the language', async () => {
+  it('the title language menu switches the page, the note and the preloaded notes (#37)', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'Language' }))
+    preload.title.mockClear()
+    preload.report.mockClear()
+    await userEvent.click(screen.getByRole('menuitemradio', { name: '日本語' }))
+    expect(document.documentElement.lang).toBe('ja')
+    expect(screen.getByRole('region', { name: '遊び方' })).toBeInTheDocument()
+    expect(preload.title).toHaveBeenLastCalledWith('ja')
+    await waitFor(() => expect(preload.report).toHaveBeenCalledWith('ja'))
+    await userEvent.click(screen.getByRole('button', { name: 'START SHIFT' }))
+    expect(screen.getByText('捜査メモ')).toBeInTheDocument()
+  })
+
+  it('START OVER keeps the chosen language (#37)', async () => {
+    seed({ loops: 9, endingReached: true, flags: { elder1: true } })
+    localStorage.setItem(LANGUAGE_KEY, 'ja')
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'START OVER' }))
+    await userEvent.click(screen.getByRole('button', { name: 'ERASE ALL' }))
+    expect(localStorage.getItem(LANGUAGE_KEY)).toBe('ja')
+    expect(document.documentElement.lang).toBe('ja')
+    expect(screen.getByRole('region', { name: '遊び方' })).toBeInTheDocument()
+  })
+
+  it('has no JA / EN keys, and the save carries nothing about the language', async () => {
     render(<App />)
     expect(screen.queryByRole('button', { name: 'JA' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'EN' })).toBeNull()

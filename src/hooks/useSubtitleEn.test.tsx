@@ -6,7 +6,7 @@ import { SUBTITLE_GAP_MS } from '../utils/subtitle'
 import { SubtitleInput, useSubtitle } from './useSubtitle'
 
 // The English subtitle path (#326), with the switch and the language controlled by the test.
-// Fixtures only: stage/dialogue/*.yaml carries no en yet.
+// Fixtures only: the wording of stage/dialogue/*.yaml is not the subject here (dialogueEnglish.test.ts covers it).
 const H = vi.hoisted(() => ({
   enabled: true,
   language: 'en' as 'ja' | 'en',

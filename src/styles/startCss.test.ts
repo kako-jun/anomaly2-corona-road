@@ -99,9 +99,14 @@ describe('start.css: the notes', () => {
       if (/radial-gradient/.test(d.value))
         expect(d.prop).toMatch(/^(-webkit-)?mask-image$/)
     })
-    // the only backgrounds are the tear bands and the pager's filled dot
+    // the only backgrounds are the tear bands, the pager's filled dot, and the open language menu (#37) with its mark
     root.walkRules(r => {
-      if (/start-band|start-pager-dots i\.on/.test(r.selector)) return
+      if (
+        /start-band|start-pager-dots i\.on|start-lang-menu($| button\[aria-checked)/.test(
+          r.selector
+        )
+      )
+        return
       r.walkDecls(/^background/, d => {
         expect(d.value, r.selector).toMatch(/^(transparent|none|#0a0a0a)/)
       })
@@ -136,8 +141,10 @@ describe('start.css: the notes', () => {
     )
     expect(decl('.start-notes', 'width')).toBeUndefined()
   })
-  it('has no language switch (the language comes from the browser only)', () => {
-    expect(code).not.toMatch(/start-lang/)
+  it('gives the language switch targets of at least 44px (#37)', () => {
+    expect(decl('.start-lang-key', 'width')).toBe('44px')
+    expect(decl('.start-lang-key', 'height')).toBe('44px')
+    expect(decl('.start-lang-menu button', 'min-height')).toBe('44px')
   })
 })
 

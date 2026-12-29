@@ -26,6 +26,7 @@ export const STAGE_BOUND_TESTS: readonly string[] = [
   'src/utils/anomalyLedger.test.ts',
   'src/utils/anomalyLedgerPlugin.test.ts',
   'src/utils/dialogueEngine.test.ts',
+  'src/utils/dialogueEnglish.test.ts',
   'src/utils/dialogueLedger.test.ts',
   'src/utils/dialoguePhrases.corona.test.ts',
   'src/utils/dialogueLedgerPlugin.test.ts',

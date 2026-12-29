@@ -15,7 +15,9 @@ At 360x640 ... 3440x1440, in Japanese and English, it checks
      on every page (1/3 ... 3/3); on a wide / landscape screen the note's right edge is the START key's (within 2px)
   4. the page turns by click, by keyboard (Enter, arrows), by touch-style drag and by mouse drag, wraps from the last to the first,
      the pager text follows, and the note area (>= 44px) is the tap target
-  5. the picture files really have the size the table says, and the language follows the browser's locale (ja-JP / en-US) with no switch on screen
+  5. the picture files really have the size the table says, and the language follows the browser's locale (ja-JP / en-US) until the
+     player picks one with the globe at the top right (#37: >= 44px, clear of the metadata, the install overlay and the
+     note, kept over a reload)
   6. with prefers-reduced-motion the photo does not move
   7. (once) a noise burst appears within 8 s (the longest gap is 3.5 s) and lasts under 1.4 s
   8. the START OVER confirmation (after the true ending): ERASE ALL on top and CANCEL below, the same width and height
@@ -97,7 +99,7 @@ SWEEP = """([sign]) => {
   const noteHidden = sec.getBoundingClientRect().height === 0 && getComputedStyle(sec).visibility === 'hidden'
   const noteVisible = noteImg && !noteHidden
   // The top-left metadata and install overlay cover the board too, when present.
-  const topKeys = [...document.querySelectorAll('.start-meta, .install-banner')].map(rr)
+  const topKeys = [...document.querySelectorAll('.start-meta, .install-banner, .start-lang-key')].map(rr)
   const cover = [noteVisible && rr(noteImg), rr(document.querySelector('.start-deck')), ...topKeys].filter(Boolean)
   const inter = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))
   let minSlack = 1e9, minSign = 1, minClear = 1
@@ -118,6 +120,17 @@ SWEEP = """([sign]) => {
   for (const ty of [0, dy]) for (let t = 0; t <= dx; t += 250) at(t, ty)
   for (const tx of [0, dx]) for (let t = 0; t <= dy; t += 250) at(tx, t)
   return {minSlack, minSign, minClear}
+}"""
+
+# (#37) what the open language switch (the key and its menu) lies on
+LANG_OVERLAPS = """() => {
+  const mine = [...document.querySelectorAll('.start-lang-key, .start-lang-menu')].map(e => e.getBoundingClientRect())
+  return ['.start-meta', '.install-banner', '.start-stack img:not(.start-off)', '.start-deck'].filter(s => {
+    const e = document.querySelector(s)
+    if (!e) return false
+    const b = e.getBoundingClientRect()
+    return mine.some(a => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+  })
 }"""
 
 # The mask in start.css: closest-side radial gradient, 1 at the centre, 0.7 at 40%, 0 at the edge (keep in step with it)
@@ -437,11 +450,22 @@ def main():
                             errs.append(f"note picture is {nw}x{nh}")
                     if p.evaluate(DARK):
                         errs.append(f"dark / solid surface: {p.evaluate(DARK)}")
-                    # the language comes from the browser's locale; there is no switch
+                    # the language comes from the browser's locale until the player picks one (#37)
                     if p.evaluate("() => document.querySelector('.start-notes').lang") != lang:
                         errs.append("notes are not in the browser's language")
-                    if p.locator(".start-lang, .start-lang-key").count():
-                        errs.append("a language switch is on screen")
+                    globe = p.locator(".start-lang-key").bounding_box()
+                    if globe["width"] < 44 or globe["height"] < 44 or globe["x"] + globe["width"] > w:
+                        errs.append(f"language key too small or outside the viewport {globe}")
+                    other = "en" if lang == "ja" else "ja"
+                    p.click(".start-lang-key")
+                    menu = p.evaluate(LANG_OVERLAPS)
+                    if menu:
+                        errs.append(f"the language switch overlaps {menu}")
+                    p.click(f".start-lang-menu button[lang='{other}']")
+                    p.reload()
+                    p.wait_for_selector(".start-screen")
+                    if p.evaluate("() => [document.documentElement.lang, document.querySelector('.start-notes').lang]") != [other, other]:
+                        errs.append("the chosen language is not kept over a reload")
                     p.close()
                     ctx.close()
                     print(f"{lang} {w}x{h}: sign under strong blur {bl.get('bad', 0):.0%} of the time, edges kept {keep:.0%}, picture changed {vis:.1f}; photo margin {sw.get('minSlack', 0):.1f}px, sign on screen {sw.get('minSign', 0):.0%}, clear of note/key {sw.get('minClear', 0):.0%} -> {'; '.join(errs) or 'ok'}")

@@ -8,6 +8,7 @@ import { playPaper } from '../utils/paperSounds'
 import { nextPage, prevPage, swipeDirection } from '../utils/titlePager'
 import { initialPerf, stepPerf } from '../utils/titlePerf'
 import type { PerfLevel } from '../utils/titlePerf'
+import { LanguageSwitch } from './LanguageSwitch'
 import { TitleNoise } from './TitleNoise'
 import { stage } from '@stage/stage.config'
 
@@ -29,8 +30,10 @@ interface StartScreenProps {
   endingReached?: boolean
   /** Wipe the progress (called after the confirmation). */
   onStartOver?: () => void
-  /** The language of the notes' pictures (#292) and of the START OVER note and confirmation (#494), decided from the browser by the app. */
+  /** The language of the notes' pictures (#292) and of the START OVER note and confirmation (#494), decided by the app. */
   language?: Language
+  /** The player picked a language with the globe at the top right (#37). */
+  onLanguageChange?: (language: Language) => void
 }
 
 const startKeyClass = 'key start-key'
@@ -79,6 +82,7 @@ export const StartScreen = ({
   endingReached = false,
   onStartOver,
   language = 'ja',
+  onLanguageChange,
 }: StartScreenProps) => {
   const [views, setViews] = useState<number | null>(null)
   useEffect(() => {
@@ -193,6 +197,7 @@ export const StartScreen = ({
           </svg>
         </a>
       </div>
+      <LanguageSwitch language={language} onChange={onLanguageChange} />
       <div
         className={confirming ? 'start-foot start-foot--confirm' : 'start-foot'}
       >

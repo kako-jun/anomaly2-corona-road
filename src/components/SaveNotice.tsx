@@ -1,5 +1,11 @@
 import { useMemo } from 'react'
+import { currentLanguage, type Language } from '../utils/language'
 import { canPersist, load, probe } from '../utils/saveData'
+
+const TEXT: Record<Language, string> = {
+  ja: '進行を保存できません',
+  en: 'Progress cannot be saved',
+}
 
 /**
  * Always-on notice when progress cannot be stored (private browsing, blocked site data). Never
@@ -16,7 +22,7 @@ export const SaveNotice = () => {
   if (canPersist()) return null
   return (
     <div className="save-notice" role="status">
-      Progress cannot be saved
+      {TEXT[currentLanguage()]}
     </div>
   )
 }

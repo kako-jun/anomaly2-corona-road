@@ -2,6 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PX_FULL_RANGE, knobAngle } from '../utils/knob'
+import { LANGUAGE_KEY } from '../utils/language'
 import { Knob } from './Knob'
 
 beforeEach(() => {
@@ -211,4 +212,13 @@ describe('Knob drag when the cabinet is mirrored (RT-UI-16)', () => {
       vi.unstubAllGlobals()
     }
   })
+})
+
+it('explains itself in the chosen language (#37)', () => {
+  localStorage.setItem(LANGUAGE_KEY, 'ja')
+  render(<Knob label="Brightness" value={50} onChange={() => {}} />)
+  expect(document.body.textContent).toContain(
+    'Enter か Space で中央に戻します。'
+  )
+  localStorage.clear()
 })

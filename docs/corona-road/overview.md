@@ -21,7 +21,7 @@
 ### Atmosphere
 
 - **Retro Horror**: Inspired by analog horror and surveillance footage aesthetics
-- **English-only UI (HUD and equipment labels)**: Creates alienation and professional surveillance system feel. Subtitles are Japanese (see `docs/corona-road/story.md`); the title notes follow the chosen language (docs/engine/cabinet-design.md §7)
+- **English-only UI (HUD and equipment labels)**: Creates alienation and professional surveillance system feel. Subtitles, the title notes and the other words to read follow the game's language, Japanese or English (the browser's, or the one chosen on the title, #37; docs/engine/cabinet-design.md §7)
 - **Minimalist**: Focus on tension, not jump scares
 - **Showa Era Aesthetics**: 1960s-80s Japanese underground corridor design
 
