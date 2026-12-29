@@ -91,7 +91,7 @@ describe('report notes table (#346)', () => {
       const n = REPORT_NOTE_TABLE.notes.find(x => x.id === id)
       return n ? n[l].lines.join('\n') : ''
     }
-    // person: animals are not people; object / environment: floor, wall, ceiling; camera: a surface across the view
+    // person: animals are not people; object / environment: floor, wall, ceiling; camera: a whole surface (ja: 画面を横切る面)
     expect(words('Person', 'ja')).toContain('動物は含まない')
     expect(words('Person', 'en')).toContain('Not animals')
     expect(words('Object', 'ja')).toContain('床や壁、天井')
@@ -99,7 +99,7 @@ describe('report notes table (#346)', () => {
     expect(words('Object', 'en')).toMatch(/floors, walls, ceilings/i)
     expect(words('Environment', 'en')).toMatch(/floor, wall, ceiling/i)
     expect(words('Camera', 'ja')).toContain('横切る')
-    expect(words('Camera', 'en')).toContain('across the view')
+    expect(words('Camera', 'en')).toContain('whole surface')
   })
 
   it('the notes are not preloaded: index.html names none of them (they load when the dialog opens)', () => {
