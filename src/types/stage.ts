@@ -46,7 +46,12 @@ export interface StageConfig {
     /** Optional first-play movie, served from the stage's public files. */
     openingMovie?: string
     /** Timed inner thoughts over the opening movie, in seconds. */
-    openingSubtitles?: readonly { start: number; end: number; text: string }[]
+    openingSubtitles?: readonly {
+      start: number
+      end: number
+      /** `ja` breaks only at its full-width spaces; `en` wraps by words. */
+      text: { ja: string; en: string }
+    }[]
   }
   site: {
     /** The public URL, put at the end of the shared text. */

@@ -285,16 +285,21 @@ export const OpeningMovie = ({
           aria-live="polite"
           aria-atomic="true"
         >
-          {subtitle && (
-            <div lang="ja">
-              {subtitle.text.split('　').map((phrase, i) => (
-                <Fragment key={i}>
-                  {i > 0 && '　'}
-                  <span className="seg">{phrase}</span>
-                </Fragment>
-              ))}
-            </div>
-          )}
+          {subtitle &&
+            (language === 'en' ? (
+              <div className="en" lang="en">
+                {subtitle.text.en}
+              </div>
+            ) : (
+              <div lang="ja">
+                {subtitle.text.ja.split('　').map((phrase, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && '　'}
+                    <span className="seg">{phrase}</span>
+                  </Fragment>
+                ))}
+              </div>
+            ))}
         </div>
         {covered && (
           <div className="opening-movie-noise">

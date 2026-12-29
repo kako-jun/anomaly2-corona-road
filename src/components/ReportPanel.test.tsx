@@ -134,8 +134,8 @@ describe('ReportDialog', () => {
   describe('category notes (#236, pictures and Japanese in #346)', () => {
     const EN: Record<string, string> = {
       Camera:
-        'The whole picture glitches. Noise, black screen, drift. A surface across the view changes.',
-      Object: 'Things appear, vanish, change. Floor, wall, ceiling things too.',
+        'The whole picture glitches. Noise, black screen, drift. A whole surface changes.',
+      Object: 'Things appear, vanish, change. Things on floors, walls, ceilings.',
       Environment:
         "Changes in light. The floor, wall, ceiling surface. Doors, the building's structure.",
       Person:

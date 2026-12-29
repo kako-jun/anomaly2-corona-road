@@ -4,6 +4,9 @@ exports[`does everything in the same order as before 1`] = `
 {
   "head": [
     "read corona-road:save",
+    "read corona-road:save:language",
+    "read corona-road:save:language",
+    "read corona-road:save:language",
     "set timeout#1 120ms",
     "set timeout#2 1500ms",
     "audio unlock",
@@ -19,6 +22,7 @@ exports[`does everything in the same order as before 1`] = `
     "fire timeout#3 4000ms",
     "read corona-road:save",
     "random 0.600000",
+    "read corona-road:save:language",
     "clear timeout#3 4000ms",
     "set timeout#4 600ms",
     "fire timeout#4 600ms",
@@ -29,12 +33,8 @@ exports[`does everything in the same order as before 1`] = `
     "set timeout#6 3400ms",
     "fire timeout#5 0ms",
     "screen {"fx":null,"inert":false,"status":"TIME22:00REPORTS0/4STRIKES","colon":"clock-colon","knobs":["50","50","100"],"keys":["key pressed","key","key","key","k",
-    "fire timeout#6 3400ms",
-    "clear timeout#6 3400ms",
-    "set timeout#7 600ms",
-    "fire timeout#7 600ms",
   ],
-  "lines": 1316,
-  "sha256": "16399d291adaedad",
+  "lines": 1369,
+  "sha256": "6f288e5c8cd532e1",
 }
 `;

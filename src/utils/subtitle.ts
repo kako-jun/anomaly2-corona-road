@@ -3,10 +3,15 @@ export const SUBTITLE_GAP_MS = 600
 const MIN_HOLD_MS = 2200
 const BASE_HOLD_MS = 1600
 const PER_CHAR_MS = 120
+// an English line spells the same thing with about twice as many characters, each read faster (#37)
+const EN_PER_CHAR_MS = 50
 
-/** How long a subtitle stays on screen, by its length. */
-export const subtitleHoldMs = (text: string): number =>
-  Math.max(MIN_HOLD_MS, BASE_HOLD_MS + text.length * PER_CHAR_MS)
+/** How long a subtitle stays on screen, by its length and its language. */
+export const subtitleHoldMs = (text: string, english = false): number =>
+  Math.max(
+    MIN_HOLD_MS,
+    BASE_HOLD_MS + text.length * (english ? EN_PER_CHAR_MS : PER_CHAR_MS)
+  )
 
 /**
  * The longest phrase (the text between two full-width spaces, docs/engine/dialogue-ledger.md) a line of the script may have. A

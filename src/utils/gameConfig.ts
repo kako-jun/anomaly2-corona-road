@@ -100,11 +100,10 @@ export const DIALOGUE_CONFIG = {
 }
 
 /**
- * Master switch of the English subtitles (#326). While false, the subtitles stay Japanese even in an English
- * environment; turn it on once the `en` lines of `stage/dialogue/` are in and the Japanese has been playtested enough
- * (language policy, 2026-11-10). The only place this is read is `useSubtitle.ts` (through `pickSubtitle`).
+ * Master switch of the English subtitles (#326). While true, an English game (the browser's language, or the one
+ * chosen on the title, #37) shows each line's `en`. The only place this is read is `useSubtitle.ts` (through `pickSubtitle`).
  */
-export const SUBTITLE_EN_ENABLED = false
+export const SUBTITLE_EN_ENABLED = true
 
 /** The REPORT lamp blinks while this many anomalies or more are unreported (#344). */
 export const ALERT_UNREPORTED_MIN = 3

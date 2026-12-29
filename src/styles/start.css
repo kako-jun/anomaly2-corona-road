@@ -348,6 +348,71 @@ body.start-open #root {
   fill: currentColor;
   filter: drop-shadow(0 1px 2px #000);
 }
+/* ----- the language switch (#37): a bare globe at the top right, like the metadata at the top left ----- */
+.start-lang {
+  position: absolute;
+  z-index: 5;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: var(--start-hi);
+}
+.start-lang button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.start-lang button:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: -3px;
+}
+.start-lang-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.start-lang-key svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
+}
+/* the choices: the same dark box as the install overlay, so the words read over the photo */
+.start-lang-menu {
+  display: flex;
+  flex-direction: column;
+  background: rgb(3 10 4 / 0.82);
+  border: 1px solid rgb(232 217 160 / 0.35);
+}
+.start-lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* the mark of the language in use: the pager's dot */
+.start-lang-menu button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.start-lang-menu button[aria-checked='true']::before {
+  background: currentColor;
+}
 .start-pager-dots {
   display: inline-flex;
   gap: 5px;

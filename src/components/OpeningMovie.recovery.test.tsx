@@ -53,14 +53,18 @@ const mediaError = async (video: HTMLVideoElement) => {
 const setError = (video: HTMLVideoElement, error: object | null) =>
   Object.defineProperty(video, 'error', { configurable: true, value: error })
 
-const mount = (preparing = false, strict = false) => {
+const mount = (
+  preparing = false,
+  strict = false,
+  language: 'ja' | 'en' = 'en'
+) => {
   const onFinish = vi.fn()
   const onError = vi.fn()
   const node = (p: boolean) => {
     const movie = (
       <OpeningMovie
         src="blob:movie"
-        language="en"
+        language={language}
         preparing={p}
         onFinish={onFinish}
         onError={onError}
@@ -448,7 +452,7 @@ describe('recovery during playback', () => {
 
   it('hides the subtitle under the noise and shows it again afterwards', async () => {
     const line = stage.title.openingSubtitles![0]
-    const m = mount()
+    const m = mount(false, false, 'ja')
     await flush()
     m.video.currentTime = line.start
     fireEvent.timeUpdate(m.video)
@@ -602,26 +606,40 @@ describe('subtitles', () => {
     return sub.textContent
   }
 
-  it('shows each line from its start up to, not including, its end, and nothing between', () => {
-    const m = mount()
-    expect(lines).toHaveLength(5)
-    for (const line of lines) {
-      expect(shown(m, line.start - 0.01)).toBe('')
-      expect(shown(m, line.start)).toBe(line.text)
-      expect(shown(m, line.end - 0.01)).toBe(line.text)
-      expect(shown(m, line.end)).toBe('')
+  it.each(['ja', 'en'] as const)(
+    'shows each %s line from its start up to, not including, its end, and nothing between',
+    language => {
+      const m = mount(false, false, language)
+      expect(lines).toHaveLength(5)
+      for (const line of lines) {
+        expect(shown(m, line.start - 0.01)).toBe('')
+        expect(shown(m, line.start)).toBe(line.text[language])
+        expect(shown(m, line.end - 0.01)).toBe(line.text[language])
+        expect(shown(m, line.end)).toBe('')
+      }
     }
+  )
+
+  it('shows English words, wrapped by words, in an English game (#37)', () => {
+    const m = mount()
+    shown(m, lines[0].start)
+    const text = m.container.querySelector('.movie-sub div')!
+    expect(text).toHaveAttribute('lang', 'en')
+    expect(text).toHaveClass('en')
+    expect(text.querySelector('.seg')).toBeNull()
+    for (const l of lines)
+      expect(l.text.en).toMatch(/^[\x20-\x7e]*[A-Za-z][\x20-\x7e]*$/)
   })
 
-  it('breaks a line only between phrases, in Japanese even for English, and is read out', () => {
-    const m = mount()
+  it('breaks a Japanese line only between phrases, and is read out', () => {
+    const m = mount(false, false, 'ja')
     shown(m, lines[0].start)
     const sub = m.container.querySelector('.movie-sub')!
     expect(sub).toHaveAttribute('aria-live', 'polite')
     expect(sub).toHaveAttribute('aria-atomic', 'true')
     expect(sub.querySelector('div')).toHaveAttribute('lang', 'ja')
     expect([...sub.querySelectorAll('.seg')].map(e => e.textContent)).toEqual(
-      lines[0].text.split('　')
+      lines[0].text.ja.split('　')
     )
     expect(m.video).toHaveAttribute('aria-hidden', 'true')
   })

@@ -219,7 +219,7 @@ export const useSubtitle = (input: SubtitleInput) => {
       later(() => {
         commit()
         setView({ text, english, visible: true })
-        later(showLine, subtitleHoldMs(text))
+        later(showLine, subtitleHoldMs(text, english))
       }, SUBTITLE_GAP_MS)
     }
 
