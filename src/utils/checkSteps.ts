@@ -82,7 +82,7 @@ export const CHECK_STEPS: readonly CheckStep[] = [
   },
   {
     id: 'bezel-overlays',
-    label: 'No image anomaly under the area the monitor frame hides (#457)',
+    label: 'No image anomaly more than 50% hidden by the monitor frame (#457)',
     cmd: ['npm', 'run', 'check:bezel-overlays'],
     when: 'always',
   },

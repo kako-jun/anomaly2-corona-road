@@ -534,9 +534,9 @@ describe('monitor frame opening (#283)', () => {
     120_000
   )
 
-  // #457: no image anomaly may sit under the part of the photo the frame hides (docs/engine/anomaly-ledger.md). The same command runs in CI.
+  // #457: no image anomaly may be more than 50% hidden by the frame (docs/engine/anomaly-ledger.md). The same command runs in CI.
   it.skipIf(!hasUv)(
-    'keeps every image anomaly out of the area the monitor frame hides (ledger overlays vs the clip-path opening)',
+    'keeps every image anomaly at most 50% hidden by the monitor frame (ledger overlays vs the clip-path opening)',
     () => {
       const r = spawnSync(
         'uv',

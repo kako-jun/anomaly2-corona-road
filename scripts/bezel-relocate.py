@@ -422,7 +422,7 @@ def main():
     s = sub.add_parser("rimtint"); s.add_argument("--cam", type=int, required=True); s.add_argument("--box", required=True); s.add_argument("--lum", type=float, default=150)
     s.add_argument("--rgb", type=lambda v: tuple(int(x) for x in v.split(",")), default=(150, 225, 160)); s.add_argument("--gain", type=float, default=1.0); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_rimtint)
     s = sub.add_parser("trim"); s.add_argument("--in", dest="inp", required=True); s.add_argument("--cam", type=int, required=True); s.add_argument("--origin", required=True)
-    s.add_argument("--margin", type=float, default=8); s.add_argument("--fade", default=""); s.add_argument("--fade-px", type=int, default=10); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_trim)
+    s.add_argument("--margin", type=float, required=True); s.add_argument("--fade", default=""); s.add_argument("--fade-px", type=int, default=10); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_trim)
     s = sub.add_parser("extend"); s.add_argument("--in", dest="inp", required=True); s.add_argument("--step", required=True); s.add_argument("--copies", type=int, default=1); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_extend)
     a = p.parse_args()
     a.fn(a)

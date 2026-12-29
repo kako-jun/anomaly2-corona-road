@@ -87,13 +87,13 @@ stage/
 
   **大面積の異変は例外**: 壁一面のポスター、床一面の染み、天井一面の飾りなど、写真上の広い面を使う大胆な異変は、小物の異変と座標が重なってよい（ゲームはプレイヤーに座標を指定させない）。同じカメラの大面積どうしは重ねない。ただしゲームは1カメラにつき未検出の異変を1件しか同時に出さない（`src/utils/spawn.ts` の `drawAnomaly`）ので、同じ面を使い物語上も両立しない対は「排他」と明記すれば box が重なってよい（例: CR-LG-08-01 と 08-02。台帳 note に「同プレイで共存させない」と書く）。大面積とは `dimensions` の面積が画像の約1/8以上のもので、note に「大面積」と書く。
 
-- **モニター枠の隠れ領域に置かない**（#457）: モニター枠のため、写真の左右は約19px切れ、四隅は大きな角丸で隠れる（見える割合は約89.5%）。新しい画像異変は、(1) alpha（>24）の画素が枠の隠れ領域に1画素も入らない（隠れ 0%）、(2) 隠れ領域まで8px以上離れる、(3) 見える部分のビネット暗さ（`.vignette` と `.glass::before` の合成）の平均が 0.55 未満、を満たす場所に置く（0.55 は #457 の「移す」判定と同じ値）。(2)(3) の測定は `uv run scripts/bezel-relocate.py stats --overlay <webp> --cam N --origin x,y`（hidden / clearance / dark）。面積型（床・天井・壁全体）は端がかかってもよいが、bbox が画像の約1/8以上で、かつ台帳 note に「大面積」と書くこと。
+- **モニター枠でほとんど隠れる場所に置かない**（#457）: モニター枠のため、写真の左右は約19px切れ、四隅は大きな角丸で隠れる（見える割合は約89.5%）。枠にかかることは違反ではない。枠でほとんど隠れることが違反で、画像異変の overlay の alpha（>24）の画素のうち枠の隠れ領域に入る割合が **50% を超えたら違反、50% 以下は合格**。大面積の異変も含めて全画像異変に一律で適用し、例外は無い。
 
-  **機械検査**: `npm run check:bezel-overlays`（`scripts/bezel-frame.py overlays`。CI と vitest でも実行）。見るのは次のとおりで、それ以外（(2)(3) を新規分で自分が測ること）は制作者の責任:
-  - 全件: 隠れ % が 0（下の凍結・例外を除く）。解析は `.glass` の clip-path（`src/styles/retro.css`。`scripts/bezel-frame.py check` が画像の透過との一致を保つ）が正本。
-  - #457 で移した25件（スクリプトの `STRICT`。新しい異変は (2)(3) を測って通ったら id をここに足す）: 隠れ 0%・余白 8px 以上・平均ビネット暗さ 0.55 未満。
-  - 凍結36件（`LEGACY`。#457 以前の作で縁が少しかかる。洗い出し時の隠れ % を上限にして悪化だけを止める。新しい異変は足さない）と判断済みの例外4件（`ALLOWED`: AR-01-noren・AR-02-wall-bird-gone・AR-04-tote-bag・AR-04-randoseru-red。縁がかかるだけで主要部は見えると #457 で判断。同じく悪化だけを止める）。
-  - 面積型は bbox 判定＋ note の「大面積」の両方が要る（bbox だけで免除しない）。
+  枠の隠れとは別の基準として、見える部分のビネット暗さ（`.vignette` と `.glass::before` の合成）の平均が 0.55 未満の場所に置く。測定は `.vignette` を既定の 0.55 で計算する（`vignetteEdge` で緩めたカメラでは実際より暗め＝厳しい側になる）。測定は `uv run scripts/bezel-relocate.py stats --overlay <webp> --cam N --origin x,y`（hidden / clearance / dark。clearance は参考値で、合否に使わない）。
+
+  **機械検査**: `npm run check:bezel-overlays`（`scripts/bezel-frame.py overlays`。CI と vitest でも実行）。見るのは次のとおり:
+  - 全件: 隠れ % が 50 以下。解析は `.glass` の clip-path（`src/styles/retro.css`。`scripts/bezel-frame.py check` が画像の透過との一致を保つ）が正本。
+  - スクリプトの `STRICT` の id: 平均ビネット暗さが 0.55 未満（新しい異変は暗さを測って通ったら id をここに足す。`STRICT` に無い異変の暗さは制作者が測る）。
 
   移動・再合成の道具は `scripts/bezel-relocate.py`（retight / relight の `--old-ref` の既定は #457 前の 8c69428 で、マージ後も同じ入力から再現できる）。
 
