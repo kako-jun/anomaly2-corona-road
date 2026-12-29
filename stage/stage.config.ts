@@ -16,15 +16,46 @@ export const stage = {
     logo: '/images/logo.webp',
     openingMovie: '/video/opening.mp4',
     openingSubtitles: [
-      { start: 1, end: 5.5, text: '金沢に来るのは　初めてだった' },
-      { start: 6.5, end: 10.5, text: '刑事として　この街に赴任した' },
+      {
+        start: 1,
+        end: 5.5,
+        text: {
+          ja: '金沢に来るのは　初めてだった',
+          en: 'It was my first time in Kanazawa.',
+        },
+      },
+      {
+        start: 6.5,
+        end: 10.5,
+        text: {
+          ja: '刑事として　この街に赴任した',
+          en: 'I had been posted to this city as a detective.',
+        },
+      },
       {
         start: 11.5,
         end: 16.5,
-        text: 'このビルの地下に　コロナロードがあるそうだ',
+        text: {
+          ja: 'このビルの地下に　コロナロードがあるそうだ',
+          en: 'They say Corona Road lies beneath this building.',
+        },
       },
-      { start: 17, end: 22, text: '続けて　４人が行方不明に' },
-      { start: 24, end: 29.5, text: 'あの異変が　手がかりになるかもしれない' },
+      {
+        start: 17,
+        end: 22,
+        text: {
+          ja: '続けて　４人が行方不明に',
+          en: 'Then four people went missing, one after another.',
+        },
+      },
+      {
+        start: 24,
+        end: 29.5,
+        text: {
+          ja: 'あの異変が　手がかりになるかもしれない',
+          en: 'Those anomalies might be a lead.',
+        },
+      },
     ],
   },
   site: {

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { LANGUAGE_KEY } from '../utils/language'
 import * as saveData from '../utils/saveData'
 import { SaveNotice } from './SaveNotice'
 
@@ -68,6 +69,15 @@ describe('SaveNotice', () => {
     })
     render(<SaveNotice />)
     expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('speaks the chosen language (#37)', () => {
+    localStorage.setItem(LANGUAGE_KEY, 'ja')
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota')
+    })
+    render(<SaveNotice />)
+    expect(screen.getByRole('status')).toHaveTextContent('進行を保存できません')
   })
 
   it('logs no console error when storage throws', () => {

@@ -85,7 +85,8 @@ lines:
 - **折り返し**: 英語は文節で折らず、通常の単語折り返し（画面の `.seg` 処理は日本語専用）。長さの上限検査（`MAX_PHRASE_CHARS`）は日本語だけで、英語には掛からない。英語で字幕が長くなった時の大きさ・行数の確認は、翻訳が入ってから別途行う。
 - **長さの目安**: `en` は `src/utils/subtitle.ts` の `EN_GUIDE_CHARS` 文字以内を目安にする（長いと小さい画面で3行を超え、カメラ番号に届く）。超える場合は意図して確認する。`npm run check:subtitle-en` が超えた行を警告として出す（ビルドは落ちない）。
 - **進捗確認**: `npm run check:subtitle-en` が、未翻訳の行数をファイル別と総計で出す（終了コードは常に0。`en` の書式違反があればここでも落ちる）。数字はここに書かず、このコマンドの出力を見る。
-- **全体スイッチ**: 英訳が入っても、`src/utils/gameConfig.ts` の `SUBTITLE_EN_ENABLED`（初期値 `false`）が `false` の間は英語環境でも日本語のまま。日本語で十分テストプレイしてから `true` にする（言語方針 2026-11-10）。`true` で、言語が英語（設定の言語、無ければブラウザの言語）かつその行に `en` がある時だけ英語を出す。
+- **全体スイッチ**: `src/utils/gameConfig.ts` の `SUBTITLE_EN_ENABLED`（`true`）。言語が英語（タイトル画面で選んだ言語、無ければブラウザの言語）で、その行に `en` がある時は英語を出す。台帳の全行に `en` があることはテスト（`src/utils/dialogueEnglish.test.ts`）で守る。
+- **表示時間**: `subtitleHoldMs`（`src/utils/subtitle.ts`）。1600 ms + 文字数 × 日本語 120 ms / 英語 65 ms、下限はどちらも 2200 ms。
 
 ## フラグ（`flags.yaml`）
 

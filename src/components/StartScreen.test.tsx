@@ -28,7 +28,7 @@ describe('StartScreen start button', () => {
     expect(
       screen
         .getAllByRole('button')
-        .filter(b => !b.classList.contains('start-page'))
+        .filter(b => !b.matches('.start-page, .start-lang-key'))
     ).toHaveLength(1)
   })
   it('calls onStart once per click', async () => {
@@ -232,7 +232,7 @@ describe('StartScreen after the true ending (#294)', () => {
     expect(
       screen
         .getAllByRole('button')
-        .filter(b => !b.classList.contains('start-page'))
+        .filter(b => !b.matches('.start-page, .start-lang-key'))
     ).toHaveLength(1)
     expect(
       screen.getByRole('button', { name: 'START OVER' })

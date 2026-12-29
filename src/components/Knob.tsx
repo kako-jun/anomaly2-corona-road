@@ -1,4 +1,4 @@
-import { CSSProperties, useId, useRef } from 'react'
+import { CSSProperties, useId, useRef, useState } from 'react'
 import { gameAudio } from '../utils/audioEngine'
 import { playSynth } from '../utils/synthSounds'
 import {
@@ -7,6 +7,7 @@ import {
   knobAngle,
   KNOB_DEFAULT,
 } from '../utils/knob'
+import { currentLanguage } from '../utils/language'
 import { accumulatedTilt, toLocalDelta, type Tilt } from '../utils/tiltGeometry'
 
 interface KnobProps {
@@ -28,6 +29,8 @@ export const Knob = ({
   onChange,
 }: KnobProps) => {
   const hintId = useId()
+  // the language only changes on the title screen, where no knob is mounted
+  const [language] = useState(currentLanguage)
   const lastSound = useRef(0)
   const change = (v: number) => {
     onChange(v)
@@ -115,8 +118,9 @@ export const Knob = ({
       </div>
       <div className="label">{text ?? label}</div>
       <span id={hintId} className="knob-sr-only">
-        Use arrow keys to adjust. Press Enter or Space to reset to{' '}
-        {resetTo === KNOB_DEFAULT ? 'centre' : `default (${resetTo})`}.
+        {language === 'ja'
+          ? `左右の矢印キーで調整します。Enter か Space で${resetTo === KNOB_DEFAULT ? '中央' : `既定値（${resetTo}）`}に戻します。`
+          : `Use arrow keys to adjust. Press Enter or Space to reset to ${resetTo === KNOB_DEFAULT ? 'centre' : `default (${resetTo})`}.`}
       </span>
     </div>
   )

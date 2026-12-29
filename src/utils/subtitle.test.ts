@@ -46,6 +46,25 @@ describe('subtitleHoldMs', () => {
   })
 })
 
+describe('subtitleHoldMs in English (#37)', () => {
+  it('counts 65 ms a character, over the same base and minimum', () => {
+    expect(subtitleHoldMs('a'.repeat(4), true)).toBe(2200)
+    expect(subtitleHoldMs('a'.repeat(40), true)).toBe(1600 + 40 * 65)
+  })
+
+  it('keeps the whole ledger about as long as in Japanese', () => {
+    let ja = 0
+    let en = 0
+    for (const e of ledger.entries)
+      for (const l of e.lines) {
+        ja += subtitleHoldMs(l.text)
+        en += subtitleHoldMs(l.en!, true)
+      }
+    expect(en / ja).toBeGreaterThan(0.9)
+    expect(en / ja).toBeLessThan(1.3)
+  })
+})
+
 describe('pickSubtitle (#326)', () => {
   const both = { text: 'こんばんは', en: 'Evening' }
   const jaOnly = { text: 'こんばんは' }
@@ -62,8 +81,8 @@ describe('pickSubtitle (#326)', () => {
     expect(pickSubtitle(line, language, enabled)).toEqual(expected)
   })
 
-  it('ships with the switch off', () => {
-    expect(SUBTITLE_EN_ENABLED).toBe(false)
+  it('ships with the switch on (#37)', () => {
+    expect(SUBTITLE_EN_ENABLED).toBe(true)
   })
 })
 

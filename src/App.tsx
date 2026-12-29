@@ -14,7 +14,8 @@ import { SaveNotice } from './components/SaveNotice'
 import { InstallBanner } from './components/InstallBanner'
 import { ScreenTransition } from './components/ScreenTransition'
 import { buildNote } from './utils/investigationNote'
-import { useLanguage } from './utils/language'
+import { currentLanguage, useLanguage } from './utils/language'
+import type { Language } from './utils/language'
 import {
   preloadCabinet,
   preloadCameraImages,
@@ -131,7 +132,7 @@ function useScreen(): [string, ReactNode] {
   const movieAbort = useRef<AbortController | null>(null)
   const starting = useRef(false)
   const startId = useRef(0)
-  const language = useLanguage()
+  const [language, setLanguage] = useLanguage()
   // The ending reached in another tab closes the note (storage events re-render this): without this the note
   // would open by itself after START OVER, without START SHIFT being pressed.
   const endingReached = load().endingReached
@@ -186,15 +187,18 @@ function useScreen(): [string, ReactNode] {
     // fonts, at low priority; START does not wait for them (#396).
     void ready.current
       .then(() => lowGate.current.promise)
-      .then(() => preloadReportNotes(language))
+      .then(() => preloadReportNotes(currentLanguage()))
       .then(() => preloadCameraImages())
-    // The language is decided once at start (#292).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // The title notes of the chosen language only (a switch fetches the other one).
   useEffect(() => {
     void preloadTitleNotes(language)
   }, [language])
+  // The title's language switch (#37): the report notes of the new language are preloaded like the first ones.
+  const changeLanguage = (next: Language) => {
+    setLanguage(next)
+    void lowGate.current.promise.then(() => preloadReportNotes(next))
+  }
   // Starts a new download when the last one has failed (set by the effect below, which owns the download).
   const refetchFailedMovie = useRef(() => {})
   // Fetch the entire movie while the title is visible, only until this save has seen it.
@@ -467,6 +471,7 @@ function useScreen(): [string, ReactNode] {
           onStart={() => void startFromTitle()}
           loading={loading}
           language={language}
+          onLanguageChange={changeLanguage}
           endingReached={load().endingReached}
           onStartOver={() => {
             resetProgress()
