@@ -5,7 +5,7 @@ dialogues:
     when: { stage: few }
     lines:
       - { who: A, text: 'あれ　まだこれだけ？　そんなに時間たったの？', en: "Huh, only this many? Has that much time passed already?" }
-      - { who: M, text: 'はい　折り返しですよ　焦らなくて大丈夫です', en: "Yes, we are halfway. No need to panic." }
+      - { who: M, text: 'はい　折り返しですよ　焦らなくて大丈夫です', en: "Yes, we're halfway there. No need to panic." }
   - id: midpoint-02
     tone: serious
     when: { stage: few }
@@ -31,7 +31,7 @@ dialogues:
     lines:
       - { who: M, text: '見つけた数は　まだ少なめですよ', en: "The number we've found is still low." }
       - { who: A, text: 'そんなに少ないの？　もっと見た気がする', en: "That few? I thought we'd seen more." }
-      - { who: M, text: 'はい　体感より少ないです', en: "Yes, it's fewer than it feels." }
+      - { who: M, text: 'はい　体感より少ないです', en: "Yes, fewer than it feels like." }
   - id: midpoint-06
     tone: light
     when: { stage: few }

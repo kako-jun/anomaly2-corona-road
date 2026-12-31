@@ -152,7 +152,7 @@ dialogues:
     when: { anomaly: AR-02-open-sign }
     lines:
       - { who: M, text: "出河さん　左のシャッターの　真ん中あたりです", en: "Ms. Dekawa, it's around the middle of the left shutter." }
-      - { who: A, text: "真ん中ね　注目するよ", en: "The middle. I will focus." }
+      - { who: A, text: "真ん中ね　注目するよ", en: "The middle. I'll focus." }
   - id: spawn-hint-AR-02-open-sign-03
     tone: serious
     when: { anomaly: AR-02-open-sign }
@@ -293,7 +293,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-02-tile-color }
     lines:
-      - { who: A, text: "床の真ん中の点検口　その左側を見ておこう", en: "Let's watch the left side of the hatch in the middle floor." }
+      - { who: A, text: "床の真ん中の点検口　その左側を見ておこう", en: "Let's look at the left side of the hatch in the middle of the floor." }
   - id: spawn-hint-AR-02-tile-01
     tone: serious
     when: { anomaly: AR-02-tile }
@@ -3207,7 +3207,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-01-bamboo-broom }
     lines:
-      - { who: M, text: "床の真ん中の左側　気になります", en: "The left side of the middle floor bothers me." }
+      - { who: M, text: "床の真ん中の左側　気になります", en: "The left side of the middle of the floor bothers me." }
   - id: spawn-hint-AR-01-bamboo-broom-03
     tone: serious
     when: { anomaly: AR-01-bamboo-broom }
@@ -4093,7 +4093,7 @@ dialogues:
     when: { anomaly: AR-01-right-wall-lattice-doors }
     lines:
       - { who: M, text: "右側の店先の壁です　全体を見てください", en: "It's the wall of the storefronts on the right. Look at all of it." }
-      - { who: A, text: "右の店先ね　全体を見る", en: "The right storefronts. Looking at all." }
+      - { who: A, text: "右の店先ね　全体を見る", en: "The right storefronts. I'll look at all of it." }
   - id: spawn-hint-AR-01-right-wall-lattice-doors-02
     tone: serious
     when: { anomaly: AR-01-right-wall-lattice-doors }
@@ -4320,7 +4320,7 @@ dialogues:
     when: { anomaly: AR-02-floor-ripple }
     lines:
       - { who: M, text: "床の真ん中あたりが　引っかかります", en: "The middle of the floor nags at me." }
-      - { who: A, text: "真ん中ね　しっかり見るよ", en: "The middle. I will watch closely." }
+      - { who: A, text: "真ん中ね　しっかり見るよ", en: "The middle. I'll watch closely." }
   - id: spawn-hint-AR-02-floor-ripple-03
     tone: serious
     when: { anomaly: AR-02-floor-ripple }
@@ -4667,7 +4667,7 @@ dialogues:
     when: { anomaly: AR-06-wall-gecko }
     lines:
       - { who: A, text: "壁の右端　真ん中の少し上くらい", en: "The right end of the wall. A bit above the middle." }
-      - { who: M, text: "あの辺りですね　見ておきます", en: "That area. I will keep an eye on it." }
+      - { who: M, text: "あの辺りですね　見ておきます", en: "That area. I'll keep an eye on it." }
   - id: spawn-hint-AR-04-shadow-behind-camera-01
     tone: serious
     when: { anomaly: AR-04-shadow-behind-camera }

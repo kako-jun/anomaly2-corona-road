@@ -249,7 +249,7 @@ dialogues:
     lines:
       - { who: A, text: '朝日がきれいに見えるね', en: 'The sunrise looks beautiful.' }
       - { who: M, text: 'いい夜だったから　そう見えるんですよ', en: "That's how it looks after a good night." }
-      - { who: A, text: '単純だなあ　私', en: "I'm so simple." }
+      - { who: A, text: '単純だなあ　私', en: "I'm that easy to please, huh." }
   - id: closing-dawn-24
     tone: light
     when: { result: dawn, quota: met }
@@ -261,7 +261,7 @@ dialogues:
     when: { result: dawn, quota: met }
     lines:
       - { who: M, text: '夜明けです　今夜の指摘は的確でしたよ', en: "It's dawn. Your calls were spot on tonight." }
-      - { who: A, text: 'そう？　樫原くんに言われると照れるな', en: 'Really? I get shy when you say that, Kashihara.' }
+      - { who: A, text: 'そう？　樫原くんに言われると照れるな', en: 'Really? I blush when you say that, Kashihara.' }
       - { who: M, text: '事実を言っただけです', en: 'I only stated the facts.' }
   - id: closing-dawn-26
     tone: light
@@ -329,7 +329,7 @@ dialogues:
     tone: light
     when: { result: dawn, quota: unmet }
     lines:
-      - { who: A, text: '悔しいなあ　あと少し　見つけられた気がする', en: 'Annoying. I feel like I could have found a few more.' }
+      - { who: A, text: '悔しいなあ　あと少し　見つけられた気がする', en: 'Frustrating. I feel like I could have found a few more.' }
       - { who: M, text: '次の夜に取り返しましょう', en: "We'll make up for it next time." }
   - id: closing-dawn-36
     tone: light
@@ -361,7 +361,7 @@ dialogues:
     tone: light
     when: { result: dawn, quota: unmet }
     lines:
-      - { who: A, text: 'はあ　朝だ　物足りない夜だった', en: "Sigh... it's morning. That night felt unfinished." }
+      - { who: A, text: 'はあ　朝だ　物足りない夜だった', en: "Sigh... it's morning. That night left me wanting more." }
       - { who: M, text: 'コーヒー淹れましょうか', en: 'Shall I make some coffee?' }
       - { who: A, text: 'お願い　濃いやつね', en: 'Please. Make it strong.' }
   - id: closing-dawn-41
@@ -553,7 +553,7 @@ dialogues:
     when: { result: dawn, quota: unmet }
     lines:
       - { who: A, text: '足りなかったね　でも責める気になれない', en: "We fell short. But I can't bring myself to blame anyone." }
-      - { who: M, text: 'はい　俺も同じです', en: 'No. Same here.' }
+      - { who: M, text: 'はい　俺も同じです', en: 'Yes. Same here.' }
       - { who: A, text: '何が正しいのか　もう分からないよ', en: "I don't even know what's right anymore." }
   - id: closing-child-withdraw-met-01
     tone: serious
