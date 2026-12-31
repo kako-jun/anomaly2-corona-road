@@ -376,7 +376,7 @@ describe('buildNote after a shift', () => {
       },
       'en'
     )
-    expect(en.scrib).toEqual(['Things are moving toward a fix.'])
+    expect(en.scrib).toEqual(['Things are moving toward a resolution.'])
   })
   it('English mirrors the structure', () => {
     const ja = after(shift())

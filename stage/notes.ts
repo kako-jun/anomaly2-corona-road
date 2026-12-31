@@ -210,7 +210,7 @@ export const notes = {
       k(
         'child',
         '状況は、解決へ向かっている。',
-        'Things are moving toward a fix.'
+        'Things are moving toward a resolution.'
       ),
     ],
   },

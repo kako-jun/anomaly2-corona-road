@@ -365,7 +365,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-07-shoe-v2 }
     lines:
-      - { who: A, text: 'その左の階段　周りと見比べてみない？', en: "Would you like to compare the stairs on the left with the surrounding area?" }
+      - { who: A, text: 'その左の階段　周りと見比べてみない？', en: "Why not compare the stairs on the left with what's around it?" }
       - { who: M, text: '分かりました　左の階段の端まで確認します', en: "Okay, I'll check to the end of the stairs on the left." }
   - id: an-AR-07-shoe-v2-02
     tone: serious
@@ -570,7 +570,7 @@ dialogues:
     when: { anomaly: AR-05-curtain-mend }
     lines:
       - { who: A, text: '店先　もう一度確かめようか', en: "Let's check the storefront again." }
-      - { who: M, text: 'はい　店先の近くも確かめます', en: "Yes, I'll also check the vicinity of the store." }
+      - { who: M, text: 'はい　店先の近くも確かめます', en: "Yes. I'll check near the storefront too." }
   - id: an-AR-05-curtain-mend-02
     tone: serious
     when: { anomaly: AR-05-curtain-mend }
@@ -593,7 +593,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-04-door-gap }
     lines:
-      - { who: A, text: '今度は奥の扉を　少し違う角度から見たい', en: "Next time I want to see the door in the back from a slightly different angle." }
+      - { who: A, text: '今度は奥の扉を　少し違う角度から見たい', en: "This time, I want to see the door in the back from a slightly different angle." }
       - { who: M, text: '了解です　奥の扉の辺りを比べてみます', en: "Understood. I'll compare the area around the door in the back." }
   - id: an-AR-04-door-gap-02
     tone: serious
@@ -1152,7 +1152,7 @@ dialogues:
     when: { anomaly: AR-01-door-ajar }
     lines:
       - { who: M, text: '左の店先に見落としがないか　確かめてください', en: "Please make sure we haven't missed anything in the storefront on the left." }
-      - { who: A, text: '左の店先を見落としたの悔しい！　次は見つける', en: "I regret missing the storefront on the left! I'll find it next time." }
+      - { who: A, text: '左の店先を見落としたの悔しい！　次は見つける', en: "I hate that I missed the storefront on the left! I'll find it next time." }
   - id: an-AR-01-tube-end-01
     tone: serious
     when: { anomaly: AR-01-tube-end }
@@ -1356,7 +1356,7 @@ dialogues:
     when: { anomaly: AR-01-wall-repaint-patch }
     lines:
       - { who: M, text: '左の壁のあたり　何度か見比べてみましょう', en: "Let's compare the area around the left wall several times." }
-      - { who: A, text: '左の壁を見落としたの悔しい！　次は見つける', en: "I regret missing the left wall! I'll find it next time." }
+      - { who: A, text: '左の壁を見落としたの悔しい！　次は見つける', en: "I hate that I missed the left wall! I'll find it next time." }
   - id: an-AR-01-ceiling-panel-round-01
     tone: serious
     when: { anomaly: AR-01-ceiling-panel-round }
@@ -1463,7 +1463,7 @@ dialogues:
     tone: serious
     when: { anomaly: AR-03-sign-frame-square }
     lines:
-      - { who: M, text: 'はい　今度は奥の店先に　注目してみてください', en: "Yes, next time please pay attention to the storefront in the back." }
+      - { who: M, text: 'はい　今度は奥の店先に　注目してみてください', en: "Yes, this time please pay attention to the storefront in the back." }
       - { who: A, text: '奥の店先を　見てるつもりだったのに　だめだね', en: "I thought I was watching the storefront in back. Guess I wasn't." }
   - id: an-AR-04-poster-colour-restore-01
     tone: serious
@@ -1986,7 +1986,7 @@ dialogues:
     when: { anomaly: AR-05-pet-bottle }
     lines:
       - { who: A, text: 'あっ　手前の床をちゃんと　見てなかったかも', en: "Ah, maybe I wasn't looking at the near-side floor properly." }
-      - { who: M, text: '分かりました　手前の床まで目を通します', en: "Understood. I'll look down to the near-side floor." }
+      - { who: M, text: '分かりました　手前の床まで目を通します', en: "Understood. I'll check the near-side floor too." }
   - id: an-AR-05-pet-bottle-02
     tone: serious
     when: { anomaly: AR-05-pet-bottle }
@@ -2502,7 +2502,7 @@ dialogues:
     when: { anomaly: AR-02-maroon-cushion }
     lines:
       - { who: A, text: '左下の床のあたり　もう一度見てもらえる？', en: "Can you take a look at the bottom left floor area again?" }
-      - { who: M, text: 'はい　左下の床の周りも含めて見ます', en: "Yes. I'll look including the area around the floor on the bottom left." }
+      - { who: M, text: 'はい　左下の床の周りも含めて見ます', en: "Yes. I'll check the floor on the bottom left too, including the area around it." }
   - id: an-AR-02-maroon-cushion-02
     tone: serious
     when: { anomaly: AR-02-maroon-cushion }
@@ -2995,7 +2995,7 @@ dialogues:
         en: "Ah, maybe I wasn't looking properly at the front-right floor."
       - who: M
         text: 分かりました　右手前の床まで目を通します
-        en: "Understood. I'll look down to the front-right floor."
+        en: "Understood. I'll check the front-right floor too."
   - id: an-AR-05-baseball-glove-02
     tone: serious
     when:
@@ -3017,7 +3017,7 @@ dialogues:
         en: "Can you take another look at the area on the front-right floor?"
       - who: M
         text: はい　右手前の床の周りも含めて見ます
-        en: "Yes. I'll look including the area around the front-right floor."
+        en: "Yes. I'll check the front-right floor too, including the area around it."
   - id: an-AR-06-red-bucket-02
     tone: serious
     when:
@@ -3215,7 +3215,7 @@ dialogues:
         en: "Oh, I may not have checked the ceiling in the upper center carefully."
       - who: M
         text: 分かりました　中央上部の天井まで目を通します
-        en: "Understood. I'll look up to the ceiling in the upper center."
+        en: "Understood. I'll check the ceiling in the upper center too."
   - id: an-AR-01-ceiling-wet-stain-02
     tone: serious
     when:
@@ -3237,7 +3237,7 @@ dialogues:
         en: "Just to be sure, check the near-side floor as well."
       - who: M
         text: はい　手前の床の近くも確かめます
-        en: "Yes. I'll check also near the floor in front."
+        en: "Yes. I'll also check near the floor in front."
   - id: an-AR-01-floor-light-orphan-02
     tone: serious
     when:
@@ -3366,7 +3366,7 @@ dialogues:
     lines:
       - who: A
         text: あの中央上部の柱　端のほうまで見てもらえる？
-        en: "Can you take a look at the end of that pillar at the top of the center?"
+        en: "Can you take a look at the end of that pillar at the top center?"
       - who: M
         text: そうですね　中央上部の柱を含めて　全体を見直します
         en: "Right. I'll go over it all again, including the pillar at the top center."
@@ -3435,7 +3435,7 @@ dialogues:
         en: "Oh, I may not have checked the lower-center floor carefully."
       - who: M
         text: 分かりました　中央下部の床まで目を通します
-        en: "Okay, I'll look down to the lower-center floor."
+        en: "Okay, I'll check the lower-center floor too."
   - id: an-AR-02-floor-ripple-02
     tone: serious
     when:
@@ -3985,7 +3985,7 @@ dialogues:
         en: "Ah, maybe I wasn't looking at the bottom left floor properly."
       - who: M
         text: 分かりました　左下の床まで目を通します
-        en: "Understood. I'll look down to the floor on the bottom left."
+        en: "Understood. I'll check the floor on the bottom left too."
   - id: an-AR-06-leaf-shadows-aligned-02
     tone: serious
     when:
@@ -4051,7 +4051,7 @@ dialogues:
         en: "Did the right window look the same as before?"
       - who: M
         text: 了解です　右の窓の前後も見てみます
-        en: "Understood. I'll also look in front and behind the window on the right."
+        en: "Understood. I'll check around the window on the right too."
   - id: an-AR-04-wall-panel-fallen-02
     tone: serious
     when:
@@ -4161,7 +4161,7 @@ dialogues:
         en: "Let's check the floor at the bottom left before deciding this time."
       - who: M
         text: はい　左下の床の近くも確かめます
-        en: "Yes. I'll check also near the floor on the bottom left."
+        en: "Yes. I'll also check near the floor on the bottom left."
   - id: an-AR-07-tile-mirror-02
     tone: serious
     when:
@@ -4623,7 +4623,7 @@ dialogues:
         en: "Ah, maybe I wasn't looking properly at the near-left floor."
       - who: M
         text: 分かりました　左手前の床まで目を通します
-        en: "Understood. I'll look down to the near-left floor."
+        en: "Understood. I'll check the near-left floor too."
   - id: an-AR-08-floor-tile-upright-02
     tone: serious
     when:
