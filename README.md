@@ -1,5 +1,7 @@
 # Anomaly²: Corona Road
 
+[![CI](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml)
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-de0d64c3&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-de0d64c3&format=image" alt="Welcome" align="middle"></a>
@@ -8,6 +10,8 @@
 > **異変を見つけろ。報告しろ。目を信じろ… それとも信じるな。**
 
 昭和の地下街「コロナロード」を監視する異変検知ホラーゲーム。
+
+**https://anomaly2.llll-ll.com/**
 
 ## 🎮 ゲーム概要
 
@@ -141,15 +145,24 @@ npm run format    # Prettierフォーマット
 
 - **[作業規律と不変条件](./docs/README.md#作業規律と不変条件)** - コマンド・完了の判断・守る不変条件
 
-## 📝 ライセンス
+## コントリビューション
 
-MIT License
+バグ報告とバグ修正の Pull Request を歓迎します。送っていただいた場合は、kako-jun がその内容を利用・改変・再配布することに同意したものとします。
 
-## 👤 Author
+## 作者
 
 kako-jun
 
-## フォントの出典
+- https://llll-ll.com
+- https://github.com/kako-jun
+
+## ライセンス
+
+Copyright (c) 2026 kako-jun. All rights reserved.（[LICENSE](LICENSE)）
+
+第三者の素材（コード・フォント・画像・データ）には、それぞれのライセンスが適用されます。過去に別のライセンスで公開した版は、引き続きそのライセンスで利用できます。
+
+### フォントの出典
 
 - Caveat（英語の手書き）: SIL OFL 1.1、`public/fonts/OFL-Caveat.txt`
 - Zen Kurenaido・Yomogi（捜査メモの日本語の手書き風。必要な文字だけのサブセット `stage/public/fonts/note-*.woff2`。字の一覧 `stage/fonts/note-chars.txt` は文面から生成）: SIL OFL 1.1、`public/fonts/OFL-ZenKurenaido.txt`・`OFL-Yomogi.txt`。元は https://github.com/google/fonts （`ofl/zenkurenaido`・`ofl/yomogi`）。作り直しは `scripts/build-note-fonts.py`
