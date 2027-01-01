@@ -1,5 +1,10 @@
 # Anomaly²: Corona Road
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-de0d64c3&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-de0d64c3&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 > **異変を見つけろ。報告しろ。目を信じろ… それとも信じるな。**
 
 昭和の地下街「コロナロード」を監視する異変検知ホラーゲーム。
