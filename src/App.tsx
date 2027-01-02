@@ -26,7 +26,7 @@ import { downloadMovie, WAIT_SKIP_MS } from './utils/downloadMovie'
 import { SAVE_KEY, load, update } from './utils/saveData'
 import type { SaveData } from './utils/saveData'
 import { stage } from '@stage/stage.config'
-import { resetProgress } from './utils/shiftProgress'
+import { hasProgress, resetProgress } from './utils/shiftProgress'
 import { setUpdateSafe } from './utils/swUpdate'
 import { gameAudio } from './utils/audioEngine'
 import { playSynth } from './utils/synthSounds'
@@ -473,6 +473,7 @@ function useScreen(): [string, ReactNode] {
           language={language}
           onLanguageChange={changeLanguage}
           endingReached={load().endingReached}
+          hasProgress={hasProgress(load())}
           onStartOver={() => {
             resetProgress()
             refresh()

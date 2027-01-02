@@ -180,6 +180,20 @@ export const recordEndingReached = (): void => {
   update(cur => ({ ...cur, endingReached: true }))
 }
 
+/**
+ * Whether the save holds anything `resetProgress` would wipe: the title offers START OVER only then (anomaly3 #117). The
+ * generation number and the settings are not progress.
+ */
+export const hasProgress = (save: SaveData): boolean => {
+  const empty = emptySave() as unknown as Record<string, unknown>
+  return Object.entries(save).some(
+    ([key, value]) =>
+      !['v', 'epoch', 'settings'].includes(key) &&
+      value !== undefined &&
+      JSON.stringify(value) !== JSON.stringify(empty[key])
+  )
+}
+
 /** Start over (#294): wipe all progress. Only the settings (brightness, contrast, volume) survive; they are not progress (the confirmation text does not mention them). */
 export const resetProgress = (): void => {
   update(cur => ({
