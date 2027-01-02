@@ -156,13 +156,27 @@ const drawChatterBag = (
   return d ? { entry: d.entry, used: { ...used, usedChatter: d.used } } : null
 }
 
+/**
+ * The opening conversation. After the story's final person is found it is drawn from the `final: true`
+ * openings only (the reminder conversations); before it, never those — the same split as the closings
+ * (#512). A stage with no story never finds one, so its openings are the ordinary ones for ever.
+ */
 export const pickOpening = (
   ledger: DialogueLedger,
   used: UsedState,
   rng: Rng = Math.random,
   flags: Readonly<Record<string, boolean>> = {}
 ): Picked | null =>
-  drawChatterBag(unlocked(ofKind(ledger, 'opening'), flags), used, rng)
+  drawChatterBag(
+    unlocked(
+      ledger.entries.filter(
+        e => e.kind === 'opening' && (e.final === true) === isFinalFound(flags)
+      ),
+      flags
+    ),
+    used,
+    rng
+  )
 
 /**
  * The closing conversation. A dawn or a withdraw has its own bag per `quota` (met or not when the shift ended, #428);

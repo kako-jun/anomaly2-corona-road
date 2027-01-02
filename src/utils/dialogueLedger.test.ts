@@ -946,6 +946,16 @@ describe('closing final marker (#512)', () => {
   })
 })
 
+describe('opening final marker', () => {
+  const o = (extra: object) =>
+    parseEntry('opening', entry({ id: 'opening-1', ...extra }), 0, ctx)
+  it('parses `final: true` on an opening, and refuses it as false', () => {
+    expect(o({ final: true })).toMatchObject({ final: true })
+    expect(o({})).not.toHaveProperty('final')
+    expect(() => o({ final: false })).toThrow(/final/)
+  })
+})
+
 describe("checkDialogueRules: the stage's dialogue rules (`dialogue` of stage/stage.config.ts, #501 P6)", () => {
   const ok = stage.dialogue
   it("accepts this stage's rules", () => {
