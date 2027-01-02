@@ -1,6 +1,6 @@
 # Anomaly²: Corona Road
 
-[![CI](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml)
+[![CI](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/anomaly2-corona-road/actions/workflows/ci.yml) [![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-lightgrey.svg)](LICENSE)
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-de0d64c3&format=image&theme=github" alt="Visitors" align="middle"></a>
