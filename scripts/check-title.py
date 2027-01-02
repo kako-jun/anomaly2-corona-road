@@ -23,6 +23,10 @@ At 360x640 ... 3440x1440, in Japanese and English, it checks
   8. the START OVER confirmation (after the true ending): ERASE ALL on top and CANCEL below, the same width and height
      (within 1px), >= 44px high, >= 10px apart, inside the viewport, the note hidden, the signboard clear, and the
      right edge and bottom where the START OVER key was (within 2px: the eye does not have to move)
+  9. (#46) the share button is right under the globe and neither it nor its copy notice overlaps anything; with progress
+     before the ending, the START OVER link stands over START SHIFT, its confirmation starts on
+     CANCEL, CANCEL is where START OVER was and no confirmation key is where START SHIFT was; the signboard is no less clear
+     than the floor (or, where the screen without progress is already under it, than that)
   10. nothing dark covers the photo: no element other than the notes, the keys and the pager has a solid background
   11. (#331) the drifting blur patch: it sits over the photo, under the noise, the notes and the key, takes no pointer, has a
      fixed-radius backdrop-filter (<= BLUR_PX_MAX) whose strength breathes by opacity only, and: (a) over the whole joint cycle
@@ -99,9 +103,12 @@ SWEEP = """([sign]) => {
   const noteHidden = sec.getBoundingClientRect().height === 0 && getComputedStyle(sec).visibility === 'hidden'
   const noteVisible = noteImg && !noteHidden
   // The top-left metadata and install overlay cover the board too, when present.
-  const topKeys = [...document.querySelectorAll('.start-meta, .install-banner, .start-lang-key')].map(rr)
+  const topKeys = [...document.querySelectorAll('.start-meta, .install-banner, .start-lang-key, .start-share-key')].map(rr)
   const cover = [noteVisible && rr(noteImg), rr(document.querySelector('.start-deck')), ...topKeys].filter(Boolean)
   const inter = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))
+  // START OVER where it stands outside the key column (#46)
+  const over = document.querySelector('.start-restart')
+  if (over && getComputedStyle(over).position === 'absolute') cover.push(rr(over))
   let minSlack = 1e9, minSign = 1, minClear = 1
   const at = (tx, ty) => {
     ax.currentTime = tx; ay.currentTime = ty
@@ -201,6 +208,26 @@ STEADY_FRAMES = """(() => {
   const raf = window.requestAnimationFrame.bind(window); let t = 0
   window.requestAnimationFrame = cb => raf(() => { t += 16; cb(t) })
 })()"""
+
+# a save with progress, before the ending (#46)
+PROGRESS = "localStorage.setItem(" + json.dumps(SAVE_KEY) + """, JSON.stringify({v: 1, foundTotal: 5, foundIds: [], loops: 3, flags: {},
+  usedLines: {}, usedChatter: [], pendingStories: [], endingReached: false, epoch: 1}))"""
+
+# (#46) the share button and, with progress, the START OVER link over START SHIFT: where they are
+EXTRA = """() => {
+  const r = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom] }
+  const q = s => document.querySelector(s)
+  const all = s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width).map(r)
+  const note = [...document.querySelectorAll('.start-stack > img')].find(i => !i.classList.contains('start-off'))
+  return {share: r(q('.start-share-key')), globe: r(q('.start-lang-key')),
+    words: all('.start-meta, .start-collab a, .start-staff, .install-banner'), note: r(note), pager: r(q('.start-pager')),
+    key: r(q('.start-go .key')), over: r(q('.start-restart'))}
+}"""
+
+STUB_COPY = """() => {
+  Object.defineProperty(navigator, 'share', {configurable: true, value: undefined})
+  Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async () => {}}})
+}"""
 
 SEED = "localStorage.setItem(" + json.dumps(SAVE_KEY) + """, JSON.stringify({v: 1, foundTotal: 5, foundIds: [], loops: 3, flags: {},
   usedLines: {}, usedChatter: [], pendingStories: [], endingReached: true, epoch: 1}))"""
@@ -331,6 +358,10 @@ def main():
                     p.wait_for_function("[...document.querySelectorAll('.start-stack > img')].every(i => i.complete && i.naturalWidth > 0)")
                     p.wait_for_timeout(300)
                     errs = []
+                    # (#46) the signboard without the install overlay, as the base for the screen with progress
+                    base = {False: p.evaluate(SWEEP, [list(SIGN)]).get("minClear", 0)}
+                    if base[False] < CLEAR_MIN:
+                        print(f"{lang} {w}x{h} note: without the install overlay the signboard is {base[False]:.0%} clear (under {CLEAR_MIN:.0%})")
                     # (#467) the install overlay is shown (a fake beforeinstallprompt) while the signboard is measured; it counts as
                     # covering the board like the keys do, and it must not change the start screen's size
                     box0 = p.evaluate("() => { const b = document.querySelector('.start-screen').getBoundingClientRect(); return [b.width, b.height] }")
@@ -358,6 +389,7 @@ def main():
                     if ib["position"] != "fixed" or ib["left"] < 0 or ib["right"] > ib["vw"]:
                         errs.append(f"the install overlay is not a fixed box inside the viewport ({ib})")
                     sw = p.evaluate(SWEEP, [list(SIGN)])
+                    base[True] = sw.get("minClear", 0)
                     if sw.get("noAnim"):
                         errs.append("photo is not animated")
                     else:
@@ -469,6 +501,66 @@ def main():
                     p.close()
                     ctx.close()
                     print(f"{lang} {w}x{h}: sign under strong blur {bl.get('bad', 0):.0%} of the time, edges kept {keep:.0%}, picture changed {vis:.1f}; photo margin {sw.get('minSlack', 0):.1f}px, sign on screen {sw.get('minSign', 0):.0%}, clear of note/key {sw.get('minClear', 0):.0%} -> {'; '.join(errs) or 'ok'}")
+                    # (#46) with progress, before the ending: START OVER over START SHIFT, its confirmation, and the share button
+                    ctx = b.new_context(viewport={"width": w, "height": h}, locale="ja-JP" if lang == "ja" else "en-US")
+                    ctx.add_init_script(STEADY_FRAMES)
+                    ctx.add_init_script(PROGRESS)
+                    p = ctx.new_page()
+                    p.goto(url)
+                    p.wait_for_selector(".start-screen")
+                    p.wait_for_function("[...document.querySelectorAll('.start-stack > img')].every(i => i.complete && i.naturalWidth > 0)")
+                    p.evaluate(STUB_COPY)
+                    rerrs, clear = [], []
+                    for banner in (False, True):
+                        if banner:
+                            p.evaluate("() => window.dispatchEvent(Object.assign(new Event('beforeinstallprompt', {cancelable: true}), {prompt: async () => {}, userChoice: Promise.resolve({outcome: 'dismissed'})}))")
+                            p.wait_for_selector(".install-banner")
+                            p.wait_for_timeout(300)
+                        at = p.evaluate(EXTRA)
+                        when = " (install overlay)" if banner else ""
+                        s, g, ov, key = at["share"], at["globe"], at["over"], at["key"]
+                        if min(s[2] - s[0], s[3] - s[1]) < 44 or abs(s[0] - g[0]) > 1 or not 0 <= s[1] - g[3] <= 8:
+                            rerrs.append(f"the share button is not right under the globe{when}: {s} {g}")
+                        if any(overlap(s, o) for o in [*at["words"], at["note"], key, ov]):
+                            rerrs.append(f"the share button overlaps something{when}: {s}")
+                        if key[1] - ov[3] < 10:
+                            rerrs.append(f"START OVER is only {key[1] - ov[3]:.0f}px over START SHIFT{when}")
+                        for nm, box in [("START OVER", ov), ("START SHIFT", key)]:
+                            if any(overlap(box, o) for o in [at["note"], at["pager"], *at["words"]]):
+                                rerrs.append(f"{nm} overlaps the note, the pager or the top words{when}")
+                        if any(overlap(at["note"], o) for o in at["words"]):
+                            rerrs.append(f"the note covers the top words{when}")
+                        # the signboard: the floor, or (where the screen without progress is already under it) no worse
+                        sw3 = p.evaluate(SWEEP, [list(SIGN)])["minClear"]
+                        was = base[banner]
+                        clear.append(f"{sw3:.0%} (without progress {was:.0%}){when}")
+                        if sw3 < min(CLEAR_MIN, was) - 0.005:
+                            rerrs.append(f"the signboard is only {sw3:.0%} clear, {was:.0%} without progress{when}")
+                        p.click(".start-share-key")
+                        p.wait_for_function("document.querySelector('.start-share-status').textContent !== ''")
+                        st = p.evaluate("() => { const b = document.querySelector('.start-share-status').getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom] }")
+                        if st[0] < 0 or st[2] > w or any(overlap(st, o) for o in [*at["words"], at["note"], key, ov, s]):
+                            rerrs.append(f"the copy notice overlaps something{when}: {[round(v) for v in st]}")
+                    p.click(".start-lang-key")
+                    if not p.evaluate("() => [...document.querySelectorAll('.start-lang-item')].every(e => { const b = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(b.left + b.width - 22, b.top + b.height / 2)) })"):
+                        rerrs.append("the language choices are covered")
+                    p.keyboard.press("Escape")
+                    p.get_by_role("button", name="START OVER").click()
+                    p.wait_for_selector(".start-confirm-keys")
+                    ck = p.evaluate(CONFIRM)
+                    if ck["focus"] != "CANCEL":
+                        rerrs.append(f"focus starts on {ck['focus']}, not CANCEL")
+                    ca, cx, cy = ck["cancel"], (ov[0] + ov[2]) / 2, (ov[1] + ov[3]) / 2
+                    if not (ca[0] <= cx <= ca[2] and ca[1] <= cy <= ca[3]):
+                        rerrs.append(f"CANCEL is not where START OVER was: {ca} {ov}")
+                    if overlap(ck["cancel"], key) or overlap(ck["erase"], key):
+                        rerrs.append("a confirmation key is where START SHIFT was")
+                    if ck["erase"][1] < 0:
+                        rerrs.append("ERASE ALL outside the viewport")
+                    p.close()
+                    ctx.close()
+                    print(f"{lang} {w}x{h} with progress: signboard clear {', '.join(clear)} -> {'; '.join(rerrs) or 'ok'}")
+                    bad += bool(rerrs)
                     # the START OVER confirmation (a save that reached the true ending)
                     ctx = b.new_context(viewport={"width": w, "height": h}, locale="ja-JP" if lang == "ja" else "en-US")
                     ctx.add_init_script(STEADY_FRAMES)

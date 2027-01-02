@@ -10,6 +10,9 @@ import { StartScreen } from './StartScreen'
 
 vi.mock('../utils/paperSounds', () => ({ playPaper: vi.fn() }))
 
+// the share button has a live region of its own
+const pagerStatus = () => document.querySelector('.start-pager-status')
+
 const setup = () => {
   const onStart = vi.fn()
   const view = render(<StartScreen onStart={onStart} />)
@@ -23,12 +26,14 @@ describe('StartScreen start button', () => {
     const btn = screen.getByRole('button', { name: 'START SHIFT' })
     expect(btn).toHaveAttribute('type', 'button')
   })
-  it('has the start key as its only button besides the language keys', () => {
+  it('has the start key as its only button besides the language and share keys', () => {
     setup()
     expect(
       screen
         .getAllByRole('button')
-        .filter(b => !b.matches('.start-page, .start-lang-key'))
+        .filter(
+          b => !b.matches('.start-page, .start-lang-key, .start-share-key')
+        )
     ).toHaveLength(1)
   })
   it('calls onStart once per click', async () => {
@@ -137,14 +142,14 @@ describe('StartScreen notes (#296)', () => {
       render(<StartScreen onStart={vi.fn()} language="ja" />)
       const notes = titleNotes('ja')
       expect(shown().map(i => i.getAttribute('alt'))).toEqual([notes[0].alt])
-      expect(screen.getByRole('status')).toHaveTextContent('1/3')
+      expect(pagerStatus()).toHaveTextContent('1/3')
       const page = document.querySelector('.start-page')!
       await userEvent.click(page)
-      expect(screen.getByRole('status')).toHaveTextContent('2/3')
+      expect(pagerStatus()).toHaveTextContent('2/3')
       expect(shown()[0]).toHaveAttribute('alt', notes[1].alt)
       await userEvent.click(page)
       await userEvent.click(page)
-      expect(screen.getByRole('status')).toHaveTextContent('1/3')
+      expect(pagerStatus()).toHaveTextContent('1/3')
     })
     it('hides the other pages from assistive technology (empty alt, aria-hidden)', () => {
       render(<StartScreen onStart={vi.fn()} language="en" />)
@@ -161,10 +166,10 @@ describe('StartScreen notes (#296)', () => {
       fireEvent.pointerDown(page, { clientX: 200 })
       fireEvent.pointerUp(page, { clientX: 100 })
       fireEvent.click(page) // the click that follows a drag is ignored
-      expect(screen.getByRole('status')).toHaveTextContent('2/3')
+      expect(pagerStatus()).toHaveTextContent('2/3')
       fireEvent.pointerDown(page, { clientX: 100 })
       fireEvent.pointerUp(page, { clientX: 200 })
-      expect(screen.getByRole('status')).toHaveTextContent('1/3')
+      expect(pagerStatus()).toHaveTextContent('1/3')
     })
     it.each(['{Enter}', ' '])(
       'a swipe that sends no click does not swallow the next key press (%j)',
@@ -188,20 +193,20 @@ describe('StartScreen notes (#296)', () => {
       fireEvent.pointerDown(page, { clientX: 100 })
       fireEvent.pointerUp(page, { clientX: 100 })
       fireEvent.click(page)
-      expect(screen.getByRole('status')).toHaveTextContent('3/3')
+      expect(pagerStatus()).toHaveTextContent('3/3')
     })
     it('turns the page from the keyboard (Enter, Space, arrows) with no hint on screen', async () => {
       render(<StartScreen onStart={vi.fn()} language="ja" />)
       const page = document.querySelector<HTMLElement>('.start-page')!
       page.focus()
       await userEvent.keyboard('{Enter}')
-      expect(screen.getByRole('status')).toHaveTextContent('2/3')
+      expect(pagerStatus()).toHaveTextContent('2/3')
       await userEvent.keyboard(' ')
-      expect(screen.getByRole('status')).toHaveTextContent('3/3')
+      expect(pagerStatus()).toHaveTextContent('3/3')
       await userEvent.keyboard('{ArrowLeft}')
-      expect(screen.getByRole('status')).toHaveTextContent('2/3')
+      expect(pagerStatus()).toHaveTextContent('2/3')
       await userEvent.keyboard('{ArrowRight}')
-      expect(screen.getByRole('status')).toHaveTextContent('3/3')
+      expect(pagerStatus()).toHaveTextContent('3/3')
       // the only visible words are the picture and the pager: the hint is sr-only
       expect(page.querySelector('.start-sr-only')).not.toBeNull()
     })
@@ -232,7 +237,9 @@ describe('StartScreen after the true ending (#294)', () => {
     expect(
       screen
         .getAllByRole('button')
-        .filter(b => !b.matches('.start-page, .start-lang-key'))
+        .filter(
+          b => !b.matches('.start-page, .start-lang-key, .start-share-key')
+        )
     ).toHaveLength(1)
     expect(
       screen.getByRole('button', { name: 'START OVER' })

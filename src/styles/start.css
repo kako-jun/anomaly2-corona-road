@@ -510,6 +510,58 @@ body.start-open #root {
   outline: 3px solid #ffd27a;
   outline-offset: 3px;
 }
+/* START OVER before the ending (#46): a small link over the start key, well apart from it */
+.start-restart {
+  align-self: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  margin-bottom: 8px; /* with the column's gap: 16px over START SHIFT */
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font:
+    700 12px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.15em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--start-hi);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
+  -webkit-tap-highlight-color: transparent;
+}
+.start-restart:focus-visible {
+  outline: 3px solid #ffd27a;
+}
+.start-restart:disabled {
+  cursor: progress;
+  opacity: 0.5;
+}
+/* with the link over the key, the pager stays level with the key, not with the two of them */
+.start-foot--restart .start-pager {
+  align-self: end;
+  min-height: 56px;
+}
+/* This stage's sign stands low enough that a how-to note lifted by the link would cover it: on an upright screen the
+   link stands beside the note's lower right corner, at the same height over the key, and nothing is lifted */
+@media (orientation: portrait) {
+  .start-foot--restart .start-deck {
+    position: relative;
+  }
+  .start-foot--restart .start-restart {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 16px);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .start-foot--restart .start-stack > img {
+    width: min(66vw, 340px, calc(34dvh * var(--ar, 1.333)));
+  }
+}
 /* After the true ending (#294): only "start over", with a confirmation step. */
 .start-over {
   width: 100%;
@@ -517,6 +569,10 @@ body.start-open #root {
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+}
+.start-hold {
+  margin-top: 8px;
+  visibility: hidden;
 }
 .start-over-note,
 .start-over-warn {
@@ -540,6 +596,24 @@ body.start-open #root {
 .start-over-confirm {
   display: contents;
 }
+/* a phone on its side has little height above the start key: with the link there the how-to note gets smaller, and in
+   the confirmation before the ending the keys go down to 44px and its first line is only read out */
+@media (orientation: landscape) and (max-height: 460px) {
+  .start-foot--restart .start-stack > img {
+    width: min(340px, calc(40dvh * var(--ar, 1.333)));
+  }
+  .start-foot--restart .start-deck .start-key {
+    min-height: 44px;
+  }
+  .start-over--early .start-over-note {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
 
 /* ----- wide or landscape: the foot shrinks to the note's width at the bottom left, so the key never stands on the signboard (right of centre) ----- */
 @media (min-aspect-ratio: 1/1) {
@@ -557,4 +631,50 @@ body.start-open #root {
     padding: 0 12px max(20px, env(safe-area-inset-bottom))
       max(8px, env(safe-area-inset-left));
   }
+}
+
+/* ----- the share button (#46): right under the globe, the same size. Below the globe's choices (z-index 5), which
+   open over it while they are open ----- */
+.start-share {
+  position: absolute;
+  z-index: 4;
+  top: calc(max(10px, env(safe-area-inset-top)) + 48px);
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  pointer-events: none;
+}
+.start-share-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--start-hi);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.start-share-key svg {
+  filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
+}
+.start-share-key:focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: -3px;
+}
+/* under the button: beside it the words would run into the collaboration line */
+.start-share-status {
+  position: absolute;
+  /* clear of the collaboration line also where that line stands under the install banner */
+  top: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--start-hi);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
 }
