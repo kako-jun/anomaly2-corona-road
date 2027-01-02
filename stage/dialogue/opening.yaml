@@ -136,7 +136,7 @@ dialogues:
     final: true
     lines:
       - { who: M, text: '出河さん　異変の数　数えるのやめましたね', en: "Ms. Dekawa, you've stopped counting the anomalies." }
-      - { who: A, text: '数えたって　何も解決しないって　やっとわかったの', en: "I finally realised counting them doesn't solve anything." }
+      - { who: A, text: '数えたって　何も解決しないって　やっとわかったの', en: "I finally realized counting them doesn't solve anything." }
       - { who: M, text: 'はい', en: "Right." }
       - { who: A, text: '指摘し続けるだけで　いいのかな　今夜は　見るだけにしよう', en: "Is it enough to just keep pointing them out? Tonight, let's just watch." }
   - id: opening-child-04

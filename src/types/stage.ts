@@ -128,6 +128,8 @@ export interface StageDialogueMinCounts {
   closingDawn: number
   /** Closings said after the final person (`final: true`), for each of dawn / withdraw x quota met / unmet. Only a stage with a story asks for them. */
   closingAfterFinal: number
+  /** Openings said after the final person (`final: true`): the one bag every shift starts with then. Only a stage with a story asks for them. */
+  openingAfterFinal: number
   /** Closings of a withdraw with the quota met (not after the final person). */
   closingWithdrawQuotaMet: number
   /** False-report lines after the quota is met. */

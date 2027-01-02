@@ -700,6 +700,17 @@ export const dialogueCountRules = (
         }))
       )
     : []),
+  // After the final person is found only the `final` openings are said (#49): the one bag every shift starts with then.
+  ...(hasFinal
+    ? [
+        {
+          label: 'opening / after the final person',
+          min: min.openingAfterFinal,
+          match: (e: DialogueEntry) =>
+            e.kind === 'opening' && e.final === true,
+        },
+      ]
+    : []),
   {
     label: 'closing withdraw / quota met',
     min: min.closingWithdrawQuotaMet,
@@ -773,6 +784,7 @@ export const checkDialogueRules = (rules: StageDialogue): void => {
   const keys: (keyof DialogueMinCounts)[] = [
     'closingDawn',
     'closingAfterFinal',
+    'openingAfterFinal',
     'closingWithdrawQuotaMet',
     'falseReportQuotaMet',
     'quotaReached',

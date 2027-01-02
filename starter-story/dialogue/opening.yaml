@@ -10,3 +10,9 @@ dialogues:
     lines:
       - { who: A, text: '準備はいい？', en: "Ready?" }
       - { who: B, text: 'はい　いつでも大丈夫です', en: "Yes. Whenever you are." }
+  - id: opening-03
+    tone: serious
+    final: true
+    lines:
+      - { who: A, text: '見つけたあとは　静かに見ていよう', en: "Now that we've found them, let's just watch quietly." }
+      - { who: B, text: 'はい　わかりました', en: "Yes. Understood." }

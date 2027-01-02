@@ -166,6 +166,7 @@ const withStory = (): Record<string, string> => {
   files.closing +=
     finalClosings() +
     many('closing-ending-', 1, '    when: { result: ending }\n')
+  files.opening += many('opening-cc-', 4, '    final: true\n')
   return files
 }
 const STORY: import('../types/stage').StageStory = {
