@@ -125,6 +125,7 @@ export const stage: StageConfig = {
     minCounts: {
       closingDawn: 2,
       closingAfterFinal: 0,
+      openingAfterFinal: 0,
       closingWithdrawQuotaMet: 2,
       falseReportQuotaMet: 2,
       quotaReached: 2,

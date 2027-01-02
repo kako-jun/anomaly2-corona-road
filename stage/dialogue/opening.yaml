@@ -116,3 +116,33 @@ dialogues:
       - { who: M, text: 'はい　出河さんも休憩を取ってください', en: "I won't. You should take breaks too, Ms. Dekawa." }
       - { who: A, text: '私？　そんなに　無理してるように見える？', en: "Me? Do I look like I'm overdoing it?" }
       - { who: M, text: '少し', en: "A little." }
+  # 子供発見後の専用袋（final: true）。エンディングまで、各シフトの開始はこの4本だけから引く。
+  - id: opening-child-01
+    tone: serious
+    final: true
+    lines:
+      - { who: A, text: 'あの子の家は　もう捜査が動いてるんだったね', en: "They're already looking into the child's family, aren't they." }
+      - { who: M, text: 'はい　俺たちは　異変に手がかりが残ってないか　確認するだけです', en: "Yes. We're only checking whether the anomalies still hold any clues." }
+      - { who: A, text: 'なのに今夜も異変が多いね　…指摘し続けるだけで　いいのかな', en: "And yet there are so many of them again tonight... Is just pointing them out really enough?" }
+  - id: opening-child-02
+    tone: serious
+    final: true
+    lines:
+      - { who: A, text: '老人たち　みんな帰らないって言ったよね', en: "All the elders said they wouldn't go home, didn't they." }
+      - { who: M, text: 'はい　帰りたい場所なら　とっくに帰ってるって', en: "Yes. 'If I wanted to go back there, I'd have gone long ago.'" }
+      - { who: A, text: 'あの子も　同じ気持ちなのかも　まず　あの子の話を聞くのが先だよね', en: "Maybe the child feels the same way. Listening to the child has to come first, doesn't it." }
+  - id: opening-child-03
+    tone: serious
+    final: true
+    lines:
+      - { who: M, text: '出河さん　異変の数　数えるのやめましたね', en: "Ms. Dekawa, you've stopped counting the anomalies." }
+      - { who: A, text: '数えたって　何も解決しないって　やっとわかったの', en: "I finally realized counting them doesn't solve anything." }
+      - { who: M, text: 'はい', en: "Right." }
+      - { who: A, text: '指摘し続けるだけで　いいのかな　今夜は　見るだけにしよう', en: "Is it enough to just keep pointing them out? Tonight, let's just watch." }
+  - id: opening-child-04
+    tone: serious
+    final: true
+    lines:
+      - { who: A, text: '樫原くん　あの子が話すまで待ってたよね', en: "Kashihara, you waited for the child to speak, didn't you." }
+      - { who: M, text: '怖がらせたくなかったので', en: "I didn't want to scare them." }
+      - { who: A, text: '今夜も　騒がないでいよう　あの子が見てるかもしれないし', en: "Let's keep things quiet tonight, too. The child might be watching." }

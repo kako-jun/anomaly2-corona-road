@@ -65,7 +65,7 @@ const nonNegative = (n: unknown): boolean =>
  * - the gated group has at least as many ledger entries the game can draw (`isDrawable`: not a `planned` one, nor one
  *   without its effect or material) as the largest `gatedFound` asks for (else the final person can never be found), the ending camera's id is not one of the stage's cameras, the sketch files exist
  *   (`fileExists`, given the URL path as written in the story), and a closing conversation `result: ending` exists;
- * - what belongs to a part the stage does not have is not used: with no story, no `final: true` closing and no
+ * - what belongs to a part the stage does not have is not used: with no story, no `final: true` closing or opening and no
  *   `finalDue` trigger; with no gated group (or no story), no `gatedFound` condition and no `gatedAppeared` trigger.
  * (That every ledger `group` is the gated group's name is `checkGroups` in anomalyLedger.ts.)
  */
@@ -173,6 +173,13 @@ export const checkStory = <
     if (closing)
       throw new Error(
         `stage/dialogue/closing.yaml entry "${closing.id}": "final: true" needs a story (${where} is null)`
+      )
+    const opening = dialogue.entries.find(
+      e => e.kind === 'opening' && e.final === true
+    )
+    if (opening)
+      throw new Error(
+        `stage/dialogue/opening.yaml entry "${opening.id}": "final: true" needs a story (${where} is null)`
       )
   }
   for (const f of dialogue.flags) {

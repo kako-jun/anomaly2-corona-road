@@ -39,7 +39,12 @@ interface Base {
 
 export type DialogueEntry = Base &
   (
-    | { kind: 'opening'; when: Record<string, never> }
+    | {
+        kind: 'opening'
+        when: Record<string, never>
+        /** Said only once the story's final person has been found, from its own bag; the ordinary ones are not said then. */
+        final?: true
+      }
     | { kind: 'chatter'; when: Record<string, never> }
     | { kind: 'false-report'; when: { quota?: 'met' } }
     | { kind: 'quota-reached'; when: Record<string, never> }
@@ -312,8 +317,11 @@ export const parseEntry = (
       ['id', 'when', 'tone', 'lines', 'unlock', 'rejoice', 'final'],
       'entry'
     )
-    if (raw.final !== undefined && (kind !== 'closing' || raw.final !== true))
-      throw new Error('"final" is only `true` on a closing')
+    if (
+      raw.final !== undefined &&
+      ((kind !== 'closing' && kind !== 'opening') || raw.final !== true)
+    )
+      throw new Error('"final" is only `true` on a closing or an opening')
     if (
       raw.rejoice !== undefined &&
       (kind !== 'midpoint' || raw.rejoice !== true)
@@ -337,6 +345,14 @@ export const parseEntry = (
     }
     let entry: DialogueEntry
     switch (kind) {
+      case 'opening':
+        entry = {
+          ...base,
+          kind,
+          ...(raw.final === true ? { final: true as const } : {}),
+          when: noWhen(raw.when, kind),
+        }
+        break
       case 'closing': {
         // dawn / withdraw are split by whether the quota was met (#428); the ending has no quota.
         if (!isRecord(raw.when))
@@ -684,6 +700,17 @@ export const dialogueCountRules = (
         }))
       )
     : []),
+  // After the final person is found only the `final` openings are said (#49): the one bag every shift starts with then.
+  ...(hasFinal
+    ? [
+        {
+          label: 'opening / after the final person',
+          min: min.openingAfterFinal,
+          match: (e: DialogueEntry) =>
+            e.kind === 'opening' && e.final === true,
+        },
+      ]
+    : []),
   {
     label: 'closing withdraw / quota met',
     min: min.closingWithdrawQuotaMet,
@@ -757,6 +784,7 @@ export const checkDialogueRules = (rules: StageDialogue): void => {
   const keys: (keyof DialogueMinCounts)[] = [
     'closingDawn',
     'closingAfterFinal',
+    'openingAfterFinal',
     'closingWithdrawQuotaMet',
     'falseReportQuotaMet',
     'quotaReached',

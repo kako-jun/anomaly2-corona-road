@@ -45,6 +45,23 @@ describe('checkStory: the checks that need the stage around the story', () => {
   it('accepts a consistent story', () => {
     expect(() => checkStory(STORY, dialogue(), records, ctx)).not.toThrow()
   })
+  it('refuses a `final: true` opening without a story', () => {
+    const led = {
+      flags: [],
+      entries: [
+        {
+          id: 'opening-x',
+          kind: 'opening',
+          when: {},
+          final: true,
+          lines: [],
+        },
+      ],
+    } as unknown as DialogueLedger
+    expect(() => checkStory(null, led, records, {})).toThrow(
+      /opening\.yaml entry "opening-x": "final: true" needs a story/
+    )
+  })
   it('refuses a gated group with fewer entries than gatedFound asks for', () => {
     expect(() =>
       checkStory(STORY, dialogue({ gatedFound: 3 }), records, ctx)

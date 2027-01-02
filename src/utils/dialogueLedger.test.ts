@@ -851,6 +851,12 @@ describe('the real ledger in the repository', () => {
     expect(dialogueCountShortfalls(wiped, MIN_COUNTS, true)).toEqual([
       'quota-reached: 0 (needs 5 or more)',
     ])
+    const noFinalOpenings = ledger.entries.filter(
+      e => !(e.kind === 'opening' && e.final)
+    )
+    expect(dialogueCountShortfalls(noFinalOpenings, MIN_COUNTS, true)).toEqual(
+      ['opening / after the final person: 0 (needs 4 or more)']
+    )
   })
   it('every dawn / withdraw closing has a quota, and the ending has none', () => {
     for (const e of ledger.entries) {
@@ -943,6 +949,16 @@ describe('closing final marker (#512)', () => {
   })
   it('refuses the old key `child` (renamed to `final`, #501) as an unknown key', () => {
     expect(() => c({ child: true })).toThrow(/unknown key "child"/)
+  })
+})
+
+describe('opening final marker', () => {
+  const o = (extra: object) =>
+    parseEntry('opening', entry({ id: 'opening-1', ...extra }), 0, ctx)
+  it('parses `final: true` on an opening, and refuses it as false', () => {
+    expect(o({ final: true })).toMatchObject({ final: true })
+    expect(o({})).not.toHaveProperty('final')
+    expect(() => o({ final: false })).toThrow(/final/)
   })
 })
 

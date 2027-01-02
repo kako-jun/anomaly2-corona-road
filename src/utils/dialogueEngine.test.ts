@@ -1160,3 +1160,68 @@ describe('closing after the child is found (#512)', () => {
     )
   })
 })
+
+describe('opening after the child is found', () => {
+  const op = (id: string, child = false) =>
+    ({
+      ...mk(id, 'opening'),
+      ...(child ? { final: true } : {}),
+    }) as DialogueEntry
+  const ledger = ledgerOf([
+    op('opening-1'),
+    op('opening-2'),
+    op('opening-c1', true),
+    op('opening-c2', true),
+    op('opening-c3', true),
+    op('opening-c4', true),
+  ])
+  const child = { child: true }
+  const idsFor = (flags: Record<string, boolean>) => {
+    const out = new Set<string>()
+    for (const r of [0, 0.3, 0.6, 0.99])
+      out.add(pickOpening(ledger, noUsed(), () => r, flags)!.entry.id)
+    return [...out]
+  }
+  it('after the child only the reminder openings come', () => {
+    const ids = idsFor(child)
+    expect(ids).toHaveLength(4)
+    expect(ids.every(id => id.includes('-c'))).toBe(true)
+  })
+  it('before the child the reminder openings never come', () => {
+    for (const flags of [{}, { child: false }, { other: true }] as Record<
+      string,
+      boolean
+    >[]) {
+      const ids = idsFor(flags)
+      expect(ids.every(id => !id.includes('-c'))).toBe(true)
+      expect(ids).toEqual(expect.arrayContaining(['opening-1', 'opening-2']))
+    }
+  })
+  it('rotates through the reminder bag without repeats, then refills avoiding the last one', () => {
+    let used = noUsed()
+    const drawn: string[] = []
+    for (let i = 0; i < 4; i++) {
+      const p = pickOpening(ledger, used, rng0, child)!
+      drawn.push(p.entry.id)
+      used = p.used
+    }
+    expect(drawn).toEqual([
+      'opening-c1',
+      'opening-c2',
+      'opening-c3',
+      'opening-c4',
+    ])
+    const fifth = pickOpening(ledger, used, rng0, child)!
+    expect(fifth.entry.id).not.toBe('opening-c4')
+    expect(fifth.used.usedChatter).toEqual([fifth.entry.id])
+  })
+  it('the reminder bag has its own used list: the ordinary ids stay untouched', () => {
+    const used: UsedState = {
+      usedLines: {},
+      usedChatter: ['opening-1', 'opening-c1', 'opening-c2'],
+    }
+    const p = pickOpening(ledger, used, rng0, child)!
+    expect(p.entry.id).toMatch(/opening-c/)
+    expect(p.used.usedChatter).toContain('opening-1')
+  })
+})

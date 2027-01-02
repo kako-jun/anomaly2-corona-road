@@ -145,6 +145,7 @@ dialogue: {
   minCounts: {
     closingDawn: 10,             // 夜明けの終わりの会話（ノルマ達成・未達それぞれ）
     closingAfterFinal: 6,        // 最終人物の発見後の終わりの会話（夜明け・撤収 × 達成・未達の4袋それぞれ。物語なしは求めない）
+    openingAfterFinal: 4,        // 最終人物の発見後の開始の会話（1袋。物語なしは求めない）
     closingWithdrawQuotaMet: 5,  // 撤収（ノルマ達成）
     falseReportQuotaMet: 8,      // ノルマ達成後の誤報
     quotaReached: 5,             // ノルマ到達の瞬間
