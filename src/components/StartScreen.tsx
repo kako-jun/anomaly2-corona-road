@@ -9,6 +9,7 @@ import { nextPage, prevPage, swipeDirection } from '../utils/titlePager'
 import { initialPerf, stepPerf } from '../utils/titlePerf'
 import type { PerfLevel } from '../utils/titlePerf'
 import { LanguageSwitch } from './LanguageSwitch'
+import { ShareButton } from './ShareButton'
 import { TitleNoise } from './TitleNoise'
 import { stage } from '@stage/stage.config'
 
@@ -28,6 +29,8 @@ interface StartScreenProps {
   loading?: boolean
   /** The true ending was reached: the only choice is to start over from scratch (#294). */
   endingReached?: boolean
+  /** The save holds progress: START OVER is offered under the start key before the ending too (#46). */
+  hasProgress?: boolean
   /** Wipe the progress (called after the confirmation). */
   onStartOver?: () => void
   /** The language of the notes' pictures (#292) and of the START OVER note and confirmation (#494), decided by the app. */
@@ -58,7 +61,7 @@ const visitCount = () => {
   return counterRequest
 }
 
-/** The words above the START OVER key and in its confirmation (#494). The key labels stay English; these follow the language. */
+/** The words above the START OVER key and in its confirmation (#494, #46). The key labels stay English; these follow the language. */
 const OVER_NOTE: Record<Language, string> = {
   ja: '捜査は終了しました。最初からやり直せます。',
   en: 'The investigation is closed. You can start over from the beginning.',
@@ -66,6 +69,12 @@ const OVER_NOTE: Record<Language, string> = {
 const OVER_WARN: Record<Language, string> = {
   ja: '見つけた異変・捜査メモなど、すべて消えます。元には戻せません。',
   en: 'Erases everything — found anomalies, case memos, all of it. This cannot be undone.',
+}
+
+/** Before the ending the investigation is not closed: only that sentence is left out. The warning is the same (#46). */
+const RESTART_NOTE: Record<Language, string> = {
+  ja: '最初からやり直せます。',
+  en: 'You can start over from the beginning.',
 }
 
 /** The lamp beside the key: green when the key can be pressed, amber while the shift is loading. */
@@ -80,6 +89,7 @@ export const StartScreen = ({
   onStart,
   loading = false,
   endingReached = false,
+  hasProgress = false,
   onStartOver,
   language = 'ja',
   onLanguageChange,
@@ -95,7 +105,13 @@ export const StartScreen = ({
       active = false
     }
   }, [])
-  const [confirming, setConfirming] = useState(false)
+  const [asked, setConfirming] = useState(false)
+  // nothing left to erase (another tab did it): the confirmation is gone
+  const canStartOver = endingReached || hasProgress
+  const confirming = asked && canStartOver
+  useEffect(() => {
+    if (!canStartOver) setConfirming(false)
+  }, [canStartOver])
   // Keyboard focus follows the confirmation: CANCEL (the safe side) when it opens, START OVER when
   // it is cancelled, and START SHIFT once the erase has taken effect.
   const cancelRef = useRef<HTMLButtonElement>(null)
@@ -121,11 +137,15 @@ export const StartScreen = ({
     return () => document.removeEventListener('keydown', onKey)
   }, [confirming])
   useEffect(() => {
-    if (!endingReached && focusAfter.current === 'erase') {
+    if (!endingReached && !confirming && focusAfter.current === 'erase') {
       focusAfter.current = null
       goRef.current?.focus()
     }
-  }, [endingReached])
+  }, [endingReached, confirming])
+  // A held Enter must not run through the confirmation into the next key that takes the focus (#46).
+  const noRepeat = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault()
+  }
   // Lock body scrolling only while this screen is mounted (no :has() dependency).
   useEffect(() => {
     document.body.classList.add('start-open')
@@ -184,6 +204,11 @@ export const StartScreen = ({
         {perf !== 'off' && <TitleNoise />}
       </div>
       <h1 className="start-sr-only">{stage.title.heading}</h1>
+      <ShareButton
+        language={language}
+        name={stage.title.full}
+        url={stage.site.url}
+      />
       <div className="start-meta">
         <span>v{__BUILD_DATE__}</span>
         {views !== null && <span>{views.toLocaleString()} views</span>}
@@ -199,7 +224,13 @@ export const StartScreen = ({
       </div>
       <LanguageSwitch language={language} onChange={onLanguageChange} />
       <div
-        className={confirming ? 'start-foot start-foot--confirm' : 'start-foot'}
+        className={[
+          'start-foot',
+          !endingReached && hasProgress && 'start-foot--restart',
+          confirming && 'start-foot--confirm',
+        ]
+          .filter(Boolean)
+          .join(' ')}
       >
         <section
           className="start-notes"
@@ -274,11 +305,15 @@ export const StartScreen = ({
           </span>
         </div>
 
-        <div className="start-deck">
-          {endingReached ? (
-            <div className="start-over">
+        <div className="start-deck" onKeyDown={noRepeat}>
+          {endingReached || confirming ? (
+            <div
+              className={
+                endingReached ? 'start-over' : 'start-over start-over--early'
+              }
+            >
               <p className="start-over-note" lang={language}>
-                {OVER_NOTE[language]}
+                {(endingReached ? OVER_NOTE : RESTART_NOTE)[language]}
               </p>
               {confirming ? (
                 <div className="start-over-confirm">
@@ -326,16 +361,45 @@ export const StartScreen = ({
               )}
             </div>
           ) : (
-            <div className="start-keyrow">
-              <KeyLamp amber={loading} />
+            <>
+              {/* before the ending only a small link, over the start key (#46) */}
+              {hasProgress && (
+                <button
+                  ref={startOverRef}
+                  type="button"
+                  className="start-restart"
+                  onClick={() => setConfirming(true)}
+                  disabled={loading}
+                >
+                  START OVER
+                </button>
+              )}
+              <div className="start-keyrow start-go">
+                <KeyLamp amber={loading} />
+                <button
+                  ref={goRef}
+                  type="button"
+                  className={startKeyClass}
+                  onClick={onStart}
+                  disabled={loading}
+                >
+                  {loading ? 'LOADING…' : 'START SHIFT'}
+                </button>
+              </div>
+            </>
+          )}
+          {/* the room of START SHIFT, held empty during the confirmation before the ending: CANCEL is then never where
+              START SHIFT comes back, and lies over the link that opened it */}
+          {confirming && !endingReached && (
+            <div className="start-keyrow start-hold" aria-hidden="true">
+              <KeyLamp />
               <button
-                ref={goRef}
                 type="button"
                 className={startKeyClass}
-                onClick={onStart}
-                disabled={loading}
+                tabIndex={-1}
+                disabled
               >
-                {loading ? 'LOADING…' : 'START SHIFT'}
+                START SHIFT
               </button>
             </div>
           )}

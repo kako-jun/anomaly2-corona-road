@@ -192,6 +192,25 @@ describe('App: title -> investigation note (#297) and the language from the brow
     ).toBe(false)
   })
 
+  it('before the ending START OVER appears only with saved progress, and erases it (#46)', async () => {
+    localStorage.setItem(LANGUAGE_KEY, 'en')
+    seed({ settings: { volume: 40 } })
+    const first = render(<App />)
+    expect(screen.queryByRole('button', { name: 'START OVER' })).toBeNull()
+    first.unmount()
+    seed({ loops: 2, foundTotal: 3, settings: { volume: 40 } })
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: 'START OVER' }))
+    await userEvent.click(screen.getByRole('button', { name: 'ERASE ALL' }))
+    expect(screen.queryByRole('button', { name: 'START OVER' })).toBeNull()
+    expect(localStorage.getItem(LANGUAGE_KEY)).toBe('en')
+    expect(JSON.parse(localStorage.getItem(SAVE_KEY)!)).toMatchObject({
+      loops: 0,
+      foundTotal: 0,
+      settings: { volume: 40 },
+    })
+  })
+
   it('after the true ending the title offers only START OVER (no note), and no language key', () => {
     seed({ loops: 9, endingReached: true, flags: { elder1: true } })
     render(<App />)
